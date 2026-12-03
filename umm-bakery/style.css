@@ -1,0 +1,70 @@
+/* فرن أم محمد — game page. Palette from the game: brown ink, cream, terracotta, olive. */
+:root{--ink:#3B2416;--bg:#2A190E;--card:#3B2416;--line:#6B4A32;--cream:#F6E7C8;--hi:#FFF8E8;--terra:#C8643B;--gold:#E3B04B;--olive:#6B8E3D;--olive-d:#3F5A2A;--muted:#D8C3A0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--cream);line-height:1.85;font-size:17px;background:var(--bg)}
+h1,h2{font-family:'Lalezar','Tajawal',sans-serif;font-weight:400;color:var(--hi);line-height:1.3}
+html[data-lang="en"] h1,html[data-lang="en"] h2{font-family:'Baloo 2','Tajawal',sans-serif;font-weight:800}
+html[data-lang="ar"] .en{display:none!important}
+html[data-lang="en"] .ar{display:none!important}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+.container.narrow{max-width:720px}
+.center{text-align:center}
+
+header.site{position:sticky;top:0;z-index:10;background:rgba(42,25,14,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header.site .container{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--hi);font-weight:700;font-size:18px}
+.brand:hover{text-decoration:none}
+.brand .logo{width:40px;height:40px;border-radius:11px;border:1px solid var(--line)}
+nav.site{display:flex;align-items:center;gap:16px}
+nav.site a{color:var(--muted);font-weight:500}
+nav.site a:hover{color:var(--hi);text-decoration:none}
+.langbtn{background:transparent;color:var(--hi);border:1.5px solid var(--gold);border-radius:999px;padding:4px 15px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;line-height:1.5}
+
+.hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .key{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,25,14,0) 25%,rgba(42,25,14,.78) 68%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:1;width:100%;text-align:center;padding-top:160px;padding-bottom:34px}
+.pill{display:inline-block;background:rgba(42,25,14,.7);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 15px;font-weight:700;font-size:14.5px;margin-bottom:10px}
+.hero h1{font-size:52px;text-shadow:0 3px 0 var(--ink),0 0 22px rgba(227,176,75,.5)}
+.tagline{font-size:21px;font-weight:700;color:var(--hi);text-shadow:0 2px 6px #000;margin-bottom:18px}
+.btn.play{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(#86AD4E,var(--olive));color:#fff;font-weight:700;font-size:22px;
+  border-radius:18px;padding:10px 44px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--olive-d);text-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .15s}
+.btn.play:hover{text-decoration:none;transform:translateY(-2px)}
+.note{color:var(--muted);font-size:15px;margin-top:14px}
+
+.section{padding:34px 0}
+.section h2{font-size:31px;text-align:center;margin-bottom:12px}
+.lead{font-size:18.5px;text-align:center;color:var(--cream)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:min(210px,42vw)!important;scroll-snap-align:start}
+html[data-lang="ar"] .shots.en,html[data-lang="en"] .shots.ar{display:none}
+.more{list-style:none;max-width:640px;margin:0 auto 16px;display:grid;gap:8px}
+.more li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--cream);font-size:15.5px}
+.more li::before{content:"\2726";color:var(--gold);margin-inline-end:10px}
+.shots img{display:block;width:100%;height:auto;border-radius:18px;border:3px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;color:var(--muted);font-size:15.5px;line-height:1.6}
+.facts b{display:block;font-family:'Baloo 2',sans-serif;font-size:38px;line-height:1.1;color:var(--gold)}
+.small{color:var(--muted);font-size:15px;text-align:center;margin-bottom:20px}
+
+footer.site{border-top:1px solid var(--line);padding:24px 0;margin-top:26px}
+footer.site .container{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;color:var(--muted);font-size:15px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:16px}
+footer.site nav a{color:var(--muted)}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .brand span{display:none!important}
+  nav.site{gap:10px;font-size:15px}
+  .hero h1{font-size:38px}.tagline{font-size:18px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .shots{gap:8px}.shots img{border-radius:12px;border-width:2px}
+  .more li{font-size:14.5px}
+  .section h2{font-size:26px}.lead{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn.play{transition:none}}
