@@ -1,0 +1,3 @@
+/* Web copy only: keep the phone proportions on wide or short windows (desktop browsers, embedded frames). */
+html, body { height: 100dvh; }
+#app { max-width: min(520px, calc(100dvh * 0.58)); box-shadow: 0 0 40px rgba(0,0,0,.5); }
