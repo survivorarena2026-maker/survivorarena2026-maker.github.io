@@ -1,0 +1,75 @@
+/* XO Games Studio — قائمة الألعاب.
+   لإضافة لعبة جديدة: انسخ بلوكاً كاملاً وضعه في أعلى القائمة (الأحدث أولاً) وعدّل قيمه.
+   الحقول:
+     id       اسم مجلد اللعبة على الموقع
+     title    اسم اللعبة بالعربي والإنجليزي
+     genre    مفتاح النوع من XO_GENRES بالأسفل
+     tagline  وصف قصير (سطران على الأكثر)
+     status   "live" متاحة  |  "beta" تجريبية (تُلعب من المتصفح قبل المتاجر)  |  "soon" قريباً
+     added    تاريخ الإضافة YYYY-MM-DD (تظهر شارة «جديد» لمدة 14 يوماً). اختياري
+     icon     أيقونة صغيرة (160×160)
+     cover    صورة الغلاف (16:10)
+     slide    صورة السلايدر في أعلى الصفحة (640×312)
+     page     صفحة اللعبة
+     play     رابط اللعب من المتصفح (اختياري: يظهر زر «العب الآن»)
+     ios / android  روابط المتاجر (اختياري)
+*/
+window.XO_GENRES = {
+  action:  { ar: "أكشن",    en: "Action"  },
+  defense: { ar: "دفاع",    en: "Defense" },
+  merge:   { ar: "دمج",     en: "Merge"   },
+  puzzle:  { ar: "ألغاز",   en: "Puzzle"  },
+  memory:  { ar: "ذاكرة",   en: "Memory"  },
+  words:   { ar: "كلمات",   en: "Words"   },
+  casual:  { ar: "خفيفة",   en: "Casual"  }
+};
+
+window.XO_GAMES = [
+  {
+    id: "umm-bakery",
+    title:   { ar: "فرن أم محمد", en: "Umm Mohammed's Bakery" },
+    genre: "merge",
+    tagline: {
+      ar: "ادمج المخبوزات، وساعد أم محمد تبني فرنها من جديد، واكتشف وصفات الدفتر في 10 فصول.",
+      en: "Merge breads and treats, rebuild Umm Mohammed's bakery and uncover family recipes across 10 chapters."
+    },
+    status: "beta",
+    added: "2026-11-30",
+    icon:  "thumbs/umm-bakery-icon.jpg",
+    cover: "thumbs/umm-bakery-cover.jpg",
+    slide: "slides/umm-bakery.jpg",
+    page:  "umm-bakery/index.html",
+    play:  "umm-bakery/play/index.html"
+  },
+  {
+    id: "farmpa",
+    title:   { ar: "فارمبا: جدّو لا يتقاعد!", en: "Farmpa: Grandpa Won't Retire" },
+    genre: "defense",
+    tagline: {
+      ar: "احمِ مزرعة الجد من الأرانب والغربان والثعالب بإبهام واحد، وازرع دفاعاتك.",
+      en: "Defend Grandpa's farm from rabbits, crows and foxes with one thumb, and plant your defenses."
+    },
+    status: "soon",
+    added: "2026-11-30",
+    icon:  "thumbs/farmpa-icon.jpg",
+    cover: "thumbs/farmpa-cover.jpg",
+    slide: "slides/farmpa.jpg",
+    page:  "farmpa/index.html"
+  },
+  {
+    id: "twelve-hearts",
+    title:   { ar: "Twelve Hearts", en: "Twelve Hearts" },
+    genre: "action",
+    tagline: {
+      ar: "اختر واحداً من خمسة أبطال، واصمد أمام الموجات، واهزم الزعيم لتستعيد القلوب الاثني عشر.",
+      en: "Pick one of five heroes, survive the waves and beat each boss to win back the twelve hearts."
+    },
+    status: "live",
+    icon:  "thumbs/twelve-hearts-icon.jpg",
+    cover: "thumbs/twelve-hearts-cover.jpg",
+    slide: "slides/twelve-hearts.jpg",
+    page:  "twelve-hearts/index.html",
+    ios:     "https://apps.apple.com/app/id6836787292",
+    android: "https://play.google.com/store/apps/details?id=com.Xogamesstudio.Twelvehearts"
+  }
+];

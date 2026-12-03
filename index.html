@@ -3,26 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xo Games Studio — Mobile Games</title>
-<meta name="description" content="Xo Games Studio makes bilingual Arabic &amp; English mobile games for iOS and Android. Home of Twelve Hearts.">
-<meta property="og:title" content="Xo Games Studio">
+<title>XO Games Studio — ألعاب موبايل | Mobile Games</title>
+<meta name="description" content="XO Games Studio makes bilingual Arabic &amp; English mobile games for iOS and Android. استوديو ألعاب موبايل بالعربية والإنجليزية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XO Games Studio">
 <meta property="og:description" content="Bilingual Arabic &amp; English mobile games for iOS and Android.">
-<meta property="og:image" content="https://xogamesstudio.com/twelve-hearts/app-icon.png">
+<meta property="og:image" content="https://xogamesstudio.com/brand/og.png">
+<meta property="og:url" content="https://xogamesstudio.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1B2D">
 <link rel="canonical" href="https://xogamesstudio.com/">
-<link rel="icon" type="image/png" href="twelve-hearts/app-icon.png">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="lang.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="lang.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"XO Games Studio","url":"https://xogamesstudio.com/","logo":"https://xogamesstudio.com/brand/icon-180.png","sameAs":["https://www.facebook.com/profile.php?id=61596990155304","https://www.instagram.com/xogamesstudio2026/","https://www.tiktok.com/@xogamesstudio2026","https://www.youtube.com/@xogamesstudio2026"]}</script>
 </head>
 <body>
 
 <header class="site">
   <div class="container">
-    <a class="brand" href="./"><span class="mark">X<i>O</i></span>Xo Games Studio</a>
+    <a class="brand" href="./index.html" aria-label="XO Games Studio">
+      <svg class="mark" viewBox="0 0 200 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="22"><path stroke="#FF7A1A" d="M16 16 84 84M84 16 16 84"/><circle stroke="#19C2B8" cx="150" cy="50" r="35"/></g></svg>
+      <span class="name">Games Studio</span>
+    </a>
     <nav class="site">
       <a href="#games"><span class="ar">الألعاب</span><span class="en">Games</span></a>
+      <a href="#follow"><span class="ar">تابعونا</span><span class="en">Follow</span></a>
       <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
       <button class="langbtn" onclick="toggleLang()"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
@@ -30,87 +41,85 @@
 </header>
 
 <main>
-  <section class="hero container">
-    <span class="badge-pill"><span class="ar">استوديو ألعاب مستقل • آيفون وأندرويد</span><span class="en">Independent game studio • iOS &amp; Android</span></span>
-    <h1>Xo Games Studio</h1>
-    <p class="tag"><span class="ar">نصنع ألعاب موبايل بواجهات كاملة بالعربية والإنجليزية، تُلعب بلا إنترنت وبلا حساب. تجد هنا ألعابنا وروابط سياسات الخصوصية والشروط والدعم الخاصة بكل لعبة.</span><span class="en">We make mobile games with fully bilingual Arabic &amp; English interfaces that play offline, no account needed. You'll find our games here, along with each game's privacy policy, terms and support pages.</span></p>
-  </section>
+  <section class="hero"><div class="container">
+    <div class="logo-stage" aria-hidden="true">
+      <span class="ripple"></span>
+      <svg class="big-logo" viewBox="0 0 200 100"><g fill="none" stroke-linecap="round" stroke-width="22">
+        <path class="x1" pathLength="1" stroke="#FF7A1A" d="M16 16 84 84"/>
+        <path class="x2" pathLength="1" stroke="#FF7A1A" d="M84 16 16 84"/>
+        <circle class="o" pathLength="1" stroke="#19C2B8" cx="150" cy="50" r="35"/>
+      </g></svg>
+    </div>
+    <h1>XO Games Studio</h1>
+    <p class="tag"><span class="ar">نصنع ألعاب موبايل خفيفة وممتعة بواجهات كاملة بالعربية والإنجليزية، تُلعب بلا إنترنت وبلا حساب.</span><span class="en">We make light, fun mobile games with fully bilingual Arabic &amp; English interfaces that play offline, no account needed.</span></p>
+    <ul class="perks">
+      <li><span class="ar">عربي وإنجليزي</span><span class="en">Arabic &amp; English</span></li>
+      <li><span class="ar">تُلعب بلا إنترنت</span><span class="en">Plays offline</span></li>
+      <li><span class="ar">بلا حساب</span><span class="en">No account</span></li>
+      <li><span class="ar">iPhone وأندرويد</span><span class="en">iOS &amp; Android</span></li>
+    </ul>
+    <a class="btn primary" href="#games"><span class="ar">تصفّح الألعاب</span><span class="en">Browse the games</span></a>
+  </div></section>
+
+  <section class="section tight"><div class="container">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Games">
+      <div class="track" id="track"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div></section>
 
   <section class="section" id="games"><div class="container">
-    <h2><span class="ar">ألعابنا</span><span class="en">Our games</span></h2>
-    <p class="sub"><span class="ar">كلها ثنائية اللغة — عربي وإنجليزي</span><span class="en">All bilingual — Arabic &amp; English</span></p>
-
-    <div class="games">
-      <!-- ── Twelve Hearts ── -->
-      <article class="game">
-        <a class="art" href="twelve-hearts/" aria-label="Twelve Hearts">
-          <img src="twelve-hearts/art/story-1.jpg" alt="" loading="lazy" width="600" height="900">
-          <img src="twelve-hearts/art/story-2.jpg" alt="" loading="lazy" width="600" height="900">
-          <img src="twelve-hearts/art/story-3.jpg" alt="" loading="lazy" width="600" height="900">
-        </a>
-        <div class="info">
-          <div class="head">
-            <img src="twelve-hearts/app-icon.png" alt="">
-            <div><h3>Twelve Hearts</h3><span class="kind"><span class="ar">أكشن ونجاة • مجانية</span><span class="en">Survival action • Free</span></span></div>
-          </div>
-          <p><span class="ar">انتزع ثيودور ملك الظلام قلوب العالم الاثني عشر. اختر واحداً من خمسة أبطال، واصمد أمام موجات جيش العظام، وطوّر أسلحتك، واهزم الزعيم في آخر كل فصل لتستعيد القلوب.</span><span class="en">Theodore, the King of Darkness, tore away the world's twelve hearts. Pick one of five heroes, hold out against waves of the bone army, power up your weapons and beat each chapter's boss to win the hearts back.</span></p>
-          <div class="stores">
-            <a class="badge-link" href="https://apps.apple.com/app/id6836787292" target="_blank" rel="noopener">
-              <img class="store-badge ar" src="store-badges/app-store-ar.svg" width="135" height="45" alt="حمّل التطبيق من App Store">
-              <img class="store-badge en" src="store-badges/app-store-en.svg" width="135" height="45" alt="Download on the App Store">
-            </a>
-            <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.Xogamesstudio.Twelvehearts" target="_blank" rel="noopener">
-              <img class="store-badge ar" src="store-badges/google-play-ar.png?v=2" width="151" height="45" alt="حمّل التطبيق من Google Play">
-              <img class="store-badge en" src="store-badges/google-play-en.png?v=2" width="151" height="45" alt="Get it on Google Play">
-            </a>
-          </div>
-          <div class="legal">
-            <a href="twelve-hearts/"><span class="ar">الصفحة</span><span class="en">Page</span></a><span class="sep">·</span>
-            <a href="twelve-hearts/privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a><span class="sep">·</span>
-            <a href="twelve-hearts/terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a><span class="sep">·</span>
-            <a href="twelve-hearts/support.html"><span class="ar">الدعم</span><span class="en">Support</span></a>
-          </div>
-        </div>
-      </article>
-      <!-- ── Farmpa ── -->
-      <article class="game">
-        <a class="art" href="farmpa/" aria-label="Farmpa">
-          <img src="farmpa/art/farm-1.jpg" alt="" loading="lazy" width="600" height="900">
-          <img src="farmpa/art/farm-2.jpg" alt="" loading="lazy" width="600" height="900">
-          <img src="farmpa/art/farm-3.jpg" alt="" loading="lazy" width="600" height="900">
-        </a>
-        <div class="info">
-          <div class="head">
-            <img src="farmpa/app-icon.png" alt="">
-            <div><h3><span class="ar">فارمبا: جدّو لا يتقاعد!</span><span class="en">Farmpa: Grandpa Won't Retire</span></h3><span class="kind"><span class="ar">دفاع عن المزرعة • لكل العائلة • مجانية</span><span class="en">Farm defense • For the whole family • Free</span></span></div>
-          </div>
-          <p><span class="ar">الجميع يقول إن وقت تقاعد الجد قد حان، والجد له رأي آخر. احمِ المزرعة من الأرانب والغربان والثعالب والخنازير البرية بإبهام واحد، وازرع دفاعاتك، وأعد الحياة إلى مزرعة العائلة.</span><span class="en">Everyone says it's time for Grandpa to retire. Grandpa disagrees. Defend the farm from rabbits, crows, foxes and wild boars with one thumb, plant your defenses and bring the family farm back to life.</span></p>
-          <p class="soon-note"><span class="ar">قريباً على iPhone وأندرويد.</span><span class="en">Coming soon to iPhone and Android.</span></p>
-          <div class="legal">
-            <a href="farmpa/"><span class="ar">الصفحة</span><span class="en">Page</span></a><span class="sep">·</span>
-            <a href="farmpa/privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a><span class="sep">·</span>
-            <a href="farmpa/terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a><span class="sep">·</span>
-            <a href="farmpa/support.html"><span class="ar">الدعم</span><span class="en">Support</span></a>
-          </div>
-        </div>
-      </article>
+    <div class="sec-head">
+      <div>
+        <h2><span class="ar">كل الألعاب</span><span class="en">All games</span></h2>
+        <p class="sub" id="count"></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by genre"></div>
     </div>
-    <p class="more"><span class="ar">ألعاب أخرى في الطريق.</span><span class="en">More games on the way.</span></p>
+    <div class="grid" id="grid"></div>
+    <noscript>
+      <p class="sub"><a href="umm-bakery/index.html">Umm Mohammed’s Bakery</a> · <a href="farmpa/index.html">Farmpa</a> · <a href="twelve-hearts/index.html">Twelve Hearts</a></p>
+    </noscript>
+    <p class="legal-note"><span class="ar">سياسة الخصوصية والشروط والدعم لكل لعبة موجودة في صفحتها.</span><span class="en">Each game's privacy policy, terms and support live on its own page.</span></p>
+  </div></section>
+
+  <section class="section" id="follow"><div class="container">
+    <h2 class="center"><span class="ar">تابعونا</span><span class="en">Follow us</span></h2>
+    <p class="sub center"><span class="ar">زورونا على حساباتنا وكونوا أول من يجرّب ألعابنا الجديدة</span><span class="en">Visit our pages and be the first to try our new games</span></p>
+    <div class="socials">
+      <a class="soc facebook" href="https://www.facebook.com/profile.php?id=61596990155304" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.2h-1.6c-2 0-3.4 1.4-3.4 3.4V20.5M7.2 11.6h7.6" style="stroke-width:2.6"/></svg></span>
+        <span class="txt"><b>Facebook</b><small><span class="ar">زورونا على فيسبوك</span><span class="en">Visit us on Facebook</span></small></span>
+      </a>
+      <a class="soc instagram" href="https://www.instagram.com/xogamesstudio2026/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></span>
+        <span class="txt"><b>Instagram</b><small><span class="ar">صور وجديد الألعاب</span><span class="en">Art and game news</span></small></span>
+      </a>
+      <a class="soc tiktok" href="https://www.tiktok.com/@xogamesstudio2026" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 9.2v5.6l4.5-2.8z"/></svg></span>
+        <span class="txt"><b>TikTok</b><small><span class="ar">مقاطع قصيرة من ألعابنا</span><span class="en">Short clips from our games</span></small></span>
+      </a>
+      <a class="soc youtube" href="https://www.youtube.com/@xogamesstudio2026" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg></span>
+        <span class="txt"><b>YouTube</b><small><span class="ar">إعلانات الألعاب ومقاطع اللعب</span><span class="en">Trailers and gameplay</span></small></span>
+      </a>
+    </div>
   </div></section>
 
   <section class="section" id="contact"><div class="container">
-    <h2><span class="ar">تواصل معنا</span><span class="en">Get in touch</span></h2>
-    <p class="sub"><span class="ar">للدعم أو الاستفسارات أو الإبلاغ عن مشكلة</span><span class="en">For support, questions, or to report an issue</span></p>
     <div class="contact">
-      <a class="mail" href="mailto:survivorarena2026@gmail.com">survivorarena2026@gmail.com</a>
-      <p><span class="ar">نردّ عادةً خلال يومي عمل.</span><span class="en">We usually reply within two business days.</span></p>
+      <h2><span class="ar">تواصل معنا</span><span class="en">Get in touch</span></h2>
+      <p><span class="ar">للدعم أو الاستفسارات أو الإبلاغ عن مشكلة</span><span class="en">For support, questions, or to report an issue</span></p>
+      <a class="mail" href="mailto:xogamesstudio2026@gmail.com">xogamesstudio2026@gmail.com</a>
+      <p class="small"><span class="ar">نردّ عادةً خلال يومي عمل.</span><span class="en">We usually reply within two business days.</span></p>
     </div>
   </div></section>
 </main>
 
 <footer class="site">
   <div class="container">
-    <p class="cp">© <span id="yr">2026</span> Xo Games Studio — <span class="ar">جميع الحقوق محفوظة.</span><span class="en">All rights reserved.</span></p>
+    <p class="cp">© <span id="yr">2026</span> XO Games Studio — <span class="ar">جميع الحقوق محفوظة.</span><span class="en">All rights reserved.</span></p>
+    <div class="fsocs"><a class="fsoc" href="https://www.facebook.com/profile.php?id=61596990155304" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.2h-1.6c-2 0-3.4 1.4-3.4 3.4V20.5M7.2 11.6h7.6" style="stroke-width:2.6"/></svg></a><a class="fsoc" href="https://www.instagram.com/xogamesstudio2026/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a><a class="fsoc" href="https://www.tiktok.com/@xogamesstudio2026" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 9.2v5.6l4.5-2.8z"/></svg></a><a class="fsoc" href="https://www.youtube.com/@xogamesstudio2026" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg></a></div>
     <nav>
       <a href="#games"><span class="ar">الألعاب</span><span class="en">Games</span></a>
       <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
@@ -119,5 +128,7 @@
 </footer>
 
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="games.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
