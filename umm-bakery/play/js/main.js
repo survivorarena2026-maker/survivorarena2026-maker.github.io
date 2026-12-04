@@ -67,11 +67,21 @@ const Tut = (() => {
   ['icon_storm', 'wet_overlay', 'tarp_item', 'tarp_board', 'sandbags_item', 'sandbags_row', 'gutter_item', 'storage_box', 'storage_cabinet', 'storage_pantry', 'barrel_empty', 'barrel_full'].forEach(f => assets.push(`assets/storm/${f}.webp`));
   assets.push('assets/story/story_storm_ch1.webp');
   ['fx_burst', 'fx_sparkle', 'fx_smoke', 'fx_glow', 'fx_gold_dust'].forEach(f => assets.push(`assets/fx/${f}.webp`));
+  /* Web build: wait only for what the first screen needs, load the rest in the background
+     (slow connections otherwise sit on the loading screen for minutes). The app loads everything. */
+  const isWeb = !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const curBg = (CHAPTERS[Math.min(s.chapter || 0, CHAPTERS.length - 1)] || {}).bg;
+  const isLate = src => isWeb && (/^assets\/(chars|map|storm|story)\//.test(src) || (src.startsWith('assets/bg/') && src !== curBg && !/bg_(board|menu)\.webp$/.test(src)));
+  const first = assets.filter(a => !isLate(a)), later = assets.filter(isLate);
   let done = 0; const fill = document.getElementById('loadFill');
-  const step = () => { done++; fill.style.width = Math.round(done / assets.length * 100) + '%'; };
-  const loads = assets.map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => { step(); r(); }; i.src = src; }));
+  const step = () => { done++; fill.style.width = Math.round(done / first.length * 100) + '%'; };
+  const loads = first.map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => { step(); r(); }; i.src = src; }));
   const minTime = new Promise(r => setTimeout(r, 900));
-  Promise.all([Promise.all(loads), minTime, Native.init()]).then(start);
+  Promise.all([Promise.all(loads), minTime, Native.init()]).then(() => {
+    start();
+    let k = 0; const next = () => { if (k >= later.length) return; const i = new Image(); i.onload = i.onerror = next; i.src = later[k++]; };
+    for (let n = 0; n < 4; n++) next();
+  });
 
   function start() {
     showScreen('menu');
