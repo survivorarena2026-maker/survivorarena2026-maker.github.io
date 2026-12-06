@@ -58,6 +58,9 @@ html[data-lang="ar"] .shots.en,html[data-lang="en"] .shots.ar{display:none}
 .doc h2{font-size:25px;color:var(--gold);margin:30px 0 10px}
 .doc p{margin-bottom:12px}
 .doc p:last-child{margin-bottom:0}
+.doc ul{padding-inline-start:26px;margin-bottom:12px}
+.doc li+li{margin-top:8px}
+.doc li::marker{color:var(--gold)}
 .doc a{font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 
 footer.site{border-top:1px solid var(--line);padding:24px 0;margin-top:26px}
