@@ -210,7 +210,7 @@ const UI = (() => {
     $('stLang').onclick = () => { switchLang(); closeModal(); settings(); };
     $('stAbout').onclick = () => { closeModal(); modal(`<img class="big-ic" src="assets/icon-192.png" style="border-radius:24px"><p style="white-space:pre-line">${t('aboutText')}</p><p class="muted" style="color:var(--ink2)">${t('version')} ${fmt(1)}.${fmt(9)}.${fmt(0)}</p>`, { title: t('gameTitle') }); };
     $('stHow').onclick = () => { closeModal(); howTo(); };
-    $('stPriv').onclick = () => { window.open('privacy.html', '_blank'); };
+    $('stPriv').onclick = () => { window.open(`../privacy.html?lang=${LANG}`, '_blank', 'noopener'); };
     if (DEV_TOOLS) $('stDev').onclick = () => { closeModal(); devTools(); };
     $('stReset').onclick = async () => {
       closeModal();
