@@ -52,7 +52,7 @@ const Tut = (() => {
 /* ---------- boot ---------- */
 (function boot() {
   const s = State.load();
-  setLang(s.lang); SFX.set(s.settings.sound);
+  setLang(s.lang); SFX.set(s.settings.sound); Music.set(s.settings.music);
   UI.applyTexts();
 
   const assets = [];

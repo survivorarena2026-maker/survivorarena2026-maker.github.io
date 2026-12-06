@@ -40,8 +40,7 @@ const UI = (() => {
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
   }
   function nav(n) {
-    SFX.tap();
-    if (n === 'board' || n === 'place') { if (n === 'place') Place.visit(null); show(n); Tut.event('nav-' + n); return; }
+    if (n === 'board' || n === 'place') { SFX.tap(); if (n === 'place') Place.visit(null); show(n); Tut.event('nav-' + n); return; }
     if (n === 'storage') storage();
     if (n === 'shop') shop();
     if (n === 'book') book();
@@ -188,9 +187,14 @@ const UI = (() => {
         body += `<div class="page ${have ? '' : 'locked'}"><h3>${have ? tr(p.title) : '؟'}</h3><p>${have ? tr(p.text) : t('lockedPage')}</p></div>`;
       });
     }
-    modal(body, { title: t('book') });
-    $('tbCol').onclick = () => { SFX.page(); closeModal(); book('col'); };
-    $('tbPg').onclick = () => { SFX.page(); closeModal(); book('pg'); };
+    if (modalOpen() && $('tbCol')) {
+      $('modalPanel').querySelector('.pnl-body').innerHTML = body;
+      SFX.tap();
+    } else {
+      modal(body, { title: t('book') });
+    }
+    $('tbCol').onclick = () => book('col');
+    $('tbPg').onclick = () => book('pg');
   }
 
   /* ---------- settings ---------- */
@@ -198,6 +202,7 @@ const UI = (() => {
     const s = S();
     modal(`
       <div class="set-row"><span>${t('sound')}</span><button class="btn btn-sm toggle ${s.settings.sound ? 'btn-green' : 'btn-grey'}" id="stSound">${t(s.settings.sound ? 'on' : 'off')}</button></div>
+      <div class="set-row"><span id="stMusicLabel">${t('music')}</span><button class="btn btn-sm toggle ${s.settings.music ? 'btn-green' : 'btn-grey'}" id="stMusic" aria-labelledby="stMusicLabel" aria-pressed="${s.settings.music}">${t(s.settings.music ? 'on' : 'off')}</button></div>
       <div class="set-row"><span>${t('vibration')}</span><button class="btn btn-sm toggle ${s.settings.vib ? 'btn-green' : 'btn-grey'}" id="stVib">${t(s.settings.vib ? 'on' : 'off')}</button></div>
       <div class="set-row"><span>${t('language')}</span><button class="btn btn-sm btn-teal toggle" id="stLang">${LANG === 'ar' ? 'English' : 'العربية'}</button></div>
       <div class="set-row"><span>${t('howto')}</span><button class="btn btn-sm btn-teal toggle" id="stHow">${t('read')}</button></div>
@@ -206,6 +211,17 @@ const UI = (() => {
       ${DEV_TOOLS ? `<div class="set-row"><span>🧪 أدوات الاختبار / Test tools</span><button class="btn btn-sm btn-orange toggle" id="stDev">${t('open')}</button></div>` : ''}
       <div class="row"><button class="btn btn-orange btn-sm" id="stReset">${t('reset')}</button></div>`, { title: t('settings') });
     $('stSound').onclick = () => { s.settings.sound = !s.settings.sound; SFX.set(s.settings.sound); State.save(); closeModal(); settings(); };
+    const musicButton = $('stMusic');
+    musicButton.onclick = () => {
+      const on = s.settings.music = !s.settings.music;
+      Music.set(on);
+      State.save(true);
+      musicButton.textContent = t(on ? 'on' : 'off');
+      musicButton.setAttribute('aria-pressed', on);
+      musicButton.classList.toggle('btn-green', on);
+      musicButton.classList.toggle('btn-grey', !on);
+      SFX.tap();
+    };
     $('stVib').onclick = () => { s.settings.vib = !s.settings.vib; State.save(); closeModal(); settings(); };
     $('stLang').onclick = () => { switchLang(); closeModal(); settings(); };
     $('stAbout').onclick = () => { closeModal(); modal(`<img class="big-ic" src="assets/icon-192.png" style="border-radius:24px"><p style="white-space:pre-line">${t('aboutText')}</p><p class="muted" style="color:var(--ink2)">${t('version')} ${fmt(1)}.${fmt(9)}.${fmt(0)}</p>`, { title: t('gameTitle') }); };

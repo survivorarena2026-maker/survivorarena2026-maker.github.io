@@ -34,6 +34,7 @@ const Native = (() => {
       const App = plugin('App');
       if (App) App.addListener('backButton', () => window.dispatchEvent(new CustomEvent('hwback')));
       if (App) App.addListener('pause', () => window.dispatchEvent(new CustomEvent('apppause')));
+      if (App) App.addListener('resume', () => window.dispatchEvent(new CustomEvent('appresume')));
     } catch (e) { }
     try { const SB = plugin('StatusBar'); if (SB) { await SB.setStyle({ style: 'DARK' }); } } catch (e) { }
   }
@@ -68,5 +69,5 @@ const Native = (() => {
     if (navigator.vibrate) navigator.vibrate(ms);
   }
   function exitApp() { if (platform === 'ios') return; const App = plugin('App'); if (App) App.exitApp(); }
-  return { init, rewarded, vibrate, exitApp, isNative, platform };
+  return { init, rewarded: () => Music.duringAd(rewarded), vibrate, exitApp, isNative, platform };
 })();

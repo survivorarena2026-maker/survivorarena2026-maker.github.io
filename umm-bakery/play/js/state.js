@@ -21,7 +21,7 @@ const State = (() => {
   }
   function fresh(lang) {
     return {
-      v: 1, lang, settings: { sound: true, vib: true },
+      v: 1, lang, settings: { sound: true, music: true, vib: true },
       coins: 50, stars: 0, olives: 5, xp: 0, lvl: 1,
       energy: ENERGY_MAX, energyTs: Date.now(),
       board: freshBoard(), storage: [], storageSize: 4,
@@ -37,7 +37,20 @@ const State = (() => {
     let lang = (navigator.language || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en';
     try {
       const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) { const o = JSON.parse(raw); if (o && o.v === 1 && Array.isArray(o.board) && o.board.length === CELLS) { s = Object.assign(fresh(o.lang || lang), o); if (s.chapter >= CHAPTERS.length) { s.chapter = CHAPTERS.length - 1; s.chapterDone = true; } if (s.chapterDone && s.chapter + 1 < CHAPTERS.length) { s.chapter++; s.taskIdx = 0; s.chapterDone = false; s.newChapterPending = true; } return s; } }
+      const saved = JSON.parse(raw);
+      if (saved?.v === 1 && Array.isArray(saved.board) && saved.board.length === CELLS) {
+        const defaults = fresh(saved.lang || lang);
+        const settings = { ...defaults.settings, music: saved.settings?.sound !== false, ...saved.settings };
+        s = Object.assign(defaults, saved, { settings });
+        if (s.chapter >= CHAPTERS.length) { s.chapter = CHAPTERS.length - 1; s.chapterDone = true; }
+        if (s.chapterDone && s.chapter + 1 < CHAPTERS.length) {
+          s.chapter++;
+          s.taskIdx = 0;
+          s.chapterDone = false;
+          s.newChapterPending = true;
+        }
+        return s;
+      }
     } catch (e) { console.warn('load', e); }
     s = fresh(lang); return s;
   }

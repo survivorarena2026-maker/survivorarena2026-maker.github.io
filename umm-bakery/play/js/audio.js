@@ -1,5 +1,40 @@
 'use strict';
-/* Synthesised sound effects only (no music). */
+const Music = (() => {
+  let enabled = true;
+  let unlocked = false;
+  let appActive = true;
+  let adCount = 0;
+  let track;
+
+  function sync() {
+    if (!unlocked || !enabled || !appActive || document.hidden || adCount > 0) {
+      track?.pause();
+      return;
+    }
+    if (!track) {
+      track = new Audio('assets/audio/bakery-theme.mp3');
+      track.loop = true;
+    }
+    if (track.paused) track.play().catch(() => {});
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('apppause', () => { appActive = false; sync(); });
+  window.addEventListener('appresume', () => { appActive = true; sync(); });
+
+  return {
+    unlock() { unlocked = true; sync(); },
+    set(on) { enabled = on; sync(); },
+    async duringAd(showAd) {
+      adCount++;
+      sync();
+      try { return await showAd(); }
+      finally { adCount--; sync(); }
+    },
+  };
+})();
+
+/* Synthesised game sound effects. */
 const SFX = (() => {
   let ctx = null, enabled = true, master = null;
   function ac() {
@@ -7,7 +42,7 @@ const SFX = (() => {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
       ctx = new C(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
   function tone(freq, dur, type = 'sine', vol = 0.3, when = 0, slide = 0) {
@@ -27,10 +62,10 @@ const SFX = (() => {
   }
   const P = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.7, 1318.5];
   return {
-    unlock() { ac(); },
+    unlock() { ac(); Music.unlock(); },
     set(on) { enabled = !!on; },
     get on() { return enabled; },
-    tap() { tone(700, 0.06, 'triangle', 0.15); },
+    tap() { tone(330, 0.050, 'sine', 0.18, 0, 0.62); tone(660, 0.026, 'sine', 0.045); },
     spawn() { tone(380, 0.12, 'triangle', 0.22, 0, 1.8); noise(0.08, 0.08, 0, 2500); },
     merge(l = 1) { const b = P[Math.min(l, 7)]; tone(b, 0.16, 'triangle', 0.25); tone(b * 1.5, 0.22, 'sine', 0.18, 0.06); noise(0.12, 0.06, 0, 4000, 2); },
     drop() { tone(260, 0.07, 'sine', 0.15); },
