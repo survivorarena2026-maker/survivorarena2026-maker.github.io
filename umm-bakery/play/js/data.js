@@ -1,7 +1,7 @@
 /* Test build: shows the test tools in Settings. Set to false before publishing on Google Play. */
 const DEV_TOOLS = false; // true = test tools in settings (never in a store build)
 
-/* فرن أم محمد — game data: chains, generators, characters, chapters, dialogue */
+/* تنّور أم محمد — game data: chains, generators, characters, chapters, dialogue */
 'use strict';
 
 const CHAINS = {

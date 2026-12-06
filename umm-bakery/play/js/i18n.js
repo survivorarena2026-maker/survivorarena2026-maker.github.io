@@ -1,7 +1,7 @@
 'use strict';
 const STR = {
   ar: {
-    gameTitle: 'فرن أم محمد', tagline: 'رغيف رغيف… وبيرجع البيت',
+    gameTitle: 'تنّور أم محمد', tagline: 'رغيف رغيف… وبيرجع البيت',
     play: 'العب', continue: 'كمّل', settings: 'الإعدادات', loading: 'جاري التحميل…',
     tapToContinue: 'اضغط للمتابعة', skip: 'تخطّي',
     board: 'المطبخ', place: 'المكان', book: 'الدفتر', shop: 'السوق', storage: 'المخزن',
@@ -54,7 +54,7 @@ const STR = {
     read: 'اقرأ', open: 'افتح', full: 'ممتلئة', progress: 'التقدّم', version: 'الإصدار',
   },
   en: {
-    gameTitle: "Umm Mohammed's Bakery", tagline: 'Loaf by loaf… home comes back',
+    gameTitle: "Umm Mohammed’s Bakery", tagline: 'Loaf by loaf… home comes back',
     play: 'Play', continue: 'Continue', settings: 'Settings', loading: 'Loading…',
     tapToContinue: 'Tap to continue', skip: 'Skip',
     board: 'Kitchen', place: 'Place', book: 'Notebook', shop: 'Market', storage: 'Storage',

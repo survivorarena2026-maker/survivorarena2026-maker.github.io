@@ -27,7 +27,7 @@ window.XO_GENRES = {
 window.XO_GAMES = [
   {
     id: "umm-bakery",
-    title:   { ar: "فرن أم محمد", en: "Umm Mohammed's Bakery" },
+    title:   { ar: "تنّور أم محمد", en: "Umm Mohammed’s Bakery" },
     genre: "merge",
     tagline: {
       ar: "ادمج المخبوزات، وساعد أم محمد تبني فرنها من جديد، واكتشف وصفات الدفتر في 10 فصول.",

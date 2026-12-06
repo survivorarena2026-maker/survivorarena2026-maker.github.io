@@ -1,4 +1,4 @@
-/* فرن أم محمد — game page. Palette from the game: brown ink, cream, terracotta, olive. */
+/* تنّور أم محمد — game page. Palette from the game: brown ink, cream, terracotta, olive. */
 :root{--ink:#3B2416;--bg:#2A190E;--card:#3B2416;--line:#6B4A32;--cream:#F6E7C8;--hi:#FFF8E8;--terra:#C8643B;--gold:#E3B04B;--olive:#6B8E3D;--olive-d:#3F5A2A;--muted:#D8C3A0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
