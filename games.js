@@ -26,6 +26,22 @@ window.XO_GENRES = {
 
 window.XO_GAMES = [
   {
+    id: "neighbors-building",
+    title:   { ar: "عمارة الجيران", en: "Neighbors Building" },
+    genre: "puzzle",
+    tagline: {
+      ar: "سكّن الجيران في العمارة حتى يرضى الجميع. لغز منطقي هادئ ومضحك في 40 مرحلة.",
+      en: "Find every neighbor a home where nobody fights. A cozy, funny logic puzzle in 40 levels."
+    },
+    status: "beta",
+    added: "2026-12-08",
+    icon:  "thumbs/neighbors-building-icon.jpg",
+    cover: "thumbs/neighbors-building-cover.jpg",
+    slide: "slides/neighbors-building.jpg",
+    page:  "neighbors-building/index.html",
+    play:  "neighbors-building/play/index.html"
+  },
+  {
     id: "umm-bakery",
     title:   { ar: "تنّور أم محمد", en: "Umm Mohammed’s Bakery" },
     genre: "merge",
@@ -49,12 +65,13 @@ window.XO_GAMES = [
       ar: "احمِ مزرعة الجد من الأرانب والغربان والثعالب بإبهام واحد، وازرع دفاعاتك.",
       en: "Defend Grandpa's farm from rabbits, crows and foxes with one thumb, and plant your defenses."
     },
-    status: "soon",
+    status: "live",
     added: "2026-11-30",
     icon:  "thumbs/farmpa-icon.jpg",
     cover: "thumbs/farmpa-cover.jpg",
     slide: "slides/farmpa.jpg",
-    page:  "farmpa/index.html"
+    page:  "farmpa/index.html",
+    ios:   "https://apps.apple.com/app/id6840628037"
   },
   {
     id: "twelve-hearts",

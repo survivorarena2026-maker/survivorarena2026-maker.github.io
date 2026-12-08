@@ -1,0 +1,123 @@
+file	source	tool	approved	sha256
+bg/c10_bg.webp	ArtWork/approved/J/J1_bg.png	Codex CLI (J1, owner mockup 2026-12-03, D14)	2026-12-02	cc1e58a5e49ffb0ee65e9fc7ab71859e5ae59fc9f3d1d0cbad4522dc67d0194f
+street/c10_car.webp	ArtWork/cut/C/C10_car.png	ChatGPT (Chrome); cut by tools/art/bg_props.py	2026-12-02	31bd1dc5c71e7ef6cd5251d1d75948f561693e5b3aa31ffa777c0d6f7c0dff2c
+street/c10_bench.webp	ArtWork/approved/J/J3_bench.png	Codex CLI (J3, owner mockup 2026-12-03, D14)	2026-12-02	9ea5072c3c61b1b5d97aa84a96a02d9507f4a762467d8042f46d0f86a4faf723
+rooms/locked.webp	ArtWork/approved/C/C6_locked.png	ChatGPT (Chrome)	2026-12-02	21c9624a024bc92a6b66394fcfa3c44f922551b827e1342b326510a9a24c60c2
+building/c5_balcony.webp	ArtWork/approved/C/C5_balcony.png	Codex CLI 0.171	2026-12-02	09f33a39322c76cdc8b892d6cc6996c4858a312b70ed0eda51b215d6e7dcd3d0
+building/c7_roof.webp	ArtWork/approved/J/J2_roof.png	Codex CLI (J2, owner mockup 2026-12-03, D14)	2026-12-02	9c85231dbf004e05929c89308e54d681d40caf00ae23acf126c5318dff3fb2b4
+building/c8_bakery.webp	ArtWork/approved/C/C8_bakery.png	Codex CLI 0.171	2026-12-02	9d3808a2e71e27c4848c1fcbe04c43b6a8bc021a99723733939904f1cc545fae
+building/c9_brick.webp	ArtWork/approved/L/L15_brick_frame.png	brick_tile.py (L, the approved mockups' orange rounded bricks, D17)	2026-12-02	d930cf9ecd2d23683b449ea08c47d71cd7c87dda1d2339ffcb73c4e91146b3a5
+street/c11_truck.webp	ArtWork/approved/C/C11_truck.png	ChatGPT (Chrome)	2026-12-02	52640cfdf43301e77bb197b1ba98d974256416eb076da613acf0cecae0c9e848
+residents/salma.webp	ArtWork/approved/B/salma.png	Codex CLI 0.171	2026-12-02	c22563762de17158f2e69057f6de151a87c64ed07ff356b9c20a56cbba37c925
+residents/munir.webp	ArtWork/approved/B/munir.png	Codex CLI 0.171	2026-12-02	9086d963f6c53dd13660f7e61432af7ef34bfc35035f600b66f96c489115d533
+residents/najjar.webp	ArtWork/approved/B/najjar.png	Codex CLI 0.171	2026-12-02	185d5972753504214ba13613131cf866bc073ceb60647ee7e2c8428e0b0523f7
+residents/zaid.webp	ArtWork/approved/B/zaid.png	Codex CLI 0.171	2026-12-02	cbdbec126942fb7fdaa5ba1a31c4ee739ca34b5c0fd10ca65e10cca2f531b51c
+residents/mazen.webp	ArtWork/approved/B/mazen.png	Codex CLI 0.171	2026-12-02	a14293b84ae0a28e6ca3b7f1b94fafc00e30c2aed42afa8093cd0785aa56180e
+residents/hadi.webp	ArtWork/approved/B/hadi.png	Codex CLI 0.171	2026-12-02	8854b4113feacc03cbfe0036ddd77f596780248d4922f258699e38297dd7afbc
+residents/nabil.webp	ArtWork/approved/B/nabil.png	Codex CLI 0.171	2026-12-02	c174b58c0b9278c4f2b95700d5ce0274b0656c920624e305e0d0a09782a789e4
+residents/samer.webp	ArtWork/approved/B/samer.png	Codex CLI 0.171	2026-12-02	828e870b6a57fee72e74ce032baaeceabe43046dd94cd213ea042619d4c5a3ad
+residents/nour.webp	ArtWork/approved/B/nour.png	Codex CLI 0.171	2026-12-02	5a6955984abcf9ae709ef653fb99d5148df4587376766ad0330386fe2860d7eb
+residents/karim.webp	ArtWork/approved/B/karim.png	Codex CLI 0.171	2026-12-02	05a64c2afe628d018ac26084cf303403e5e76b473244a8b962bf4d52b848c2f1
+residents/rana.webp	ArtWork/approved/B/rana.png	Codex CLI 0.171	2026-12-02	1196f8145cc5b4098d80b24294c8a585c5095de536643cf0834459abdfdd6749
+residents/layla.webp	ArtWork/approved/B/layla.png	Codex CLI 0.171	2026-12-02	fb1614da3d56963296845b81e9d5d2ac817fd795fed3f7fac02403aa2cfbb2e5
+residents/umyusuf.webp	ArtWork/approved/B/umyusuf.png	Codex CLI 0.171	2026-12-02	84178e2c36e606dd8bd421b371a63dcd8003b04160eb165fda21af36f1b40fc0
+residents/widad.webp	ArtWork/approved/B/widad.png	Codex CLI 0.171	2026-12-02	6db46a41595fcd2555437970acd84b818cddfdf09105772a1da2ea3b39319642
+residents/aburami.webp	ArtWork/approved/B/aburami.png	Codex CLI 0.171	2026-12-02	1f1adedfb46dc6aa03203ae81681517da10fbc52a8cbe4f2abcfa921104137e5
+residents/jad.webp	ArtWork/approved/B/jad.png	Codex CLI 0.171	2026-12-02	ce93ad76512bc70d83203a491d74e7e491b13e178886c88dadd82ffeaca955ba
+icons/mood_happy.webp	ArtWork/approved/G/mood_happy.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	1c7e57e4354b8fd6bc993b8e5c97d89caaa4ca9d0c1b78e1261b9ba2130a232d
+icons/mood_ok.webp	ArtWork/approved/G/mood_ok.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	2fd7ea9c472f63ed851fc2481be1df520941942e5401b6fd800592db0c9a0d88
+icons/mood_upset.webp	ArtWork/approved/G/mood_upset.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	764a70957ecbf8dfdb8bd77b883e0636a88cb84415bff5b8257d177cf0dd9d34
+icons/tag_loud.webp	ArtWork/approved/G/tag_loud.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	388a354e230a464cf3127cc860e12f331637058f061b71a91c7260f21549ca15
+icons/tag_stomp.webp	ArtWork/approved/G/tag_stomp.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	df30a8e602b6c420ca3ac0220678fd3e42988bce7cb984d4c427f341ae257d68
+icons/tag_kids.webp	ArtWork/approved/G/tag_kids.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	bff5aeb8d90d647d7fcbed1bd2cff7a68e90c1baced5208f8a33f8e21c483e0d
+icons/tag_cat.webp	ArtWork/approved/G/tag_cat.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	f8cbc49e37af770f02383ff08cfc77146cce7388fd090786147e8268095cf986
+icons/tag_dog.webp	ArtWork/approved/G/tag_dog.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	04ba3282b348a358535bfd8741c3bd91d07f13371a15d8360f2b981e60a71faf
+icons/tag_smell.webp	ArtWork/approved/G/tag_smell.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	9719313404fb55d5109792d42b721ecef715fa1a7a4cf50f20a087a15ab23af2
+icons/perk_car.webp	ArtWork/approved/G/perk_car.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	dfba0f426cdc600642c20b9a8ddde30dccd21b44c432bcf9dbf3a5850f3a4c5a
+icons/perk_tree.webp	ArtWork/approved/G/perk_tree.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	410a7a94957f6cf009c3d93ee376f41b89736a8731562b83038e033165066732
+icons/perk_balcony.webp	ArtWork/approved/G/perk_balcony.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	13d774eccbd64e64d2bb7113acebe03d391a17cf3b86ab254abe4391ff6e522d
+icons/perk_bakery.webp	ArtWork/approved/G/perk_bakery.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	08b84c784b320a9a0f877601f02c01977e7c7dc6ca1205818e8f64329f1ec9e1
+icons/rule_quiet.webp	ArtWork/approved/G/rule_quiet.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	c666dbe63dd60baa4b88eb2a0fcf4622bbc53262317423600c30bee0c9e05a33
+icons/rule_floor_max.webp	ArtWork/approved/G/rule_floor_max.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	1ea496a41a41c6ff053ba72cc61e395bc5912ccc08393855918c24e45812b65a
+icons/rule_floor_min.webp	ArtWork/approved/G/rule_floor_min.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	6fa2335a245e8b2f9709acc5a58819d5cdc6140c223e83a95816e0b14a06e152
+icons/rule_top.webp	ArtWork/approved/G/rule_top.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	056a321ef983cf002b28d8cb6e380d9751314b1578f6f3c8b1da1e07ec8a71b3
+icons/rule_near.webp	ArtWork/approved/G/rule_near.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	7accfce3fd5fbb276fb93aa85752ec9f7f6b7e237ff475ca2c1b848b56211a62
+icons/rule_not_near.webp	ArtWork/approved/G/rule_not_near.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	cf8c0be0d1bfb72ac09c336686da292d58b77715cf956a2bb5f3f4c1da2bff92
+icons/rule_not_under.webp	ArtWork/approved/G/rule_not_under.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	384692087fc3b0d27e019a42ea19d2f583411b253e2a51ef53420a0681983fa7
+icons/rule_not_over.webp	ArtWork/approved/G/rule_not_over.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	49a868d8365e7c98298ccb74b0e4dda8a1a201d6eea9a4b91e5c2d7605784078
+icons/lock.webp	ArtWork/approved/G/lock.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	b580cf8431bc6cece3b1803f1ee569d018d9dcba152579c619e352c91dde2d74
+ui/star_full.webp	ArtWork/approved/G/star_full.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	f2bb67fee6eafb47fdd9dec92c7be3d0dd39b76479694ce72faef27f71b3b392
+ui/star_empty.webp	ArtWork/approved/G/star_empty.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	ce8c74b415f7be07da2700e2cfd7c71182a5690cc819a4055ef530a3f3c4e09a
+ui/btn_back.webp	ArtWork/approved/G/btn_back.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	71e969490f7c372557e15004e85406d7c31a123725b944b80650caacc14302ea
+ui/btn_hint.webp	ArtWork/approved/G/btn_hint.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	1dc0375d0f286cecf7d327db6c3c5948260ef434855d0c90c00add737a44353f
+ui/tut_hand.webp	ArtWork/approved/H/tut_hand.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	d712e2c9ec37f5709d7058f26538050036827f8d996c64eb7bdacf8b02f07b56
+ui/btn_undo.webp	ArtWork/approved/G/btn_undo.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	83a9370ea0a1a20873618b0e2b480eb9611b5c65812daa5e2c6251c76e5b2810
+ui/btn_restart.webp	ArtWork/approved/G/btn_restart.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	d0e931d95ab4ddd16a2129732a1f19ca24256901e32fda6b0142163badc705d6
+residents/saber.webp	ArtWork/approved/B/saber.png	Codex CLI 0.171	2026-12-02	3f67d611572a6c2b16d6325795a74a0161b27d8f32de0af223b182ca38eb9844
+scenes/scene1.webp	ArtWork/approved/E/E1_scene_door.png	Codex CLI 0.171	2026-12-02	2acaa855f79c87bd9e651ca2748958f2d7068ba74d59262dc340b21e3513e733
+scenes/scene2.webp	ArtWork/approved/E/E2_scene_balconies.png	Codex CLI 0.171	2026-12-02	84b8f84d6fab941d48317d637c2560d4ec9809201ee4f8b034feff0501fd7b00
+scenes/scene3.webp	ArtWork/approved/E/E3_scene_widad.png	Codex CLI 0.171	2026-12-02	41bb409eaabdf271116fa937604666700a9b3bfba84cf5109d9ba1faed5ef637
+scenes/scene4.webp	ArtWork/approved/E/E4_scene_dinner.png	Codex CLI 0.171	2026-12-02	5d8c6c3417e039eb6680886d5334e305e9774c047e4e124f31a465e3d6dd8236
+decor/d1.webp	ArtWork/approved/D/D1_jasmine_pots.png	ChatGPT (Chrome)	2026-12-02	2ef7fd6a6fd420d0aa1903d5bfd43c4411ee5cd102b99c6a14e471ce8e5425cd
+decor/d2.webp	ArtWork/approved/D/D2_awning.png	ChatGPT (Chrome)	2026-12-02	c99b28b6fccf377ab49204b9e2508ae0dfeec4a72f936f2d68416242cd28064b
+decor/d3.webp	ArtWork/approved/D/D3_mailbox.png	Codex CLI 0.171	2026-12-02	dbdd8a0d186df00aee22df1bf9d754aa00408217a1b949d76990031d7b24069d
+decor/d4.webp	ArtWork/approved/D/D4_garden_bench.png	ChatGPT (Chrome)	2026-12-02	32ed2a3fbfebb74bfa34b4aa1bec234a7514c0dc25ba710757d21808a7784f4d
+decor/d5.webp	ArtWork/approved/D/D5_paint_cans.png	ChatGPT (Chrome)	2026-12-02	a44d48c8978598399a4bd832197721da09af7044de888b2e0e7c8e2dc62fc810
+decor/d6.webp	ArtWork/approved/D/D6_string_lights.png	Codex CLI 0.171	2026-12-02	8fbfdf8c1570af5f290232ffc776d1b527e5412d1067c591d9a2e00c6f56dc01
+decor/d7.webp	ArtWork/approved/D/D7_roof_garden.png	ChatGPT (Chrome)	2026-12-02	5193450504977f28974f01086d712f4cddeb5babbd82e7a63c06b7fcda77cdd1
+decor/d8.webp	ArtWork/approved/D/D8_jasmine_plaque.png	ChatGPT (Chrome)	2026-12-02	0f304c96b62f627f0628274aa17eecfcd0abbd00ca326745df1be28a1bd7ce38
+ui/btn_album.webp	ArtWork/approved/G/btn_album.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	b7efe820c4833cb16b7d9c1a353416ee6022f6b95ecaf1feae3375005cb50489
+ui/btn_settings.webp	ArtWork/approved/G/btn_settings.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	96050f00eec3e09f3658ab23e9e7eded97468f51ba9327bd1a567aa6dc1d9a1c
+anim/i1.webp	ArtWork/approved/I/I1_salma_knock.png	AutoSprite (turbo) from the approved bust	2026-12-02	a9c44d233e5b87c87ba14ff2f5bb41e0bbd0d1bc064c440e2b491373c234c826
+anim/i2.webp	ArtWork/approved/I/I2_zaid_book.png	AutoSprite (turbo) from the approved bust	2026-12-02	11702da9824065b6c3f2cc7666a3f9554ee3f899c6a829ad4b34d19165fde224
+anim/i3.webp	ArtWork/approved/I/I3_nabil_papers.png	AutoSprite (turbo) from the approved bust	2026-12-02	144fbf5cfcb57d630a1eafd9c2f254ebf801819c4b6286b178ddb153bf17a1eb
+anim/i4.webp	ArtWork/approved/I/I4_layla_mask.png	AutoSprite (turbo) from the approved bust	2026-12-02	4c1e847d09b2ea7262985fff42eff4ab039e609161314882c1c7fc6bfc2ff398
+anim/i6.webp	ArtWork/approved/I/I6_rana_sneeze.png	AutoSprite (turbo) from the approved bust	2026-12-02	0c35c35297901a1a501eba9fbcba6286a183eb4abf566b8081ed352d25be844a
+anim/i7.webp	ArtWork/approved/I/I7_rana_nose.png	AutoSprite (turbo) from the approved bust	2026-12-02	5ca62c70a3c0d0e5f69e1bc0325001058e08dde880de702fa9bbdbd98efad6f0
+anim/i8.webp	ArtWork/approved/I/I8_nour_cat.png	AutoSprite (turbo) from the approved bust	2026-12-02	e1973551954bac5f84eff9d8cecab967e42d24b78e9606c6650a071dc1a4c41a
+anim/i9.webp	ArtWork/approved/I/I9_aburami_yawn.png	AutoSprite (turbo) from the approved bust	2026-12-02	bd0fe77e1f6c07893d99f19810ff67dcdc8d1957d486cc57be7f35cf62ef1b65
+anim/i10.webp	ArtWork/approved/I/I10_widad_plant.png	AutoSprite (turbo) from the approved bust	2026-12-02	81c0bca01eafda6856c057c705cd11d7539bd3b58f72888ad0e4b575c6a3dc37
+fx/fx_dust.webp	ArtWork/approved/H/fx_dust.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	4409bb3e51744d1538108e89275ba76a7609c8e62371c0a6482b3b48e23b4dbb
+fx/fx_heart.webp	ArtWork/approved/H/fx_heart.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	2d3dc7e369a914fe4ea6cb0badce2d34ff2268b1b0060efb13fdfe30161a0a81
+fx/fx_plaster.webp	ArtWork/approved/H/fx_plaster.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	f4adf3312e6b44224b7bcf41ed8bd6e342cdefd2b6f8aaa4b68fc624305c5daa
+fx/fx_steam.webp	ArtWork/approved/H/fx_steam.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	c8f0f7d76a6ae6172d90f5323ee3a49a79ee5f3ee6605414e7eb18de13499130
+fx/fx_paper.webp	ArtWork/approved/H/fx_paper.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	d357946a492096601fd467b1433529d9073861ea77512999b626294aecce921b
+fx/fx_tissue.webp	ArtWork/approved/H/fx_tissue.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	44a0c4c5a55c7a325747f9bc506a5628fead49e6cf30090a899c5560352b79a2
+fx/fx_ball.webp	ArtWork/approved/H/fx_ball.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	44a9c2ada15190f561edfad2f669f4cc40bc2bcc41ea3da6f0c7f35a2608da5a
+ui/btn_camera.webp	ArtWork/approved/G/btn_camera.png	Codex CLI 0.171 (sheet) + slice_sheet.py	2026-12-02	f60389210bba23602130fec5382670ce33e25ccc62078417bfbb3aaf3aab145f
+stairs/terrace.webp	ArtWork/approved/J/J4_terrace.png	Codex CLI (J4, owner stairs mockup 2026-12-03, D15)	2026-12-02	7e7c28be1d54d541d900a104c2e5a883fc39633b919b653a12e2148a87646a5f
+stairs/window.webp	ArtWork/approved/J/J5_window.png	Codex CLI (J5, owner stairs mockup 2026-12-03, D15)	2026-12-02	1d62297f0c6e628b121d33b6f4d3bb30f25f956aa45d929150263dfece221ba8
+stairs/lantern.webp	ArtWork/approved/J/J6_lantern.png	Codex CLI (J6, owner stairs mockup 2026-12-03, D15)	2026-12-02	2bfe919551e8adc5d137947aaa7c8c710b3c468865447cca66e327c715b4496f
+stairs/vine.webp	ArtWork/approved/J/J7_vine.png	Codex CLI (J7, owner stairs mockup 2026-12-03, D15)	2026-12-02	21af0cde7aa1bed32242b914f0aca4df0e5a1ce5c0637b966ec6209f86555a01
+brand/logo_ar.webp	ArtWork/approved/K/K1_logo_ar.png	Owner (logo supplied 2026-12-03, D16); cut by tools/art/sticker_cut.py	2026-12-02	5612a353e5f328d4fd61209cc4544bf7dae251fa42c41432908ebd7a70821661
+brand/logo_en.webp	ArtWork/approved/K/K1_logo_en.png	Owner (logo supplied 2026-12-03, D16); cut by tools/art/sticker_cut.py	2026-12-02	904f2b3a666b4bcaa4464e788432c098eff3a5a7f04afcca089cfe182ef708b2
+bg/home_backdrop.webp	ArtWork/approved/K/K2_home_backdrop.png	Codex ImageGen (K2; owner home mockup, D16)	2026-12-02	44e526dbe409313557de44eebdd96de9483338274e86c80ef79f25b3877698a4
+brand/home_levels.webp	ArtWork/prompts/K/ref/owner_mockup_home.png	Owner home mockup (D16); direct crop	2026-12-02	4d09994b05814d01dc8a18ca1f5a00816dee594992a7a81f1b0635da2ed2222f
+brand/home_settings.webp	ArtWork/prompts/K/ref/owner_mockup_home.png	Owner home mockup (D16); direct crop	2026-12-02	243949009929265cf9fef96e83667bf01b57ab105e58f8334f35942058330441
+brand/home_album.webp	ArtWork/prompts/K/ref/owner_mockup_home.png	Owner home mockup (D16); direct crop	2026-12-02	a5334731c96abfabf380d0e9546cd88038f3265a6c587c7f4de807f7bfa024bd
+brand/home_decor.webp	ArtWork/prompts/K/ref/owner_mockup_home.png	Owner home mockup (D16); direct crop	2026-12-02	e60d8be95f383bebab4fb83262f91c371b198d9ee2e362da0d85a742a2f7448d
+brand/home_play_en.webp	ArtWork/prompts/K/ref/owner_mockup_home.png	Owner home mockup (D16); direct crop	2026-12-02	05a9d71b53fdd4b66602a0ce5b4e60b10a357bfc274682f471f41fe58b83fae8
+house/roof_dish.webp	ArtWork/approved/L/L11_dish.png	Codex CLI (L, approved mockup A 2026-12-07, D17); cut by chroma_cut.py	2026-12-02	2002f96d30f5f8193dcb5b8ad587adcb36c36ea21f87ac7c06730d75b735da65
+house/roof_laundry.webp	ArtWork/approved/L/L12_laundry.png	Codex CLI (L, approved mockup A 2026-12-07, D17); cut by chroma_cut.py	2026-12-02	b1598f0cd113f232f29e65881d6ffac1c79040bba2462a28d28161a1d15acf1f
+house/room_living_a.webp	ArtWork/approved/L/mock/living_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	3b5073a3d68e6b8a81a2af536c9cfdc7950bce1eae1365c9ce2150285ec938a4
+house/room_living_b.webp	ArtWork/approved/L/mock/living_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	d575af77beb4958d865c505775e8f6e5016fa69a40d20483d29e1887135b5551
+house/room_bedroom_a.webp	ArtWork/approved/L/mock/bedroom_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	1c6bc82e770916d472001186fbcb8ce7d50f618846f2422ed850771bc125ce6f
+house/room_bedroom_b.webp	ArtWork/approved/L/mock/bedroom_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	3ec183a004212f9a0f9a024ea2f23232dfdd7eab103e49ee265e593c49ed1b6d
+house/room_kitchen_a.webp	ArtWork/approved/L/mock/kitchen_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	c86d86da397d16abd013b27f07e596d8056925e749147603b7fa121be9f1e8f7
+house/room_kitchen_b.webp	ArtWork/approved/L/mock/kitchen_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	fa5b532cd996bfdc43ae8909fc52e473e7a8a4c5e377402c338a8e6c835aea7e
+house/room_kids_a.webp	ArtWork/approved/L/mock/kids_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	2407ca691b377b30cea21f2cbe02178ed009d3402c796ba9ac2955512593704f
+house/room_kids_b.webp	ArtWork/approved/L/mock/kids_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	ccdb7b65f54b0b4173a68622ed7dff4d26f8e05421ee796398869f903efdcd70
+house/room_reading_a.webp	ArtWork/approved/L/mock/reading_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	890dae311b7e0e0829679f7bd9090602858761ba72abf626c7809c50f12f475c
+house/room_reading_b.webp	ArtWork/approved/L/mock/reading_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	03c30195504bf381079348fe17e42e1aed0311172f7a57214aff53c8f7f5ccd5
+house/room_dining_a.webp	ArtWork/approved/L/mock/dining_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	6def53d3bd389edd1e35d0535d48fee4c7ef251b2253832d2a0a19002c1cb196
+house/room_dining_b.webp	ArtWork/approved/L/mock/dining_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	1d58f2fcc5222ff86da690b7b91deb1363d6c4a5df1f3855046d65953254c1da
+house/room_armchair_a.webp	ArtWork/approved/L/mock/armchair_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	27b988e345f03a79697700edf250314e4528085499438ad812f2f9cbd17a38ce
+house/room_armchair_b.webp	ArtWork/approved/L/mock/armchair_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	2b93cda7570e8b56dc0d8626be039d6ea82da0e886e3bf1afadae14323cae1c5
+house/room_study_a.webp	ArtWork/approved/L/mock/study_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	1acc9468f31dcccef8a969b9449b8fddcb4e624e909ceadcb817bcef46aac317
+house/room_study_b.webp	ArtWork/approved/L/mock/study_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	38ea77b9ed9a805efc81f60bdaaf13dc414bd675abb3effe9fedb96fdb62d1a6
+house/room_sewing_a.webp	ArtWork/approved/L/mock/sewing_a.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	394fb1e7291f5f914a9fa8188fd79fa104eeab941078c4d6378a34f26194fdcf
+house/room_sewing_b.webp	ArtWork/approved/L/mock/sewing_b.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	bc55aa3e61f6e56bd9eb1079fdd9f5fccdfdd15e758fcafc58f922268a4ee991
+house/stair_flight.webp	ArtWork/approved/L/mock/stair_flight.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17)	2026-12-02	5a922c75f452226b188acd1e2c0de3144cb8ec115c8d6a8caf6318554c9cee0c
+house/roof_tank.webp	ArtWork/approved/L/mock/roof_tank.png	Codex CLI (L, cut from the approved mockups A and B, owner 2026-12-07, D17); cut by chroma_cut.py	2026-12-02	9e1a3e27515f68e4020190fba30884c56715ff1b95853013d96adf7b19361978
+house/side_balcony.webp	ArtWork/approved/L/L13_side_balcony.png	Codex CLI (L, owner request 2026-12-07, D17); cut by chroma_cut.py	2026-12-02	b24963eb5f236b642f2c1b27ab56334144c24bcbb892104c6312cc17c01f1e81
+house/base_door.webp	ArtWork/approved/L/L14_arched_door.png	Codex CLI (L, owner request 2026-12-07, D17); cut by chroma_cut.py	2026-12-02	5443a40ff4d2b0c3848832ea15b667ab0db9086e0970b3c7a4cc4d3049a12751

@@ -1,0 +1,9 @@
+Tajawal (Tajawal-Bold.ttf, Tajawal-Regular.ttf), version 1.700
+
+Copied from the fonts' own name table (IDs 0, 13, 14):
+
+(c) 2017 by Boutros International. All rights reserved.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
+
+The full licence text is not reproduced here; it is published at the address above.
