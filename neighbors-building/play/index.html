@@ -9,6 +9,13 @@
     <link rel="preload" href="./fonts/Tajawal-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <script type="module" crossorigin src="./assets/index-D_jCypdp.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DRjKsfog.css">
+    <style>
+      /* Website only: navy bars outside the 9:16 game column on wide screens (board 1080x1920). */
+      html, body { background: #0f1b2d; }
+      .nb-side { position: fixed; top: 0; bottom: 0; z-index: 1000; background: #0f1b2d;
+        width: max(0px, calc((100vw - 100dvh * 0.5625) / 2)); }
+      .nb-side.l { left: 0; } .nb-side.r { right: 0; }
+    </style>
   </head>
   <body>
     <div id="app">
@@ -16,5 +23,6 @@
       <div id="ui"></div>
       <div id="safe" aria-hidden="true"></div>
     </div>
+    <div class="nb-side l" aria-hidden="true"></div><div class="nb-side r" aria-hidden="true"></div>
   </body>
 </html>
