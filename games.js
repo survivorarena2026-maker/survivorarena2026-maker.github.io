@@ -46,7 +46,7 @@ window.XO_GAMES = [
     title:   { ar: "تنّور أم محمد", en: "Umm Mohammed’s Bakery" },
     genre: "merge",
     tagline: {
-      ar: "ادمج المخبوزات، وساعد أم محمد تبني فرنها من جديد، واكتشف وصفات الدفتر في 10 فصول.",
+      ar: "ادمج المخبوزات، وساعد أم محمد تكبّر تنّورها لمخبز من جديد، واكتشف وصفات الدفتر في 10 فصول.",
       en: "Merge breads and treats, rebuild Umm Mohammed's bakery and uncover family recipes across 10 chapters."
     },
     status: "beta",
