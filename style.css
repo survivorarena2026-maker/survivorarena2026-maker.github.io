@@ -209,3 +209,24 @@ footer.site .cp{color:var(--dim);font-size:14.5px}
 .contact .mails .mail{font-size:16px;direction:ltr;margin:0}
 .hero-cta .btn.ghost,.cta-row .btn.ghost{padding:10px 24px;font-size:17px;border-width:2px}
 .contact .mails .mail{font-size:16px;margin:0;word-break:normal;overflow-wrap:anywhere}
+
+/* Social icons v2: real platform icons in XO colors, always-square boxes */
+.soc{gap:12px}
+.soc .ico{flex:0 0 46px;width:46px;height:46px;aspect-ratio:1/1;border-radius:14px;background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.soc:nth-child(odd) .ico{background:transparent;border-color:var(--orange);color:var(--orange)}
+.soc .ico svg{width:24px;height:24px;stroke-width:2}
+.soc .txt{flex:1}
+.soc .go{flex:none;width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc:nth-child(odd) .go{stroke:var(--orange)}
+.soc:nth-child(odd):hover{border-color:var(--orange)}
+[dir=ltr] .soc .go{transform:scaleX(-1)}
+.fsoc{flex:0 0 38px;aspect-ratio:1/1;border:1.5px solid var(--teal);color:var(--teal)}
+.fsoc:nth-child(odd){border-color:var(--orange);color:var(--orange)}
+.fsoc svg{width:20px;height:20px;stroke-width:2}
+.fsoc:hover{background:rgba(25,194,184,.12);color:var(--teal)}
+.fsoc:nth-child(odd):hover{background:rgba(255,122,26,.12);color:var(--orange)}
+@media(max-width:600px){.soc .ico{flex-basis:40px;width:40px;height:40px}}
+.socials>.soc{min-width:0}
+.soc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.soc .go{display:none}.soc b{font-size:16px}}
+@media(max-width:380px){.soc{padding:10px;gap:8px}.soc .ico{flex-basis:36px;width:36px;height:36px}.soc .ico svg{width:20px;height:20px}.soc b{font-size:15px}}
