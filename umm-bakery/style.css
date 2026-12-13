@@ -81,3 +81,9 @@ footer.site nav a{color:var(--muted)}
   .doc h1{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn.play{transition:none}}
+
+/* App Store badge + browser play (Dec 2026) */
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.badge-link{display:inline-block;line-height:0;transition:transform .2s}
+.badge-link:hover{transform:translateY(-2px)}
+.store-badge{display:block;width:auto;height:52px}
