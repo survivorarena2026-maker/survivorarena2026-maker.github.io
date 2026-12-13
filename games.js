@@ -49,13 +49,14 @@ window.XO_GAMES = [
       ar: "ادمج المخبوزات، وساعد أم محمد تكبّر تنّورها لمخبز من جديد، واكتشف وصفات الدفتر في 10 فصول.",
       en: "Merge breads and treats, rebuild Umm Mohammed's bakery and uncover family recipes across 10 chapters."
     },
-    status: "beta",
+    status: "live",
     added: "2026-11-30",
     icon:  "thumbs/umm-bakery-icon.jpg",
     cover: "thumbs/umm-bakery-cover.jpg",
     slide: "slides/umm-bakery.jpg",
     page:  "umm-bakery/index.html",
-    play:  "umm-bakery/play/index.html"
+    play:  "umm-bakery/play/index.html",
+    ios:   "https://apps.apple.com/app/id6843952394"
   },
   {
     id: "farmpa",
