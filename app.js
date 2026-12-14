@@ -21,10 +21,12 @@
       '<img class="store-badge en" src="store-badges/' + (ios ? 'app-store-en.svg' : 'google-play-en.png?v=2') + '" alt="' + (ios ? 'App Store' : 'Google Play') + '"></a>';
   }
   function actions(g) {
-    var h = '';
+    /* «العب الآن» بسطر لحاله، وأزرار المتاجر تحته جنب بعض */
+    var h = '', st = '';
     if (g.play) h += '<a class="btn play" href="' + esc(g.play) + '">' + t('العب الآن', 'Play now') + '</a>';
-    if (g.ios) h += badge(g.ios, 'ios');
-    if (g.android) h += badge(g.android, 'android');
+    if (g.ios) st += badge(g.ios, 'ios');
+    if (g.android) st += badge(g.android, 'android');
+    if (st) h += '<div class="stores">' + st + '</div>';
     if (!g.play && !g.ios && !g.android) h += '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
     return h;
   }
