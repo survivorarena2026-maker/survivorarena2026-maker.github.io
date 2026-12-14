@@ -21,14 +21,14 @@
       '<img class="store-badge en" src="store-badges/' + (ios ? 'app-store-en.svg' : 'google-play-en.png?v=2') + '" alt="' + (ios ? 'App Store' : 'Google Play') + '"></a>';
   }
   function actions(g) {
-    /* «العب الآن» بسطر لحاله، وأزرار المتاجر تحته جنب بعض */
-    var h = '', st = '';
-    if (g.play) h += '<a class="btn play" href="' + esc(g.play) + '">' + t('العب الآن', 'Play now') + '</a>';
-    if (g.ios) st += badge(g.ios, 'ios');
-    if (g.android) st += badge(g.android, 'android');
-    if (st) h += '<div class="stores">' + st + '</div>';
-    if (!g.play && !g.ios && !g.android) h += '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
-    return h;
+    /* نفس الهيكل لكل كرت عشان الأزرار تيجي قبال بعض بنفس الصف:
+       سطر الزر الرئيسي ← سطر المتاجر ← رابط صفحة اللعبة */
+    var main = g.play
+      ? '<a class="btn play" href="' + esc(g.play) + '">' + t('العب الآن', 'Play now') + '</a>'
+      : '<a class="btn ghost" href="' + esc(g.page) + '">' + t('صفحة اللعبة', 'Game page') + '</a>';
+    var st = (g.ios ? badge(g.ios, 'ios') : '') + (g.android ? badge(g.android, 'android') : '');
+    if (!st) st = '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
+    return '<div class="slot-main">' + main + '</div><div class="stores">' + st + '</div>';
   }
   function tags(g) {
     var gn = genres[g.genre];
@@ -47,7 +47,7 @@
           '<div><h3><a href="' + esc(g.page) + '">' + bi(g.title) + '</a></h3><div class="tags">' + tags(g) + '</div></div></div>' +
         '<p>' + bi(g.tagline) + '</p>' +
         '<div class="actions">' + actions(g) + '</div>' +
-        '<a class="more-link" href="' + esc(g.page) + '">' + t('صفحة اللعبة', 'Game page') + '</a>' +
+        '<a class="more-link' + (g.play ? '' : ' is-spacer') + '" href="' + esc(g.page) + '"' + (g.play ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + t('صفحة اللعبة', 'Game page') + '</a>' +
       '</div></article>';
   }
 
