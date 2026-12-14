@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neighbors Building — Neighbors Building</title>
-<meta name="description" content="Neighbors Building for the Neighbors Building puzzle game by Xo Games Studio.">
+<title>عمارة الجيران — لعبة ألغاز منطقية | Neighbors Building — XO Games Studio</title>
+<meta name="description" content="عمارة الجيران: سكّن الجيران في العمارة حتى يرضى الجميع. لغز منطقي هادئ ومضحك في 40 مرحلة، يُلعب من المتصفح. Neighbors Building: a cozy, funny logic puzzle by XO Games Studio.">
 <meta property="og:title" content="Neighbors Building Puzzle">
 <meta property="og:description" content="Find every neighbor a home where nobody fights. A cozy, funny logic puzzle.">
+<meta property="og:image" content="https://xogamesstudio.com/thumbs/neighbors-building-cover.jpg">
 <link rel="icon" type="image/png" href="app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="lang.js"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
   <div class="container">
     <a class="brand" href="index.html"><img class="logo" src="app-icon.png" alt=""><span class="ar">عمارة الجيران</span><span class="en">Neighbors Building</span></a>
     <nav class="site">
-      <a href="index.html" aria-current="page"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+      <a href="/"><span class="ar">الاستوديو</span><span class="en">Studio</span></a>
       <a href="support.html"><span class="ar">الدعم</span><span class="en">Support</span></a>
       <a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
       <a href="terms.html"><span class="ar">الشروط</span><span class="en">Terms</span></a>
@@ -30,23 +31,54 @@
 </header>
 <div class="ribbon"></div>
 
-<main class="container">
-<article class="doc">
+<main>
+  <section class="hero container">
+    <img class="appicon" src="app-icon.png" alt="">
+    <span class="badge-pill"><span class="ar">لغز منطقي • يُلعب من المتصفح • نسخة تجريبية</span><span class="en">Logic puzzle • Plays in your browser • Beta</span></span>
+    <h1><span class="ar">عمارة الجيران</span><span class="en">Neighbors Building</span></h1>
+    <p class="tag"><span class="ar">سكّن الجيران في العمارة حتى يرضى الجميع. لغز منطقي هادئ ومضحك: 40 مرحلة، و16 جاراً لكل واحد طبعه، بلا مؤقت وبلا خسارة.</span><span class="en">Find every neighbor a home where nobody fights. A cozy, funny logic puzzle: 40 levels, 16 neighbors each with their own temper, no timer and no losing.</span></p>
+    <a class="btn play-big" href="play/index.html"><span class="ar">العب الآن</span><span class="en">Play now</span></a>
+    <p class="soon-note"><span class="ar">قريباً على iPhone وأندرويد.</span><span class="en">Coming soon to iPhone and Android.</span></p>
+  </section>
 
-<div class="ar">
-  <h1>عمارة الجيران: لغز السكان</h1>
-  <p>سكّن الجيران في العمارة حتى يرضى الجميع. لغز منطقي هادئ ومضحك: ٤٠ مرحلة، ١٦ جاراً لكل واحد طبعه، بلا مؤقت وبلا خسارة.</p>
-  <p><a class="btn" href="play/index.html">العب الآن</a></p>
-  <p><a href="support.html">الدعم</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط</a></p>
-</div>
-<div class="en">
-  <h1>Neighbors Building Puzzle</h1>
-  <p>Find every neighbor a home where nobody fights. A cozy, funny logic puzzle: 40 levels, 16 neighbors each with their own temper, no timer and no losing.</p>
-  <p><a class="btn" href="play/index.html">Play now</a></p>
-  <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
-</div>
+  <section class="section" style="padding-top:10px"><div class="container">
+    <h2><span class="ar">العمارة</span><span class="en">The building</span></h2>
+    <p class="sub"><span class="ar">جيران وبلكونات وزرع، وسهرة على السطح</span><span class="en">Neighbors, balconies, plants and a rooftop dinner</span></p>
+    <div class="scenes">
+      <img src="play/art/scenes/scene1.webp" alt="" loading="lazy" width="480" height="480">
+      <img src="play/art/scenes/scene2.webp" alt="" loading="lazy" width="480" height="480">
+      <img src="play/art/scenes/scene3.webp" alt="" loading="lazy" width="480" height="480">
+      <img src="play/art/scenes/scene4.webp" alt="" loading="lazy" width="480" height="480">
+    </div>
+  </div></section>
 
-</article>
+  <section class="section" style="padding-top:20px"><div class="container">
+    <h2><span class="ar">كيف تُلعب</span><span class="en">How it plays</span></h2>
+    <p class="sub"><span class="ar">كل جار إله طبع، وإنت بتلاقيله الشقة المناسبة</span><span class="en">Every neighbor has a temper, you find them the right flat</span></p>
+    <div class="grid cols-2">
+      <div class="feat">
+        <div class="ic" style="background:rgba(242,179,61,.16)">🧩</div>
+        <h3><span class="ar">40 مرحلة</span><span class="en">40 levels</span></h3>
+        <p><span class="ar">ألغاز بتبلّش سهلة وبتصير أذكى مرحلة بعد مرحلة.</span><span class="en">Puzzles that start easy and get smarter level by level.</span></p>
+      </div>
+      <div class="feat">
+        <div class="ic" style="background:rgba(124,195,90,.16)">🏠</div>
+        <h3><span class="ar">16 جاراً</span><span class="en">16 neighbors</span></h3>
+        <p><span class="ar">لكل جار طبعه، ومهمتك تسكّنهم بحيث ما حدا يزعل.</span><span class="en">Each neighbor has their own temper. Your job is to place them so nobody is upset.</span></p>
+      </div>
+      <div class="feat">
+        <div class="ic" style="background:rgba(229,154,74,.16)">⏳</div>
+        <h3><span class="ar">بلا مؤقت وبلا خسارة</span><span class="en">No timer, no losing</span></h3>
+        <p><span class="ar">خذ وقتك وفكّر على راحتك، ما في عدّاد ولا خسارة.</span><span class="en">Take your time and think it through. No countdown and no game over.</span></p>
+      </div>
+      <div class="feat">
+        <div class="ic" style="background:rgba(217,85,58,.16)">🌐</div>
+        <h3><span class="ar">من المتصفح فوراً</span><span class="en">Right in your browser</span></h3>
+        <p><span class="ar">العب مباشرة من الجوال أو الكمبيوتر بدون تحميل.</span><span class="en">Play straight away on your phone or computer, no download.</span></p>
+      </div>
+    </div>
+    <p class="center-cta"><a class="btn play-big" href="play/index.html"><span class="ar">العب الآن</span><span class="en">Play now</span></a></p>
+  </div></section>
 </main>
 
 <footer class="site">
@@ -57,7 +89,7 @@
       <a href="support.html"><span class="ar">الدعم</span><span class="en">Support</span></a>
       <a href="mailto:support@xogamesstudio.com" dir="ltr">support@xogamesstudio.com</a>
     </nav>
-    <span class="cp">© 2026 Xo Games Studio — <span class="ar">جميع الحقوق محفوظة</span><span class="en">All rights reserved</span></span>
+    <span class="cp">© 2026 XO Games Studio — <span class="ar">جميع الحقوق محفوظة</span><span class="en">All rights reserved</span></span>
   </div>
 </footer>
 
