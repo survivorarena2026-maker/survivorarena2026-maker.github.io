@@ -56,7 +56,8 @@ window.XO_GAMES = [
     slide: "slides/umm-bakery.jpg",
     page:  "umm-bakery/index.html",
     play:  "umm-bakery/play/index.html",
-    ios:   "https://apps.apple.com/app/id6843952394"
+    ios:   "https://apps.apple.com/app/id6843952394",
+    android: "https://play.google.com/store/apps/details?id=com.xogamesstudio.ummbakery"
   },
   {
     id: "farmpa",
