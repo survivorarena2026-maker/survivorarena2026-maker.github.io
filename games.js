@@ -26,6 +26,22 @@ window.XO_GENRES = {
 
 window.XO_GAMES = [
   {
+    id: "captain-bahri",
+    title:   { ar: "كابتن بحري", en: "Captain Bahri" },
+    genre: "puzzle",
+    tagline: {
+      ar: "رتّب الحاويات على سفنها، وابنِ ميناءك مع كابتن بحري في 80 مرحلة و4 موانئ.",
+      en: "Sort the containers onto their ships and build your port with Captain Bahri in 80 levels and 4 ports."
+    },
+    status: "beta",
+    added: "2026-12-16",
+    icon:  "thumbs/captain-bahri-icon.jpg",
+    cover: "thumbs/captain-bahri-cover.jpg",
+    slide: "slides/captain-bahri.jpg",
+    page:  "captain-bahri/index.html",
+    play:  "captain-bahri/play/index.html"
+  },
+  {
     id: "neighbors-building",
     title:   { ar: "عمارة الجيران", en: "Neighbors Building" },
     genre: "puzzle",
