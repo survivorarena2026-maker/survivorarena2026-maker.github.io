@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .yard{position:relative;overflow:hidden;display:flex;gap:4px;padding:8px 8px 6px;align-items:stretch;background:linear-gradient(var(--yard),var(--yard2))}
 .rail{position:absolute;left:4px;right:4px;top:2px;height:6px;border-radius:3px;background:#0005;z-index:3;pointer-events:none}
 .trolley{position:absolute;top:-6px;width:30px;height:16px;margin-left:-15px;border-radius:4px;background:var(--x);box-shadow:inset 0 -3px 0 #0003;transition:left .18s ease-out;left:50%}
-.col{flex:1;min-width:0;display:flex;flex-direction:column-reverse;gap:3px;padding:6px 3px 4px;border-radius:10px;background:#ffffff0c;position:relative;overflow:visible}
+.col{flex:1;min-width:0;display:flex;flex-direction:column-reverse;align-items:stretch;gap:3px;padding:6px 3px 4px;border-radius:10px;background:#ffffff0c;position:relative;overflow:visible}
 .col:active{background:#ffffff1c}
 .col.glow{animation:glow 1s ease-in-out}
 @keyframes glow{0%,100%{box-shadow:none;background:#ffffff0c}50%{box-shadow:0 0 0 3px #fff,0 0 18px #fff;background:#ffffff30}}
@@ -1450,7 +1450,7 @@ window.G005_DATA.levels = window.G005_DATA.levels.concat([{"n":61,"port":4,"band
       slotAd: 'خانة إضافية', slotStock: 'خانة من رصيدك ({n})', undoStock: 'تراجع ({n})', retry: 'أعد المرحلة',
       unlockedPort: 'فُتح {p}', portDone: 'اكتمل بناء {p}: +2 تراجع و+1 خانة', step: 'خطوة {n}', confirm: 'تأكيد',
       built: 'مبني', decorTitle: 'زينة الميناء', decorLocked: 'الزينة تُفتح بعد اكتمال بناء ميناء الصيد',
-      sound: 'الصوت', haptics: 'الاهتزاز', language: 'اللغة', privacy: 'سياسة الخصوصية', version: 'النسخة',
+      sound: 'الصوت', haptics: 'الاهتزاز', language: 'اللغة', privacy: 'سياسة الخصوصية', privacyChoices: 'خيارات الخصوصية', version: 'النسخة',
       close: 'إغلاق', ad: 'إعلان تجريبي', adSkip: 'أغلق الإعلان قبل نهايته فلا مكافأة', locked: 'مغلق',
       dailyLocked: 'المناوبة اليومية تُفتح بعد المرحلة 10', allDone: 'أنهيت كل المراحل. المناوبة اليومية بانتظارك',
       p1: 'ميناء الصيد', p2: 'ميناء الجزيرة', p3: 'ميناء المدينة', p4: 'ميناء القمر', goldBonus: 'السفينة الذهبية: +{c}', soon: 'يُفتح بعد المرحلة {n}',
@@ -1483,7 +1483,7 @@ window.G005_DATA.levels = window.G005_DATA.levels.concat([{"n":61,"port":4,"band
       slotAd: 'Extra slot', slotStock: 'Slot from stock ({n})', undoStock: 'Undo ({n})', retry: 'Restart level',
       unlockedPort: '{p} unlocked', portDone: '{p} complete: +2 undo, +1 slot', step: 'Step {n}', confirm: 'Confirm',
       built: 'Built', decorTitle: 'Port decor', decorLocked: 'Decor unlocks when the fishing harbour is complete',
-      sound: 'Sound', haptics: 'Vibration', language: 'Language', privacy: 'Privacy policy', version: 'Version',
+      sound: 'Sound', haptics: 'Vibration', language: 'Language', privacy: 'Privacy policy', privacyChoices: 'Privacy choices', version: 'Version',
       close: 'Close', ad: 'Test ad', adSkip: 'Closing early gives no reward', locked: 'Locked',
       dailyLocked: 'The daily shift opens after level 10', allDone: 'All levels done. Your daily shift is waiting',
       p1: 'Fishing harbour', p2: 'Island harbour', p3: 'City harbour', p4: 'Moon harbour', goldBonus: 'Golden ship: +{c}', soon: 'Opens after level {n}',
@@ -3466,6 +3466,8 @@ window.G005_DATA.levels = window.G005_DATA.levels.concat([{"n":61,"port":4,"band
 
   /* ---------------- settings + dev ---------------- */
   var verTaps = 0, verT = 0;
+  /* GDPR: players in the EEA/UK can reopen the consent form from Settings (the app answers whether it is required) */
+  function privacyRequired() { try { return !!(window.AndroidApp && AndroidApp.privacyRequired && AndroidApp.privacyRequired()); } catch (e) { return false; } }
   function renderSettings() {
     var h = '<h2>' + T('settings') + '</h2>' +
       '<div class="set-row"><span>' + T('sound') + '</span><button class="switch' + (S.sound ? ' on' : '') + '" id="swSound" aria-label="sound"></button></div>' +
@@ -3476,6 +3478,7 @@ window.G005_DATA.levels = window.G005_DATA.levels.concat([{"n":61,"port":4,"band
       '<div class="set-row"><span>' + T('diffTitle') + '</span><span class="lang">' + ['easy', 'normal', 'hard'].map(function (d) { return '<button data-sd="' + d + '" class="' + (diff() === d ? 'on' : '') + '">' + T('d_' + d) + '</button>'; }).join('') + '</span></div>' +
       (fsCan() ? '<div class="set-row"><span>' + T('fullscreen') + '</span><button class="switch' + (S.fullscreen !== false ? ' on' : '') + '" id="swFs" aria-label="fullscreen"></button></div>' : '') +
       '<button class="btn ghost" id="setRestore">' + T('restore') + '</button>' +
+      (privacyRequired() ? '<button class="btn ghost" id="setPrivacy">' + T('privacyChoices') + '</button>' : '') +
       '<div class="set-row"><a href="https://xogamesstudio.com/captain-bahri/privacy.html?lang=' + S.lang + '" target="_blank" rel="noopener">' + T('privacy') + '</a><span id="verTap" style="opacity:.6;padding:12px 0 12px 12px">' + VERSION + '</span></div>' +
       '<button class="btn" id="setClose">' + T('close') + '</button>';
     $('setSheet').innerHTML = h;
@@ -3490,6 +3493,7 @@ window.G005_DATA.levels = window.G005_DATA.levels.concat([{"n":61,"port":4,"band
     $('lEn').onclick = function () { setLang('en'); };
     $('setClose').onclick = closeVeils;
     $('setRestore').onclick = restorePurchases;
+    if ($('setPrivacy')) $('setPrivacy').onclick = function () { closeVeils(); try { AndroidApp.showPrivacyOptions(); } catch (e) { } };
     $('verTap').onclick = function () {
       clearTimeout(verT); verTaps++; verT = setTimeout(function () { verTaps = 0; }, 1500);
       if (verTaps >= 7 && BUILD.dev) { verTaps = 0; closeVeils(); openDev(); }
