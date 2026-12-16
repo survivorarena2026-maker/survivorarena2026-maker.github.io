@@ -20,16 +20,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=20261216">
 <script src="../lang.js"></script>
 </head>
 <body>
 
 <header class="site">
   <div class="container">
-    <a class="brand" href="index.html"><img class="logo" src="app-icon.jpg" alt=""><span class="ar">تنّور أم محمد</span><span class="en">Umm Mohammed’s Bakery</span></a>
+    <a class="brand xo" href="/" aria-label="XO Games Studio"><svg class="mark" viewBox="0 0 200 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="22"><path stroke="#FF7A1A" d="M16 16 84 84M84 16 16 84"/><circle stroke="#19C2B8" cx="150" cy="50" r="35"/></g></svg><span class="name">Games Studio</span></a>
     <nav class="site">
-      <a href="../index.html"><span class="ar">الاستوديو</span><span class="en">Studio</span></a>
       <a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
       <button class="langbtn" onclick="toggleLang()"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
@@ -66,8 +65,12 @@
   </div></section>
 
   <section class="section"><div class="container">
-    <div class="shots ar"><img src="art/shots/ar_1_menu.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_2_board.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_3_place.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_4_map.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_5_story.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_6_storm.jpg" alt="" loading="lazy" width="420" height="840"></div>
-    <div class="shots en"><img src="art/shots/en_1_menu.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_2_board.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_3_place.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_4_map.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_5_story.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_6_storm.jpg" alt="" loading="lazy" width="420" height="840"></div>
+    <div class="gallery ar"><button class="arr left" type="button" aria-label="‹">‹</button><button class="arr right" type="button" aria-label="›">›</button>
+    <div class="shots"><img src="art/shots/ar_1_menu.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_2_board.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_3_place.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_4_map.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_5_story.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/ar_6_storm.jpg" alt="" loading="lazy" width="420" height="840"></div>
+    <div class="dots"></div></div>
+    <div class="gallery en"><button class="arr left" type="button" aria-label="‹">‹</button><button class="arr right" type="button" aria-label="›">›</button>
+    <div class="shots"><img src="art/shots/en_1_menu.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_2_board.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_3_place.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_4_map.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_5_story.jpg" alt="" loading="lazy" width="420" height="840"><img src="art/shots/en_6_storm.jpg" alt="" loading="lazy" width="420" height="840"></div>
+    <div class="dots"></div></div>
   </div></section>
 
   <section class="section"><div class="container">
@@ -99,6 +102,27 @@
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.gallery').forEach(function(g){
+  var row=g.querySelector('.shots'),dots=g.querySelector('.dots'),L=g.querySelector('.arr.left'),R=g.querySelector('.arr.right');
+  function step(){var i=row.querySelector('img');return i?i.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||14):200}
+  function max(){return row.scrollWidth-row.clientWidth}
+  function pos(){return Math.abs(row.scrollLeft)}
+  function rtl(){return getComputedStyle(row).direction==='rtl'}
+  function pages(){return Math.max(1,Math.ceil(max()/step()-0.05)+1)}
+  function go(n){var x=Math.min(max(),n*step());row.scrollTo({left:rtl()?-x:x})}
+  function build(){dots.innerHTML='';for(var k=0;k<pages();k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',String(k+1));(function(k){b.onclick=function(){go(k)}})(k);dots.appendChild(b)}upd()}
+  function upd(){var m=max();g.classList.toggle('fits',m<4);var c=Math.round(pos()/step());if(pos()>=m-4)c=pages()-1;
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===c)});
+    var atStart=pos()<4,atEnd=pos()>=m-4,r=rtl();
+    (r?R:L).disabled=atStart;(r?L:R).disabled=atEnd;}
+  L.onclick=function(){row.scrollBy({left:-step()})};R.onclick=function(){row.scrollBy({left:step()})};
+  row.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+  window.addEventListener('resize',build);row.querySelectorAll('img').forEach(function(i){i.addEventListener('load',build)});
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['dir','data-lang']});
+  build();
+});
+</script>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ca623e00e615451583eb0f8672ce6fb7"}'></script>
 </body>

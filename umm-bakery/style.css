@@ -42,7 +42,7 @@ nav.site a:hover{color:var(--hi);text-decoration:none}
 .lead{font-size:18.5px;text-align:center;color:var(--cream)}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .shots img{flex:0 0 auto;width:min(210px,42vw)!important;scroll-snap-align:start}
-html[data-lang="ar"] .shots.en,html[data-lang="en"] .shots.ar{display:none}
+html[data-lang="ar"] .gallery.en,html[data-lang="en"] .gallery.ar{display:none}
 .more{list-style:none;max-width:640px;margin:0 auto 16px;display:grid;gap:8px}
 .more li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--cream);font-size:15.5px}
 .more li::before{content:"\2726";color:var(--gold);margin-inline-end:10px}
@@ -88,3 +88,23 @@ footer.site nav a{color:var(--muted)}
 .badge-link{display:inline-block;line-height:0;transition:transform .2s}
 .badge-link:hover{transform:translateY(-2px)}
 .store-badge{display:block;width:auto;height:52px}
+
+/* ── Header: XO studio logo always, game name in the page (Dec 2026) ── */
+.brand.xo{direction:ltr;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px}
+.brand.xo .mark{width:58px;height:29px;display:block;flex:0 0 auto}
+@media(max-width:600px){.brand.xo .name{display:none!important}.brand.xo .mark{width:52px;height:26px}}
+@media(max-width:640px){nav.site a{white-space:nowrap}header.site.sub .container{position:relative;flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:8px}header.site.sub .brand{min-height:40px}header.site.sub nav.site{width:100%;justify-content:center;gap:4px 18px}header.site.sub .langbtn{position:absolute;inset-inline-end:22px;top:14px}}
+
+/* ── Screenshots gallery: no scrollbar, gold arrows + dots (Dec 2026) ── */
+.shots{scrollbar-width:none;padding-bottom:4px;scroll-behavior:smooth}
+.shots::-webkit-scrollbar{display:none}
+.gallery{position:relative}
+.gallery .arr{position:absolute;top:calc(50% - 34px);z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:rgba(42,25,14,.92);color:var(--gold);font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:opacity .2s,transform .2s}
+.gallery .arr:hover{transform:scale(1.08)}
+.gallery .arr[disabled]{opacity:0;pointer-events:none}
+.gallery .arr.left{left:-10px}.gallery .arr.right{right:-10px}
+.gallery .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.gallery .dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:width .2s,background .2s}
+.gallery .dots button.on{background:var(--gold);width:24px}
+.gallery.fits .arr,.gallery.fits .dots{display:none}
+@media(max-width:640px){.gallery .arr{display:none}}
