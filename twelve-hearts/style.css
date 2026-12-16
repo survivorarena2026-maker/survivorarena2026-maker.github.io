@@ -172,3 +172,8 @@ html[data-lang="en"] .ar{display:none !important}
   nav.site a{margin-inline-start:0}
   .langbtn{position:absolute;inset-inline-end:22px;top:12px;margin:0}
 }
+
+/* ── Header: XO studio logo always, game name in the page (Dec 2026) ── */
+.brand.xo{direction:ltr;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px}
+.brand.xo .mark{width:58px;height:29px;display:block;flex:0 0 auto}
+@media(max-width:600px){.brand.xo .name{display:none!important}.brand.xo .mark{width:52px;height:26px}}
