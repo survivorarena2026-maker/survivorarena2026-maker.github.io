@@ -3297,7 +3297,7 @@ $('bCam').addEventListener('click', () => { const f = fitZ(), Z = [f, 1.45, 1.9]
 function setLang(l) { LANG = S.settings.lang = l === 'en' ? 'en' : 'ar'; save(); applyLang(); }
 function applyLang() {
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
-  document.title = U('title') + ' · G007';
+  document.title = U('title') + ' | XO Games Studio';
   $('tTitle').textContent = U('title'); $('tSub').textContent = U('sub'); $('tSet').textContent = U('settings'); $('tLang').textContent = LANG === 'ar' ? 'English' : 'العربية';
   $('tPlay').textContent = S.ch > 0 && (S.awake || S.life.wood > 0) ? U('cont') : U('play'); $('tVer').textContent = U('version') + ' ' + D.version;
   for (const [id, t] of [['bSet', U('settings')], ['bMap', U('map')], ['bDaily', U('daily')], ['bShop', U('shop')], ['bZen', U('zen')], ['bPhoto', U('photo')], ['bCam', U('cam')], ['bMore', U('more')], ['cv', U('scene')], ['cWood', T('res.wood')], ['cFood', T('res.food')], ['cWater', T('res.water')]]) { $(id).setAttribute('aria-label', t); if (id[0] === 'b') $(id).title = t; } // أسماء الأزرار بلغة اللعبة (QA-53)
