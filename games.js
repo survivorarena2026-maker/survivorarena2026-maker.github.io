@@ -26,6 +26,22 @@ window.XO_GENRES = {
 
 window.XO_GAMES = [
   {
+    id: "duck-flood",
+    title:   { ar: "فيضان البط", en: "Duck Flood" },
+    genre: "casual",
+    tagline: {
+      ar: "اغرف البط بالشبكة قبل أن يفيض الحوض، ورمّم الحديقة، واجمع البط في 60 مرحلة.",
+      en: "Scoop the ducks before the tub overflows, restore the garden and collect ducks in 60 levels."
+    },
+    status: "beta",
+    added: "2026-12-24",
+    icon:  "thumbs/duck-flood-icon.jpg",
+    cover: "thumbs/duck-flood-cover.jpg",
+    slide: "slides/duck-flood.jpg",
+    page:  "duck-flood/index.html",
+    play:  "duck-flood/play/index.html"
+  },
+  {
     id: "living-isle",
     title:   { ar: "الجزيرة الحيّة", en: "Living Isle" },
     genre: "casual",
