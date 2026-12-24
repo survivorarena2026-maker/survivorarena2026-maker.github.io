@@ -108,3 +108,6 @@ footer.site nav a{color:var(--muted)}
 .gallery .dots button.on{background:var(--gold);width:24px}
 .gallery.fits .arr,.gallery.fits .dots{display:none}
 @media(max-width:640px){.gallery .arr{display:none}}
+
+.get-row{display:flex;justify-content:center;margin-top:26px}
+.get-row .stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
