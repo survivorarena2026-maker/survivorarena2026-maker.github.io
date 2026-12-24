@@ -33,13 +33,15 @@ window.XO_GAMES = [
       ar: "رتّب الحاويات على سفنها، وابنِ ميناءك مع كابتن بحري في 80 مرحلة و4 موانئ.",
       en: "Sort the containers onto their ships and build your port with Captain Bahri in 80 levels and 4 ports."
     },
-    status: "beta",
+    status: "live",
     added: "2026-12-16",
     icon:  "thumbs/captain-bahri-icon.jpg",
     cover: "thumbs/captain-bahri-cover.jpg",
     slide: "slides/captain-bahri.jpg",
     page:  "captain-bahri/index.html",
-    play:  "captain-bahri/play/index.html"
+    play:  "captain-bahri/play/index.html",
+    ios:   "https://apps.apple.com/app/id6848594055",
+    android: "https://play.google.com/store/apps/details?id=com.xogames.captainbahri"
   },
   {
     id: "neighbors-building",
