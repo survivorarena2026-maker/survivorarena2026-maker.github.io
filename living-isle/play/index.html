@@ -329,6 +329,31 @@ body.zen .moreP{display:none!important}
 .md .mb{padding-inline-end:10px}
 html:not(.xo-framed).ingame #xoFull{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;z-index:39}
 a.lnk{color:#1c6476;font-weight:800;text-decoration:underline}
+/* ردود الفعل 0.7.0 */
+html.gf #xoRoot button{transition:scale .09s ease-out}
+html.gf #xoRoot button:active:not(:disabled){scale:.96}
+html.gf .res .cap .bar{transition:transform .3s ease-out}
+html.gf .prog b,html.gf .meter b{transition:width .35s ease-out}
+html.gf .md{animation:none}
+/* (0.7.0) خطوط رفيعة كانت تبيّن بين قطع الإطارات على شاشات اللابتوب (تكبير 100% و125%): بطانة بنفس لون الإطار تحته */
+body.art .res .cap{background:linear-gradient(#3f2719,#3f2719) 50% 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}
+body.art .goal{background:linear-gradient(#f8edc7,#f8edc7) 50% 50%/calc(100% - 14px) calc(100% - 14px) no-repeat border-box}
+body.art .card{background:linear-gradient(#faefd3,#faefd3) 50% 50%/calc(100% - 10px) calc(100% - 10px) no-repeat border-box}
+body.art .shopc{background:linear-gradient(#faefd3,#faefd3) 50% 50%/calc(100% - 10px) calc(100% - 10px) no-repeat border-box}
+body.art .tabs button{background:linear-gradient(#8b6339,#8b6339) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .tabs button.on{background:linear-gradient(#f8ba48,#f8ba48) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .mid-btn,body.art .foot button,body.art .sl{background:linear-gradient(#8b6339,#8b6339) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .card .act,body.art .md .btns button{background:linear-gradient(#40804d,#40804d) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .card .act:active:not(:disabled),body.art .md .btns button:active:not(:disabled){background:linear-gradient(#30673a,#30673a) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .card .act:disabled{background:linear-gradient(#e2d1ac,#e2d1ac) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .goal .gb,body.art .shopc button,body.art .md .btns button.warn,body.art .big-btn,body.art .md .sl.gbtn:not(:disabled){background:linear-gradient(#fb8260,#fb8260) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .goal .gb:active:not(:disabled),body.art .shopc button:active:not(:disabled),body.art .big-btn:active{background:linear-gradient(#dc5f42,#dc5f42) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .goal .gb:disabled,body.art .shopc button:disabled{background:linear-gradient(#e2d1ac,#e2d1ac) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .md .mid-btn,body.art .md .sl:not(.gbtn),body.art .md .sl.gbtn:disabled,body.art .row2 button,body.art .jobs button,body.art .md .btns button.sec{background:linear-gradient(#f4e6c4,#f4e6c4) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .jobs button.on,body.art .row2 button.on,body.art .foot button.on{background:linear-gradient(#40804d,#40804d) 50% 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+body.art .md{background:linear-gradient(#faefd0,#faefd0) 50% 50%/calc(100% - 24px) calc(100% - 24px) no-repeat border-box}
+body.art .row2 .fd.ok:disabled{background:none}
+.gfly{position:fixed!important;left:0;top:0;width:22px!important;height:22px!important;z-index:42;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 </style>
 </head>
 <body>
@@ -387,7 +412,7 @@ a.lnk{color:#1c6476;font-weight:800;text-decoration:underline}
 <script>// G007 «الجزيرة الحيّة» — كل أرقام اللعبة بمكان واحد (GDD 1.1 القسم 5 و6، المعيار 10)
 // كل رقم هون مؤقت لحد ما ينقاس بالبوت (المعيار 21، ق25)
 const DATA = {
-  version: '0.6.3',
+  version: '0.7.2',
   saveKey: 'xo_g007_save',
   cycle: 130, day: 90,                       // الدورة: نهار 90 وليل 40
   res: ['wood', 'food', 'water'],
@@ -571,16 +596,16 @@ TXT.ar = {
     friendUp: 'الصداقة مع {n}: المستوى {l}', greet: 'صباح الخير!', rumble1: 'سليم: ما هذه الهزّة؟ الأرض تتحرك تحتي!', rumble2: 'سليم: هذه الجزيرة… كأنها تتنفّس؟', pet: 'صدفة سعيدة', saved: '✔',
     goalFire: 'اجمع حطبًا للنار', goalFire2: 'ابنِ نار المخيم', goalRain: 'ابنِ مُجمِّع مياه المطر', goalSwim: 'صدفة تسبح… شيء ما يقترب', goalPrep: 'استعدّ للضيف القادم: خيمة وطعام وماء',
     goalSurvive: 'اصمدوا {n|ليلة واحدة|ليلتين|ليالٍ|ليلة} أمام {m}', goalDefend: 'ابنِ سورًا وبرجًا، وفعِّل الحراسة الليلية', goalBoss: 'اهزموا الزعيم: {m}', goalBuild: 'ابنِ: {b}', goalBeach: 'اقتربت صدفة من شاطئ الأمهات', goalEnd: 'انتهت السنة! صدفة جاهزة لهجرة جديدة', goalRoute: 'اختر طريق صدفة',
-    tapPalm: 'المس النخلة', smallStore: 'المخزن صغير: طوِّر المخزن أولًا', needTower: 'ابنِ برج جوز الهند ليضرب الزعيم', tipNight: 'الليلة هجوم: فعِّل الحراسة لأحد الناس من تبويب الناس',
+    tapPalm: 'المس النخلة', tapRod: 'المس الصنّارة أو خيطها لتصيد', tapRain: 'المس مُجمِّع المطر لتأخذ الماء', rodFirst: 'ابنِ الصنّارة أولًا لتصيد', fightFirst: 'اصدُد الوحوش أولًا!', smallStore: 'المخزن صغير: طوِّر المخزن أولًا', needTower: 'ابنِ برج جوز الهند ليضرب الزعيم', tipNight: 'الليلة هجوم: فعِّل الحراسة لأحد الناس من تبويب الناس',
     prod: '⁦+{n}%⁩ إنتاج', speed: '⁦+{n}%⁩ سرعة', capB: '⁦+{n}%⁩ سعة', offB: '⁦+{n}⁩ دقيقة غياب',
     rewards: 'مكافآت بلا إعلانات', team: 'نسخة الفريق', speedBtn: 'السرعة ⁦×{n}⁩', sketch: 'رسوم الدفعتين 1 و2',
-    help: 'شرح اللعبة', helpBody: ['يجمع الناس الحطب والطعام والماء وحدهم، حتى في أثناء غيابك.', 'ابنِ المباني وطوِّرها من تبويب البناء، وكل مبنى يظهر على ظهر صدفة.', 'بدءًا من المستوى الثاني تحتاج المباني إلى طعام أو ماء مع الحطب، فوزِّع الناس على الأعمال.', 'تسبح صدفة نحو محطات القصة. أطعِمها ونظِّف قوقعتها لتسبح أسرع.', 'في الليل تهاجم الوحوش، فتصدّها الأسوار والأبراج والحراس، ويمكنك أن تلمس الوحش لترميه بجوزة هند.', 'قبل كل ليلة تعرف إن كانت هادئة أو صعبة، فزِد الحراس قبل الليالي الصعبة.', 'كلما بنيتَ أكثر سبحت صدفة أسرع، والمكافآت تُحفظ لك حتى فوق سعة المخزن.', 'شريط الهدف أسفل المشهد يخبرك دائمًا بالخطوة التالية.'],
+    help: 'شرح اللعبة', helpBody: ['يجمع الناس الحطب والطعام والماء وحدهم، حتى في أثناء غيابك.', 'ابنِ المباني وطوِّرها من تبويب البناء، وكل مبنى يظهر على ظهر صدفة.', 'بدءًا من المستوى الثاني تحتاج المباني إلى طعام أو ماء مع الحطب، فوزِّع الناس على الأعمال.', 'تسبح صدفة نحو محطات القصة. أطعِمها ونظِّف قوقعتها لتسبح أسرع.', 'في الليل تهاجم الوحوش، فتصدّها الأسوار والأبراج والحراس، ويمكنك أن تلمس الوحش لترميه بجوزة هند.', 'قبل كل ليلة تعرف إن كانت هادئة أو صعبة، فزِد الحراس قبل الليالي الصعبة.', 'كلما بنيتَ أكثر سبحت صدفة أسرع، والمكافآت تُحفظ لك حتى فوق سعة المخزن.', 'المس النخلة للحطب، والصنّارة أو خيطها للطعام، ومُجمِّع المطر للماء. وما دام في المشهد وحش فاللمس للضرب فقط.', 'شريط الهدف أسفل المشهد يخبرك دائمًا بالخطوة التالية.'],
   },
   res: { wood: 'حطب', food: 'طعام', water: 'ماء' },
   b: {
     fire: ['نار المخيم', 'نشاط الناس +{p}% · الحطب +{w}%', 'دفء ونور في الليل'],
     rain: ['مُجمِّع مياه المطر', 'الماء ⁦×{x}⁩', 'يتيح عمل جلب الماء'],
-    rod: ['صنّارة وشبكة', 'الصيد ⁦×{x}⁩', 'يعزِّز الصيد'],
+    rod: ['صنّارة وشبكة', 'الصيد ⁦×{x}⁩', 'الصيد باللمس، وصيد أكثر'],
     tent: ['خيمة', 'أماكن النوم: {n}', 'مكان نوم لضيفين'],
     store: ['مخزن', 'السعة {n}', 'يزيد السعة'],
     wall: ['سور خشبي', 'صلابة كل جهة {n} · الدفاع +{p}%', 'يصدّ الوحوش ويقوّي الأبراج والحراس'],
@@ -725,16 +750,16 @@ TXT.en = {
     friendUp: 'Friendship with {n}: level {l}', greet: 'Good morning!', rumble1: 'Salim: Whoa, did the ground just move?!', rumble2: 'Salim: This island… is it breathing?', pet: 'Shelly is happy', saved: '✔',
     goalFire: 'Gather wood for a fire', goalFire2: 'Build the campfire', goalRain: 'Build the rain collector', goalSwim: 'Shelly is swimming… something ahead', goalPrep: 'Get ready for a guest: tent, food and water',
     goalSurvive: 'Hold out {n|night|nights} against {m}', goalDefend: 'Build a wall and a tower, and turn on night guards', goalBoss: 'Defeat the boss: {m}', goalBuild: 'Build: {b}', goalBeach: "Shelly is near Mothers' Beach", goalEnd: 'The year is done! Shelly is ready to migrate', goalRoute: "Choose Shelly's path",
-    tapPalm: 'Tap the palm', smallStore: 'Storage too small: upgrade the storehouse first', needTower: 'Build a coconut tower to hit the boss', tipNight: 'Attack tonight: set a guard in the People tab',
+    tapPalm: 'Tap the palm', tapRod: 'Tap the rod or its line to fish', tapRain: 'Tap the rain collector for water', rodFirst: 'Build the rod first to fish', fightFirst: 'Repel the monsters first!', smallStore: 'Storage too small: upgrade the storehouse first', needTower: 'Build a coconut tower to hit the boss', tipNight: 'Attack tonight: set a guard in the People tab',
     prod: '+{n}% production', speed: '+{n}% speed', capB: '+{n}% storage', offB: '+{n} min away',
     rewards: 'Rewards without ads', team: 'Team build', speedBtn: 'Speed ×{n}', sketch: 'Art batches 1–2',
-    help: 'How to play', helpBody: ['Your people gather wood, food and water on their own, even while you are away.', 'Build and upgrade from the Build tab: every building appears on Shelly’s back.', 'From level 2 on, buildings also need food or water besides wood, so spread your people across jobs.', 'Shelly swims to the story stops. Feed her and clean her shell so she swims faster.', 'At night monsters attack: walls, towers and guards stop them, and you can tap a monster to throw a coconut.', 'Before each night you learn if it will be calm or hard, so add guards before hard nights.', 'The more you build, the faster Shelly swims. Rewards are kept even above your storage limit.', 'The goal bar under the scene always tells you what is next.'],
+    help: 'How to play', helpBody: ['Your people gather wood, food and water on their own, even while you are away.', 'Build and upgrade from the Build tab: every building appears on Shelly’s back.', 'From level 2 on, buildings also need food or water besides wood, so spread your people across jobs.', 'Shelly swims to the story stops. Feed her and clean her shell so she swims faster.', 'At night monsters attack: walls, towers and guards stop them, and you can tap a monster to throw a coconut.', 'Before each night you learn if it will be calm or hard, so add guards before hard nights.', 'The more you build, the faster Shelly swims. Rewards are kept even above your storage limit.', 'Tap the palm for wood, the rod or its line for food, and the rain collector for water. While a monster is in view, taps only throw coconuts.', 'The goal bar under the scene always tells you what is next.'],
   },
   res: { wood: 'wood', food: 'food', water: 'water' },
   b: {
     fire: ['Campfire', 'People work {p}% faster · wood +{w}%', 'Warmth and light at night'],
     rain: ['Rain collector', 'Water ×{x}', 'Unlocks the water job'],
-    rod: ['Rod and net', 'Fishing ×{x}', 'Better fishing'],
+    rod: ['Rod and net', 'Fishing ×{x}', 'Tap to fish, bigger catch'],
     tent: ['Tent', 'Beds: {n}', 'Beds for two guests'],
     store: ['Storehouse', 'Storage {n}', 'More storage'],
     wall: ['Wooden wall', '{n} toughness per side · defense +{p}%', 'Blocks monsters and strengthens towers and guards'],
@@ -1263,8 +1288,8 @@ const Core = (() => {
     return ev;
   }
   function tapGather(s, N, r) { // جمع باللمس مع حد 6 بالثانية
-    if (!RES.includes(r) || (r === 'water' && !lvl(s, 'rain'))) return 0;
-    if (r === 'food' && !s.awake && s.ch < 2) return 0;
+    if (!RES.includes(r) || (r === 'water' && !lvl(s, 'rain')) || (r === 'food' && !lvl(s, 'rod'))) return 0; // كل مورد من أداته (0.7.2)
+    if (N.active && N.list.length) return 0; // في وحش بالمشهد: اللمس للضرب بس (0.7.2)
     if (N.tapBucket < 1) return 0;
     N.tapBucket -= 1;
     const amt = Math.max(D.tap.amount * (1 + 0.1 * lvl(s, 'fire')), D.tap.sec * grossRate(s)[r]) * (fl(s, 'salim') >= 5 ? 2 : 1);
@@ -2027,6 +2052,22 @@ const AU = (() => {
     if (night && t > nextCrack && S.b && S.b.fire) { nz(t, R(0.02, 0.05), 'bandpass', R(1500, 3500), 1200, 2, R(0.02, 0.06), 0.002, amb, true); nextCrack = t + R(0.08, 0.6); } // طقطقة النار
   }
   const FX = {
+    // ردود الفعل (0.7.0): نفس العيلة، أهدى من أصوات اللعبة الأساسية
+    gwood: p => { const t = ctx.currentTime; knock(t, 360 * p, 150 * p, 0.08, 0.3); nz(t + 0.015, 0.2, 'bandpass', 3000, 1700, 0.8, 0.06, 0.03, null, true); },   // طقّة خشب وحفيف سعف
+    gwater: p => { const t = ctx.currentTime; bubble(t, 0.17); bubble(t + 0.06, 0.1); },                                                                      // نقطتين مي
+    gfood: p => { const t = ctx.currentTime; nz(t, 0.24, 'bandpass', 1000 * p, 2100, 0.8, 0.11, 0.02, null, true); bubble(t + 0.09, 0.1); },                 // رشّة صغيرة
+    gdeny: () => { const t = ctx.currentTime; knock(t, 170, 110, 0.08, 0.2); knock(t + 0.1, 150, 95, 0.08, 0.2); },
+    gmallet: () => { const t = ctx.currentTime; knock(t, 250, 95, 0.09, 0.38); nz(t, 0.05, 'bandpass', 1700, 900, 1.2, 0.09, 0.002, null, true); },            // دقّة شاكوش خشب
+    gset: () => { const t = ctx.currentTime; knock(t, 140, 62, 0.13, 0.36); nz(t, 0.26, 'lowpass', 1300, 380, 0.7, 0.2, 0.02); },                               // المبنى قعد على الرمل
+    gthrow: () => nz(ctx.currentTime, 0.14, 'bandpass', 800, 1900, 1, 0.08, 0.05, null, true),
+    gbonk: () => { const t = ctx.currentTime; knock(t, 430, 200, 0.07, 0.4); knock(t, 150, 70, 0.1, 0.28); },                                                  // جوزة هند فاضية
+    gdown: () => { const t = ctx.currentTime; nz(t, 0.2, 'lowpass', 1300, 320, 0.7, 0.16, 0.01); bubble(t + 0.08, 0.15); bubble(t + 0.15, 0.11); },
+    gice: () => { const t = ctx.currentTime; for (let i = 0; i < 3; i++) nz(t + i * 0.035, 0.05, 'bandpass', 4600 - i * 500, 3800, 5, 0.12, 0.002, null, true); },
+    gknock: () => knock(ctx.currentTime, 200, 95, 0.07, 0.16),
+    gcrack: () => { const t = ctx.currentTime; for (let i = 0; i < 3; i++) knock(t + i * 0.06, 230 - i * 30, 90, 0.08, 0.32); nz(t, 0.18, 'bandpass', 1500, 700, 0.9, 0.14, 0.003, null, true); },
+    grumble: () => { const t = ctx.currentTime; nz(t, 1.9, 'lowpass', 170, 80, 0.8, 0.55, 0.4); nz(t + 0.3, 1.7, 'bandpass', 700, 1500, 0.6, 0.07, 0.6, null, true); }, // مي كبيرة بتتحرك
+    gcoo: () => { const t = ctx.currentTime; bubble(t, 0.13); bubble(t + 0.1, 0.1); },
+    gmunch: () => { const t = ctx.currentTime; nz(t, 0.07, 'bandpass', 1400, 900, 1.2, 0.12, 0.004, null, true); knock(t, 220, 130, 0.05, 0.13); },
     tap: () => { const t = ctx.currentTime; knock(t, 420, 160, 0.07, 0.35); nz(t, 0.05, 'bandpass', 2400, 1600, 1.5, 0.08, 0.002); },          // طقّة خشب خفيفة
     build: () => { const t = ctx.currentTime; for (let i = 0; i < 3; i++) { knock(t + i * 0.13, 260, 90, 0.09, 0.45); nz(t + i * 0.13, 0.06, 'bandpass', 1800, 900, 1.2, 0.12, 0.002, null, true); } }, // دقّات شاكوش على خشب
     coin: () => { const t = ctx.currentTime; nz(t, 0.09, 'bandpass', 4200, 3600, 6, 0.12, 0.002, null, true); nz(t + 0.06, 0.12, 'bandpass', 5200, 4400, 7, 0.09, 0.002, null, true); }, // خشخشة صدف
@@ -2039,7 +2080,7 @@ const AU = (() => {
   };
   return {
     unlock() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); },
-    play(k) { if (!ctx || !S.settings.sfx || !on) return; const t = ctx.currentTime; live = live.filter(x => x > t); if (live.length >= 3 && k !== 'win') return; live.push(t + (k === 'win' ? 0.9 : k === 'night' ? 1.2 : 0.2)); /* 3 أصوات بالكثير مع بعض */ try { FX[k] && FX[k](); } catch (e) {} },
+    play(k, p) { if (!ctx || !S.settings.sfx || !on) return; const t = ctx.currentTime; live = live.filter(x => x > t); if (live.length >= 3 && k !== 'win') return; live.push(t + (k === 'win' ? 0.9 : k === 'night' ? 1.2 : 0.2)); /* 3 أصوات بالكثير مع بعض */ try { FX[k] && FX[k](p || 1); } catch (e) {} },
     tick(now) { if (!ctx) return; try { ambience(on && S.settings.music && inGame); } catch (e) {} },
     pause() { on = false; if (ctx) { stopLayers(); ctx.suspend && ctx.suspend(); } },
     resume() { on = true; if (ctx && ctx.resume) ctx.resume(); },
@@ -2063,7 +2104,7 @@ function next() {
   $('adbar').style.display = 'none'; $('adbar').firstChild.style.width = '0';
   const bt = $('mdBtns'); bt.textContent = '';
   for (const x of open.btns || [{ t: U('close') }]) { const e = document.createElement('button'); e.textContent = x.t; if (x.cls) e.className = x.cls; if (x.dis) e.disabled = true; e.addEventListener('click', () => { AU.play('pop'); x.fn ? x.fn(bt) : next(); }); bt.appendChild(e); }
-  bidiTree(md); ov.classList.add('on'); b.scrollTop = 0;
+  bidiTree(md); ov.classList.add('on'); b.scrollTop = 0; GF.modal(md);
 }
 function reopen() { if (open && open.mount) { const b = $('mdB'), st = b.scrollTop; b.textContent = ''; if (open.html) b.innerHTML = open.html; open.mount(b); bidiTree(b); b.scrollTop = st; } }
 /* ---------- السحب بالإصبع (0.6.2) ----------
@@ -2136,8 +2177,8 @@ function showCard(id, end) {
   const stM = k => b => { const im = document.createElement('img'); im.className = 'stimg'; im.alt = ''; im.src = icSrc(k); b.prepend(im); };
   pages.forEach((pg, i) => { const sk = SA[Math.min(i, SA.length - 1)]; const useSt = sk && UIC.has(sk) && document.body.classList.contains('art') && (i < SA.length); modal({ chap: cardLabel(id), title: pg.t, body: pg.p.map(t => ({ t })), mount: useSt ? stM(sk) : i === 0 ? mount : null, end: i === pages.length - 1 ? () => { S.unseen = S.unseen.filter(x => x !== id); save(); if (end) end(); } : null, btns: [{ t: i < pages.length - 1 ? U('next') : U('go') }] }); });
 }
-let banT = 0; function banner(t, d) { $('ban').textContent = t; $('ban').classList.add('on'); banT = d || 2.6; }
-let toastT = 0; function toast(t, d) { $('toast').textContent = t; $('toast').classList.add('on'); toastT = d || 2; }
+let banT = 0; function banner(t, d) { $('ban').textContent = t; $('ban').classList.add('on'); banT = d || 2.6; GF.ui($('ban')); }
+let toastT = 0; function toast(t, d) { $('toast').textContent = t; $('toast').classList.add('on'); toastT = d || 2; GF.ui($('toast')); }
 
 /* ---------- الإعلانات التجريبية (ق30: مهلة 6 ثواني، ومكافأة وحدة) ---------- */
 function watchAd(bt, onOk, place) {
@@ -2195,7 +2236,7 @@ function buildList() {
   }
   // صدفة
   const sf = el(`<div class="nm">${esc(U('hunger'))} <em class="hv"></em></div><div class="meter hu"><b></b></div><div class="row2"><button class="fd"></button><button class="pt"></button></div><div class="meta bn"></div><div class="meta cm"></div>`, 'card wide'); cards.sadfa = sf; L.appendChild(sf);
-  sf.querySelector('.fd').addEventListener('click', () => { const r = C.feed(S); if (r === 'ok') { AU.play('coin'); save(); burst('hearts'); mood('eat', 2.6); refresh(); } else if (r === 'poor') { AU.play('bad'); toast(capPlain('food')); } });
+  sf.querySelector('.fd').addEventListener('click', () => { const r = C.feed(S); if (r === 'ok') { save(); if (!GF.feed()) { AU.play('coin'); burst('hearts'); mood('eat', 2.6); } refresh(); } else if (r === 'poor') { AU.play('bad'); toast(capPlain('food')); } });
   sf.querySelector('.pt').addEventListener('click', () => { const r = C.pet(S, today()); if (r === 'ok') { AU.play('coin'); burst('hearts'); toast(U('pet')); save(); } else toast(U('pet')); refresh(); });
   const bo = el('<div class="nm"><span class="n"></span></div><div class="meta"></div><button class="act"></button>'); cards.boost = bo; L.appendChild(bo);
   bo.querySelector('.act').addEventListener('click', () => {
@@ -2219,10 +2260,10 @@ let lastB = 0, lastPerm = 0;
 function doBuild(k) {
   const now = performance.now(); if (now - lastB < 150) return; lastB = now; // ضغطتين ورا بعض = بناء واحد (ق15)
   const r = C.build(S, k, N);
-  if (r === 'ok') { AU.play('build'); vibe(15); save(); refresh(); toast(T('b.' + k)[0] + ' ✔'); burst('build', k); }
+  if (r === 'ok') { if (!GF.on) { AU.play('build'); vibe(15); } save(); if (!GF.build(k)) burst('build', k); refresh(); if (S.b[k] === 1 && (k === 'rod' || k === 'rain')) toast(U(k === 'rod' ? 'tapRod' : 'tapRain'), 3.4); else toast(T('b.' + k)[0] + ' ✔'); }
   else if (r === 'poor') { AU.play('bad'); }
 }
-function setTab(t) { listDrag.stop(); tab = t; for (const x of ['B', 'P', 'S', 'T']) { $('tab' + x).classList.toggle('on', x === t); $('tab' + x).setAttribute('aria-selected', x === t); } $('list').scrollTop = 0; refresh(true); }
+function setTab(t) { listDrag.stop(); tab = t; for (const x of ['B', 'P', 'S', 'T']) { $('tab' + x).classList.toggle('on', x === t); $('tab' + x).setAttribute('aria-selected', x === t); } $('list').scrollTop = 0; refresh(true); GF.tab(); }
 for (const x of ['B', 'P', 'S', 'T']) $('tab' + x).addEventListener('click', () => { AU.play('tap'); setTab(x); });
 function show(e, on) { if (e) e.style.display = on ? '' : 'none'; }
 // الكسور (0 / 15) بالعربي لازم تنقرا من اليسار لليمين، فبنعزلها
@@ -2258,7 +2299,7 @@ function refresh(force) {
     const more = isMax ? C.moreAt(S, k) : 0;
     setH(meta, '<span class="ef">' + (lv && !isMax ? effNext(k, lv) : esc(eff)) + '</span>' + (isMax ? '' : Object.keys(cost).map(r => capHTML(r, cost[r], S[r] < cost[r])).join('')) + (tooBig ? `<span class="cap lt miss">${esc(U('smallStore'))}</span>` : slow ? `<span class="cap lt miss">${esc(T('ui.lackR.' + slow))}</span>` : '') + (more ? `<span class="cap lt">${esc(more === S.ch + 1 ? U('moreNext') : U('moreLater', { n: more }))}</span>` : ''));
     const wait = miss.length && !tooBig && !slow ? Math.max(...miss.map(r => (cost[r] - S[r]) / net[r])) : 0;
-    setH(b, esc(isMax ? U('max') : lv ? U('upgrade') : U('build')) + (wait ? `<small>⏱ ${shortT(wait)}</small>` : '')); b.disabled = isMax || miss.length > 0;
+    setH(b, esc(isMax ? U('max') : lv ? U('upgrade') : U('build')) + (wait ? `<small>⏱ ${shortT(wait)}</small>` : '')); b.disabled = isMax || miss.length > 0; GF.ready('B' + k, b);
   }
   // الناس
   const showGuard = S.ch >= 3;
@@ -2393,7 +2434,7 @@ function goal() {
     s = `<span class="lt">${esc(U('needs'))}</span> ` + capHTML('food', need.food, S.food < need.food) + capHTML('water', need.water, S.water < need.water) + (S.people.length + 1 > C.beds(S) ? `<span class="cap lt miss wide">🛏️ ${esc(U('needBed'))}</span>` : ''); /* المطلوب أول، ونقص المكان بسطر لحاله */
     b = { t: U('welcome'), ok: chk.ok, fn: () => tryWelcome(w) };
     goalId = 'welcome_' + w;
-    if (chk.ok) goalTarget = { el: btn }; else if (chk.miss.includes('bed')) goalTarget = { el: cards.Btent && cards.Btent.querySelector('.act') }; else if (chk.miss.includes('water') && !S.b.rain) goalTarget = { el: cards.Brain.querySelector('.act') };
+    if (chk.ok) goalTarget = { el: btn }; else if (chk.miss.includes('bed')) goalTarget = { el: cards.Btent && cards.Btent.querySelector('.act') }; else if (chk.miss.includes('water') && !S.b.rain) goalTarget = { el: cards.Brain.querySelector('.act') }; else if (chk.miss.includes('food') && !S.b.rod) goalTarget = { el: cards.Brod.querySelector('.act') }; else if (chk.miss.includes('food')) { goalTarget = { x: 'rod' }; goalId = 'tap_rod'; } else if (chk.miss.includes('water')) { goalTarget = { x: 'rain' }; goalId = 'tap_rain'; }
     if (goalTarget && goalTarget.el && tab !== 'B' && goalTarget.el !== btn) goalTarget = { el: $('tabB') };
   } else if (C.needRoute(S)) { t = U('goalRoute'); b = { t: U('routeT'), ok: true, fn: askRoute }; goalId = 'route'; goalTarget = { el: btn }; }
   else if (S.ch <= 1) {
@@ -2421,7 +2462,7 @@ function goal() {
     if (q && (S.b.rain || r === 'food')) { goalId = 'thirst'; goalTarget = { el: tab === 'P' ? cards['P' + q.id].querySelector(`[data-j=${r}]`) : $('tabP') }; }
   }
   else if (S.coldNow) s = `<span class="cap lt miss">${esc(U('cold'))}</span>` + s;
-  setTxt(g, t); setH(sub, s);
+  setTxt(g, t); setH(sub, s); GF.goal(t);
   pg.classList.toggle('hide', p < 0); if (p >= 0) pg.firstChild.style.width = Math.max(0, Math.min(100, p * 100)) + '%';
   btn.classList.toggle('on', !!b); if (b) { setTxt(btn, b.t); btn.disabled = !b.ok; btn.onclick = b.fn; }
 }
@@ -2429,7 +2470,7 @@ let welcoming = false;
 function tryWelcome(id) {
   if (welcoming) return; welcoming = true; // ضغطتين ما بيستقبلوا مرتين (ق15)
   const r = C.welcome(S, id);
-  if (r === 'ok') { save(); AU.play('win'); showCard('in_' + id); refresh(true); unlockUI(); }
+  if (r === 'ok') { save(); AU.play('win'); GF.welcome(id); if (GF.on && !S.unseen.includes('in_' + id) && S.log.includes('in_' + id)) { S.unseen.push('in_' + id); save(); } GF.beat(1.5, () => showCard('in_' + id)); refresh(true); unlockUI(); }
   else { const m = C.canWelcome(S, id).miss; AU.play('bad'); banner(m.includes('bed') ? U('needBed') : U('needRes', { r: m.map(x => T('res.' + x)).join(LANG === 'ar' ? ' و' : ' and ') })); } // الناقص الحقيقي (QA-44)
   welcoming = false;
 }
@@ -2443,7 +2484,7 @@ function askRoute() {
 function askMigrate() {
   if (!S.beachDone) return;
   modal({ title: U('migrateQ'), body: [{ t: U('yearSum', { d: Math.max(1, S.day - S.yd + 1), k: Math.max(0, S.kills - S.yk), a: S.album.length }) }, { t: U('migrateBody') }, { html: esc(U('migrateGet')) + ` <span class="cap lt"><i class="ic gold"></i>${C.migrateGold(S)}</span>` }], btns: [
-    { t: U('migrate'), fn: bt => { lockAll(bt); const g = C.migrate(S); N = C.night(S); save(); next(); if (g != null) { AU.play('win'); showCard('year'); } refresh(true); } },
+    { t: U('migrate'), fn: bt => { lockAll(bt); const g = C.migrate(S); N = C.night(S); save(); next(); if (g != null) { AU.play('win'); GF.clear(); GF.year(); GF.beat(1.6, () => showCard('year')); } refresh(true); } },
     { t: U('notNow'), cls: 'sec' },
   ] });
 }
@@ -2527,6 +2568,7 @@ const ASLOT = { palm: [0.06, 0], mill: [0.24, 0], bolt: [0.6, 0.04], tent2: [-0.
 const F2K = {}; // من موقع الخطة القديمة للمفتاح
 const JOB_AT = { wood: 0.1, food: 0.62, water: 0.22 }, JOB_ART = { wood: -0.06, food: 0.62, water: 0.3 };
 // مناطق الشغل بالرسوم (0.4.8): كل شغلة إلها 7 أماكن بصفين [مكان، عمق] حتى ما حدا يوقف فوق حدا. الصيادين على طرف الجزيرة اليمين وجهن للبحر
+let RZ = null; const WZ = {}; // أماكن اللمس: الصنارة وخيطها، وكل عامل على شغله (بتتعبى وقت الرسم)
 const JOB_SPOTS = { food: [[0.8, 0.94], [0.62, 1], [0.94, 0.76], [0.7, 0.74], [0.88, 0.56], [0.54, 0.84], [0.98, 0.96]], wood: [[-0.22, 0.98], [-0.42, 0.92], [-0.03, 0.95], [-0.32, 0.72], [-0.6, 0.98], [-0.13, 0.74], [-0.52, 0.76]], water: [[0.3, 0.88], [0.48, 0.96], [0.12, 0.96], [0.4, 0.72], [0.2, 0.74], [0.54, 0.8], [0.06, 0.82]] }, posD = {};
 const COLS = { salim: '#d94f3d', layla: '#3a7bd5', abusakhr: '#8d6e63', salma: '#b05fb0', masoud: '#2f4a7a', rami: '#e0a030', umsaeed: '#3f8f6f' };
 const HIJAB = { layla: '#1f5fa8', salma: '#7a3b7a', umsaeed: '#2b6b52' };
@@ -2538,7 +2580,7 @@ for (const k in SLOT) F2K[SLOT[k]] = k;
 function depthY(G, f, d) { return G.sandCY + G.sdH * (-0.22 + 0.5 * d) * Math.max(0.42, Math.sqrt(Math.max(0, 1 - (f / 1.02) ** 2))); }
 function atF(G, f) { if (G.art) { const k = F2K[f], a = k && ASLOT[k]; if (a) return [G.cx + a[0] * G.rx * G.fx, depthY(G, a[0], a[1])]; } return at(G, f); }
 /* ---------- الرسوم المرسومة (دفعة B1) — لو ملف ما وصل بنرجع للرسم بالكود ---------- */
-const SPR_META = {"salim_idle":{"w":52,"h":105,"n":8,"ax":24.9,"ay":101},"salim_walk":{"w":67,"h":107,"n":8,"ax":32.5,"ay":103},"salim_chop":{"w":77,"h":107,"n":8,"ax":31.9,"ay":103},"salim_throw":{"w":78,"h":102,"n":8,"ax":37.4,"ay":98},"p_salim":{"w":46,"h":104,"n":2,"ax":23.0,"ay":100},"p_layla":{"w":49,"h":104,"n":2,"ax":24.5,"ay":100},"p_abusakhr":{"w":69,"h":105,"n":2,"ax":34.5,"ay":101},"p_salma":{"w":50,"h":105,"n":2,"ax":25.0,"ay":101},"p_masoud":{"w":59,"h":105,"n":2,"ax":29.5,"ay":101},"p_rami":{"w":44,"h":105,"n":2,"ax":22.0,"ay":101},"p_umsaeed":{"w":60,"h":104,"n":2,"ax":30.0,"ay":100},"sh_head":{"w":245,"h":206,"n":8,"ax":121.8,"ay":202},"sh_flipF":{"w":233,"h":211,"n":8,"ax":116.5,"ay":105.5},"sh_flipB":{"w":184,"h":144,"n":8,"ax":92.0,"ay":72.0},"sh_foam":{"w":245,"h":104,"n":8,"ax":122.5,"ay":52.0},"sh_shell":{"w":768,"h":342,"n":1,"ax":384.0,"ay":338},"sh_sand":{"w":708,"h":188,"n":1,"ax":354.0,"ay":184},"sh_island":{"w":1536,"h":701,"n":1,"ax":768.0,"ay":693,"k":2},"b_fire":{"w":128,"h":80,"n":1,"ax":64.0,"ay":76},"b_flame":{"w":90,"h":126,"n":8,"ax":45.0,"ay":122},"b_rain":{"w":123,"h":158,"n":1,"ax":61.5,"ay":154},"b_store":{"w":178,"h":161,"n":1,"ax":89.0,"ay":157},"b_wall":{"w":178,"h":43,"n":1,"ax":89.0,"ay":39},"b_tower":{"w":141,"h":229,"n":1,"ax":70.5,"ay":225},"b_palm":{"w":223,"h":308,"n":1,"ax":111.5,"ay":304},"b_tent0":{"w":178,"h":120,"n":1,"ax":89.0,"ay":116},"b_tent1":{"w":178,"h":122,"n":1,"ax":89.0,"ay":118},"b_tent2":{"w":178,"h":150,"n":1,"ax":89.0,"ay":146},"b_tent3":{"w":178,"h":152,"n":1,"ax":89.0,"ay":148},"m_crab":{"w":135,"h":90,"n":8,"ax":68.4,"ay":86},"m_crab_steal":{"w":152,"h":90,"n":6,"ax":72.7,"ay":86},"m_crab_defeat":{"w":113,"h":102,"n":6,"ax":55.8,"ay":98},"m_coconut":{"w":56,"h":57,"n":1,"ax":28.0,"ay":53},"fx_bonk":{"w":393,"h":324,"n":6,"ax":196.5,"ay":162.0},"b_fire_t2":{"w":133,"h":95,"n":1,"ax":66.5,"ay":91},"b_fire_t3":{"w":138,"h":138,"n":1,"ax":69.0,"ay":134},"b_store_t2":{"w":185,"h":174,"n":1,"ax":92.5,"ay":170},"b_store_t3":{"w":192,"h":186,"n":1,"ax":96.0,"ay":182},"b_rain_t2":{"w":170,"h":164,"n":1,"ax":85.0,"ay":160},"b_rain_t3":{"w":123,"h":170,"n":1,"ax":61.5,"ay":166},"b_wall_t2":{"w":185,"h":64,"n":1,"ax":92.5,"ay":60},"b_wall_t3":{"w":192,"h":69,"n":1,"ax":96.0,"ay":65},"b_tower_t2":{"w":128,"h":237,"n":1,"ax":64.0,"ay":233},"b_tower_t3":{"w":132,"h":246,"n":1,"ax":66.0,"ay":242},"b_rod":{"w":158,"h":144,"n":1,"ax":79.0,"ay":140},"b_rod_t2":{"w":158,"h":141,"n":1,"ax":79.0,"ay":137},"b_rod_t3":{"w":158,"h":173,"n":1,"ax":79.0,"ay":169},"salim_fish":{"w":73,"h":113,"n":8,"ax":33.2,"ay":109,"tip":[[60,24],[51,4],[67,29],[61,24],[59,23],[59,24],[64,34],[59,21]]},"salim_water":{"w":75,"h":109,"n":8,"ax":38.3,"ay":105},"salim_guard":{"w":47,"h":105,"n":8,"ax":23.3,"ay":101},"salim_sit_fire":{"w":62,"h":79,"n":6,"ax":27.6,"ay":75},"salim_sleep":{"w":75,"h":80,"n":6,"ax":37.3,"ay":76},"salim_cold":{"w":57,"h":105,"n":6,"ax":23.4,"ay":101},"salim_tired":{"w":60,"h":106,"n":6,"ax":30.3,"ay":102},"salim_cheer":{"w":76,"h":114,"n":6,"ax":34.7,"ay":110},"layla_idle":{"w":44,"h":105,"n":8,"ax":21.0,"ay":101},"layla_walk":{"w":67,"h":105,"n":8,"ax":32.2,"ay":101},"layla_chop":{"w":83,"h":107,"n":8,"ax":39.9,"ay":103},"layla_fish":{"w":68,"h":113,"n":8,"ax":31.1,"ay":109,"tip":[[55,23],[44,4],[62,29],[54,22],[54,23],[54,23],[59,33],[53,23]]},"layla_water":{"w":81,"h":110,"n":8,"ax":43.7,"ay":106},"layla_guard":{"w":49,"h":105,"n":8,"ax":24.7,"ay":101},"layla_throw":{"w":81,"h":105,"n":6,"ax":34.7,"ay":101},"layla_sit_fire":{"w":63,"h":79,"n":6,"ax":29.3,"ay":75},"layla_sleep":{"w":77,"h":80,"n":6,"ax":38.0,"ay":76},"layla_cold":{"w":53,"h":105,"n":6,"ax":20.3,"ay":101},"layla_tired":{"w":61,"h":105,"n":6,"ax":31.0,"ay":101},"layla_cheer":{"w":70,"h":109,"n":6,"ax":33.0,"ay":105},"abusakhr_idle":{"w":56,"h":107,"n":8,"ax":27.6,"ay":103},"abusakhr_walk":{"w":72,"h":105,"n":8,"ax":34.6,"ay":101},"abusakhr_chop":{"w":83,"h":107,"n":8,"ax":40.8,"ay":103},"abusakhr_fish":{"w":79,"h":118,"n":8,"ax":38.7,"ay":114,"tip":[[65,25],[57,4],[73,33],[64,25],[64,25],[63,25],[68,36],[63,25]]},"abusakhr_water":{"w":96,"h":114,"n":8,"ax":44.1,"ay":110},"abusakhr_guard":{"w":62,"h":105,"n":8,"ax":30.8,"ay":101},"abusakhr_throw":{"w":85,"h":105,"n":6,"ax":38.9,"ay":101},"abusakhr_sit_fire":{"w":70,"h":78,"n":6,"ax":32.2,"ay":74},"abusakhr_sleep":{"w":78,"h":80,"n":6,"ax":38.5,"ay":76},"abusakhr_cold":{"w":62,"h":105,"n":6,"ax":24.5,"ay":101},"abusakhr_tired":{"w":76,"h":105,"n":6,"ax":37.9,"ay":101},"abusakhr_cheer":{"w":82,"h":110,"n":6,"ax":42.7,"ay":106},"salma_idle":{"w":50,"h":106,"n":8,"ax":25.7,"ay":102},"salma_walk":{"w":66,"h":105,"n":8,"ax":32.1,"ay":101},"salma_chop":{"w":80,"h":107,"n":8,"ax":37.2,"ay":103},"salma_fish":{"w":87,"h":109,"n":8,"ax":41.2,"ay":105,"tip":[[72,31],[60,4],[76,22],[69,36],[74,34],[70,34],[68,42],[69,34]]},"salma_water":{"w":84,"h":105,"n":8,"ax":42.1,"ay":101},"salma_guard":{"w":51,"h":105,"n":8,"ax":25.3,"ay":101},"salma_throw":{"w":86,"h":106,"n":6,"ax":37.7,"ay":102},"salma_sit_fire":{"w":75,"h":79,"n":6,"ax":36.5,"ay":75},"salma_sleep":{"w":73,"h":79,"n":6,"ax":36.1,"ay":75},"salma_cold":{"w":63,"h":105,"n":6,"ax":27.3,"ay":101},"salma_tired":{"w":62,"h":105,"n":6,"ax":28.5,"ay":101},"salma_cheer":{"w":73,"h":109,"n":6,"ax":38.9,"ay":105},"masoud_idle":{"w":61,"h":105,"n":8,"ax":30.1,"ay":101},"masoud_walk":{"w":72,"h":105,"n":8,"ax":35.5,"ay":101},"masoud_chop":{"w":83,"h":107,"n":8,"ax":35.1,"ay":103},"masoud_fish":{"w":85,"h":108,"n":8,"ax":38.9,"ay":104,"tip":[[70,33],[57,4],[75,25],[66,37],[70,34],[65,35],[65,45],[67,34]]},"masoud_water":{"w":84,"h":105,"n":8,"ax":42.1,"ay":101},"masoud_guard":{"w":57,"h":105,"n":8,"ax":29.6,"ay":101},"masoud_throw":{"w":84,"h":106,"n":6,"ax":38.8,"ay":102},"masoud_sit_fire":{"w":77,"h":79,"n":6,"ax":35.9,"ay":75},"masoud_sleep":{"w":73,"h":79,"n":6,"ax":36.2,"ay":75},"masoud_cold":{"w":60,"h":105,"n":6,"ax":25.4,"ay":101},"masoud_tired":{"w":71,"h":105,"n":6,"ax":34.1,"ay":101},"masoud_cheer":{"w":85,"h":109,"n":6,"ax":43.3,"ay":105},"rami_idle":{"w":43,"h":105,"n":8,"ax":21.5,"ay":101},"rami_walk":{"w":70,"h":105,"n":8,"ax":31.7,"ay":101},"rami_chop":{"w":77,"h":113,"n":8,"ax":39.4,"ay":109},"rami_fish":{"w":89,"h":112,"n":8,"ax":39.6,"ay":108,"tip":[[73,36],[59,4],[73,22],[68,40],[70,38],[70,38],[71,45],[70,37]]},"rami_water":{"w":89,"h":111,"n":8,"ax":36.4,"ay":107},"rami_guard":{"w":47,"h":105,"n":8,"ax":23.5,"ay":101},"rami_throw":{"w":81,"h":106,"n":6,"ax":34.9,"ay":102},"rami_sit_fire":{"w":67,"h":79,"n":6,"ax":32.9,"ay":75},"rami_sleep":{"w":73,"h":79,"n":6,"ax":36.3,"ay":75},"rami_cold":{"w":62,"h":105,"n":6,"ax":25.2,"ay":101},"rami_tired":{"w":64,"h":107,"n":6,"ax":28.2,"ay":103},"rami_cheer":{"w":74,"h":112,"n":6,"ax":39.0,"ay":108},"umsaeed_idle":{"w":57,"h":105,"n":8,"ax":28.4,"ay":101},"umsaeed_walk":{"w":67,"h":105,"n":8,"ax":32.9,"ay":101},"umsaeed_chop":{"w":93,"h":115,"n":8,"ax":38.8,"ay":111},"umsaeed_fish":{"w":97,"h":114,"n":8,"ax":46.7,"ay":110,"tip":[[82,38],[62,4],[78,22],[82,37],[83,37],[83,38],[83,48],[84,38]]},"umsaeed_water":{"w":99,"h":112,"n":8,"ax":40.9,"ay":108},"umsaeed_guard":{"w":54,"h":105,"n":8,"ax":26.7,"ay":101},"umsaeed_throw":{"w":81,"h":105,"n":6,"ax":33.9,"ay":101},"umsaeed_sit_fire":{"w":76,"h":81,"n":6,"ax":36.0,"ay":77},"umsaeed_sleep":{"w":80,"h":79,"n":6,"ax":39.7,"ay":75},"umsaeed_cold":{"w":68,"h":106,"n":6,"ax":30.2,"ay":102},"umsaeed_tired":{"w":64,"h":107,"n":6,"ax":30.6,"ay":103},"umsaeed_cheer":{"w":74,"h":109,"n":6,"ax":37.3,"ay":105},"sh_head_happy":{"w":288,"h":200,"n":6,"ax":144.1,"ay":196},"sh_head_eat":{"w":305,"h":199,"n":6,"ax":161.9,"ay":195},"sh_head_sleep":{"w":287,"h":199,"n":6,"ax":142.9,"ay":195},"sh_head_hungry":{"w":281,"h":202,"n":6,"ax":140.8,"ay":198},"sh_head_surprised":{"w":279,"h":201,"n":6,"ax":139.8,"ay":197},"m_crab_attack":{"w":149,"h":78,"n":6,"ax":66.1,"ay":74,"nolog":1},"a_plank":{"w":168,"h":39,"n":1,"ax":84.0,"ay":35},"a_raft":{"w":168,"h":163,"n":1,"ax":84.0,"ay":159},"a_door":{"w":168,"h":76,"n":1,"ax":84.0,"ay":72},"pt_salim":{"w":143,"h":169,"n":3,"ax":70.8,"ay":165},"pt_layla":{"w":133,"h":169,"n":3,"ax":66.0,"ay":165},"pt_abusakhr":{"w":147,"h":169,"n":3,"ax":73.1,"ay":165},"m_bigclaw_walk":{"w":210,"h":152,"n":8,"ax":104.4,"ay":148},"m_bigclaw_smash":{"w":218,"h":187,"n":8,"ax":106.2,"ay":183},"m_bigclaw_hurt":{"w":213,"h":213,"n":6,"ax":106.0,"ay":209},"m_bigclaw_retreat":{"w":213,"h":148,"n":8,"ax":106.0,"ay":144},"sh_barn":{"w":73,"h":61,"n":5,"ax":36.5,"ay":30.5},"fx_splash":{"w":170,"h":103,"n":6,"ax":85.0,"ay":51.5},"w_clouds":{"w":268,"h":110,"n":3,"ax":134.0,"ay":55.0},"w_sun":{"w":208,"h":210,"n":1,"ax":104.0,"ay":105.0},"w_moon":{"w":208,"h":212,"n":1,"ax":104.0,"ay":106.0},"salim_special":{"w":76,"h":104,"n":8,"ax":30.2,"ay":100},"salim_arrive":{"w":157,"h":127,"n":6,"ax":81.8,"ay":123},"layla_special":{"w":61,"h":86,"n":8,"ax":30.2,"ay":82},"layla_arrive":{"w":73,"h":105,"n":6,"ax":36.7,"ay":101},"abusakhr_special":{"w":85,"h":105,"n":8,"ax":42.0,"ay":101},"abusakhr_arrive":{"w":75,"h":105,"n":6,"ax":35.7,"ay":101},"salma_special":{"w":54,"h":105,"n":8,"ax":25.6,"ay":101},"salma_arrive":{"w":82,"h":112,"n":6,"ax":39.2,"ay":108},"masoud_special":{"w":62,"h":105,"n":8,"ax":30.7,"ay":101},"masoud_arrive":{"w":93,"h":108,"n":6,"ax":46.8,"ay":104},"rami_special":{"w":67,"h":105,"n":8,"ax":33.3,"ay":101},"rami_arrive":{"w":82,"h":109,"n":6,"ax":41.3,"ay":105},"umsaeed_special":{"w":83,"h":105,"n":8,"ax":41.0,"ay":101},"umsaeed_arrive":{"w":81,"h":109,"n":6,"ax":41.5,"ay":105},"sh_head_wake":{"w":260,"h":247,"n":8,"ax":129.6,"ay":243},"fx_pop":{"w":168,"h":148,"n":6,"ax":84.0,"ay":74.0},"b_drip":{"w":167,"h":252,"n":6,"ax":63.1,"ay":248},"b_bobber":{"w":129,"h":71,"n":6,"ax":64.5,"ay":35.5},"b_tent_flap":{"w":179,"h":164,"n":6,"ax":89.2,"ay":160},"fx_toss":{"w":174,"h":167,"n":6,"ax":85.9,"ay":163},"m_bigclaw_portrait":{"w":228,"h":179,"n":1,"ax":114.0,"ay":175},"w_far":{"w":1032,"h":72,"n":1,"ax":516.0,"ay":68},"w_sea":{"w":1032,"h":264,"n":1,"ax":516.0,"ay":260},"w_foam":{"w":1032,"h":33,"n":1,"ax":516.0,"ay":29},"b_heater":{"w":126,"h":129,"n":1,"ax":63.0,"ay":125},"b_heater_t2":{"w":95,"h":136,"n":1,"ax":47.5,"ay":132},"b_heater_t3":{"w":157,"h":143,"n":1,"ax":78.5,"ay":139},"b_net":{"w":178,"h":129,"n":1,"ax":89.0,"ay":125},"b_net_t2":{"w":178,"h":85,"n":1,"ax":89.0,"ay":81},"b_net_flutter":{"w":179,"h":183,"n":6,"ax":89.1,"ay":179},"m_gull":{"w":141,"h":121,"n":8,"ax":70.5,"ay":60.5},"m_gull_dive":{"w":135,"h":124,"n":6,"ax":67.5,"ay":62.0},"m_gull_defeat":{"w":140,"h":113,"n":6,"ax":70.0,"ay":56.5},"m_gull_caught":{"w":133,"h":129,"n":6,"ax":66.5,"ay":64.5},"m_ice":{"w":98,"h":79,"n":1,"ax":49.0,"ay":75},"m_ice_fall":{"w":109,"h":112,"n":6,"ax":54.5,"ay":56.0},"m_ice_crack":{"w":199,"h":171,"n":6,"ax":99.5,"ay":85.5},"w_s1_far":{"w":1032,"h":175,"n":1,"ax":516.0,"ay":171},"w_s1_sea":{"w":1032,"h":350,"n":1,"ax":516.0,"ay":346},"w_s1_foam":{"w":1032,"h":28,"n":1,"ax":516.0,"ay":24},"w_s1_clouds":{"w":284,"h":111,"n":3,"ax":142.0,"ay":55.5},"w_aurora":{"w":1032,"h":176,"n":1,"ax":516.0,"ay":88.0},"a_floe":{"w":168,"h":48,"n":1,"ax":84.0,"ay":44},"a_rowboat":{"w":168,"h":87,"n":1,"ax":84.0,"ay":83},"b_bolt":{"w":88,"h":208,"n":1,"ax":44.0,"ay":204},"b_lantern":{"w":96,"h":148,"n":1,"ax":48.0,"ay":144},"b_kitchen":{"w":168,"h":91,"n":1,"ax":84.0,"ay":87},"b_bolt_t2":{"w":89,"h":208,"n":1,"ax":44.5,"ay":204},"b_lantern_t2":{"w":124,"h":148,"n":1,"ax":62.0,"ay":144},"b_kitchen_t2":{"w":168,"h":162,"n":1,"ax":84.0,"ay":158},"b_bolt_spark":{"w":133,"h":150,"n":6,"ax":66.5,"ay":75.0},"b_mill_body":{"w":143,"h":208,"n":1,"ax":71.5,"ay":204},"b_mill_blades":{"w":208,"h":206,"n":1,"ax":104.0,"ay":103.0},"b_mill_body_t2":{"w":142,"h":208,"n":1,"ax":71.0,"ay":204},"b_mill_blades_t2":{"w":208,"h":205,"n":1,"ax":104.0,"ay":102.5},"b_mill_body_t3":{"w":181,"h":208,"n":1,"ax":90.5,"ay":204},"b_mill_blades_t3":{"w":208,"h":221,"n":1,"ax":104.0,"ay":110.5},"b_founder_lantern":{"w":64,"h":148,"n":1,"ax":32.0,"ay":144},"b_struck":{"w":158,"h":147,"n":6,"ax":79.0,"ay":73.5},"b_poof":{"w":171,"h":153,"n":8,"ax":85.5,"ay":76.5},"m_tentacle_rise":{"w":129,"h":165,"n":6,"ax":64.1,"ay":161},"m_tentacle_sway":{"w":171,"h":221,"n":8,"ax":81.0,"ay":217},"m_tentacle_grab":{"w":142,"h":164,"n":6,"ax":65.1,"ay":160},"m_tentacle_retreat":{"w":152,"h":207,"n":6,"ax":74.3,"ay":203},"m_octopus_idle":{"w":310,"h":265,"n":8,"ax":154.4,"ay":261},"m_octopus_hurt":{"w":305,"h":266,"n":8,"ax":152.0,"ay":262},"m_octopus_slam":{"w":365,"h":220,"n":8,"ax":165.9,"ay":216},"m_octopus_retreat":{"w":327,"h":234,"n":8,"ax":163.0,"ay":230},"m_octopus_portrait":{"w":228,"h":185,"n":1,"ax":114.0,"ay":181},"w_s2_far":{"w":1032,"h":146,"n":1,"ax":516.0,"ay":142},"w_s2_sea":{"w":1032,"h":350,"n":1,"ax":516.0,"ay":346},"w_s2_foam":{"w":1032,"h":38,"n":1,"ax":516.0,"ay":34},"w_s2_clouds":{"w":282,"h":167,"n":3,"ax":141.0,"ay":83.5},"a_barrels":{"w":168,"h":72,"n":1,"ax":84.0,"ay":68},"a_cookboat":{"w":168,"h":82,"n":1,"ax":84.0,"ay":78},"w_beach_t":{"w":102,"h":93,"n":8,"ax":50.6,"ay":89},"ui_panel":{"w":480,"h":476},"ui_modal":{"w":480,"h":483},"ui_card":{"w":600,"h":159},"ui_btn1_n":{"w":360,"h":124},"ui_btn2_n":{"w":360,"h":127},"ui_btn1_p":{"w":360,"h":120},"ui_btn2_p":{"w":360,"h":126},"ui_btn1_d":{"w":360,"h":120},"ui_btn2_d":{"w":360,"h":126},"ui_tab_n":{"w":320,"h":117},"ui_tab_on":{"w":320,"h":120},"ui_capsule":{"w":360,"h":71},"ui_pill":{"w":360,"h":67},"ev_whale":{"w":129,"h":103,"n":8,"ax":63.8,"ay":99},"ev_bottle_open":{"w":60,"h":64,"n":6,"ax":29.1,"ay":60},"ev_wreck_chest":{"w":100,"h":56,"n":6,"ax":50.7,"ay":52},"ev_star":{"w":81,"h":70,"n":6,"ax":36.0,"ay":66},"ev_baby":{"w":43,"h":29,"n":8,"ax":20.9,"ay":25},"ev_baby_happy":{"w":44,"h":32,"n":6,"ax":23.0,"ay":28},"ev_birds":{"w":97,"h":97,"n":8,"ax":47.9,"ay":93},"ev_bottle":{"w":63,"h":48,"n":1,"ax":31.5,"ay":44},"ev_wreck":{"w":88,"h":51,"n":1,"ax":44.0,"ay":47},"ev_island":{"w":78,"h":57,"n":1,"ax":39.0,"ay":53},"ev_raincloud":{"w":128,"h":121,"n":1,"ax":64.0,"ay":117},"ev_stormcloud":{"w":128,"h":94,"n":1,"ax":64.0,"ay":90},"ev_rainbow":{"w":368,"h":185,"n":1,"ax":184.0,"ay":181},"ev_chest":{"w":48,"h":38,"n":1,"ax":24.0,"ay":34},"ev_fog":{"w":708,"h":95,"n":1,"ax":354.0,"ay":91},"b_wall_broken":{"w":178,"h":40,"n":1,"ax":89.0,"ay":36},"b_wall_t2_broken":{"w":178,"h":58,"n":1,"ax":89.0,"ay":54},"b_wall_t3_broken":{"w":178,"h":61,"n":1,"ax":89.0,"ay":57},"ev_dolphins":{"w":128,"h":115,"n":8,"ax":64.0,"ay":111},"ev_chest_open":{"w":68,"h":68,"n":6,"ax":34.0,"ay":64},"b_wallC":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"b_wallC_broken":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"b_wallC_t2":{"w":218,"h":113,"n":1,"ax":109.0,"ay":109},"b_wallC_t2_broken":{"w":218,"h":117,"n":1,"ax":109.0,"ay":113},"b_wallC_t3":{"w":218,"h":119,"n":1,"ax":109.0,"ay":115},"b_wallC_t3_broken":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"salim_sailor_idle":{"w":42,"h":106,"n":8,"ax":20.8,"ay":102},"salim_sailor_walk":{"w":70,"h":105,"n":8,"ax":34.6,"ay":101},"salim_sailor_chop":{"w":75,"h":115,"n":8,"ax":40.6,"ay":111},"salim_sailor_fish":{"w":87,"h":110,"n":8,"ax":41.5,"ay":106,"tip":[[75,34],[61,4],[67,18],[69,31],[73,35],[73,35],[71,41],[72,35]]},"salim_sailor_water":{"w":87,"h":113,"n":8,"ax":34.9,"ay":109},"salim_sailor_guard":{"w":48,"h":105,"n":8,"ax":24.1,"ay":101},"salim_sailor_throw":{"w":81,"h":106,"n":6,"ax":36.7,"ay":102},"salim_sailor_sit_fire":{"w":68,"h":80,"n":6,"ax":34.2,"ay":76},"salim_sailor_sleep":{"w":78,"h":78,"n":6,"ax":38.4,"ay":74},"salim_sailor_cold":{"w":58,"h":107,"n":6,"ax":23.9,"ay":103},"salim_sailor_tired":{"w":58,"h":106,"n":6,"ax":29.8,"ay":102},"salim_sailor_cheer":{"w":73,"h":111,"n":6,"ax":34.8,"ay":107},"salim_fisher_idle":{"w":46,"h":106,"n":8,"ax":23.0,"ay":102},"salim_fisher_walk":{"w":73,"h":107,"n":8,"ax":34.2,"ay":103},"salim_fisher_chop":{"w":87,"h":117,"n":8,"ax":38.4,"ay":113},"salim_fisher_fish":{"w":110,"h":125,"n":8,"ax":51.7,"ay":121,"tip":[[94,42],[86,20],[61,4],[85,32],[98,37],[92,38],[84,49],[87,37]]},"salim_fisher_water":{"w":85,"h":107,"n":8,"ax":43.7,"ay":103},"salim_fisher_guard":{"w":48,"h":105,"n":8,"ax":23.5,"ay":101},"salim_fisher_throw":{"w":83,"h":105,"n":6,"ax":33.6,"ay":101},"salim_fisher_sit_fire":{"w":80,"h":82,"n":6,"ax":36.8,"ay":78},"salim_fisher_sleep":{"w":86,"h":84,"n":6,"ax":42.5,"ay":80},"salim_fisher_cold":{"w":61,"h":107,"n":6,"ax":27.6,"ay":103},"salim_fisher_tired":{"w":67,"h":108,"n":6,"ax":33.2,"ay":104},"salim_fisher_cheer":{"w":75,"h":113,"n":6,"ax":37.6,"ay":109},"salim_explorer_idle":{"w":44,"h":105,"n":8,"ax":21.7,"ay":101},"salim_explorer_walk":{"w":69,"h":105,"n":8,"ax":32.9,"ay":101},"salim_explorer_chop":{"w":75,"h":118,"n":8,"ax":34.9,"ay":114},"salim_explorer_fish":{"w":72,"h":113,"n":8,"ax":35.0,"ay":109,"tip":[[59,31],[53,5],[66,17],[60,31],[60,31],[61,31],[67,40],[60,31]]},"salim_explorer_water":{"w":75,"h":106,"n":8,"ax":37.3,"ay":102},"salim_explorer_guard":{"w":47,"h":105,"n":8,"ax":23.8,"ay":101},"salim_explorer_throw":{"w":76,"h":108,"n":6,"ax":36.1,"ay":104},"salim_explorer_sit_fire":{"w":69,"h":79,"n":6,"ax":32.3,"ay":75},"salim_explorer_sleep":{"w":93,"h":79,"n":6,"ax":46.2,"ay":75},"salim_explorer_cold":{"w":55,"h":105,"n":6,"ax":24.4,"ay":101},"salim_explorer_tired":{"w":78,"h":106,"n":6,"ax":39.1,"ay":102},"salim_explorer_cheer":{"w":74,"h":113,"n":6,"ax":35.2,"ay":109},"salim_captain_idle":{"w":44,"h":105,"n":8,"ax":21.6,"ay":101},"salim_captain_walk":{"w":68,"h":105,"n":8,"ax":32.1,"ay":101},"salim_captain_chop":{"w":79,"h":113,"n":8,"ax":35.0,"ay":109},"salim_captain_fish":{"w":74,"h":111,"n":8,"ax":34.4,"ay":107,"tip":[[59,31],[52,4],[67,16],[61,31],[61,31],[61,31],[68,40],[61,31]]},"salim_captain_water":{"w":77,"h":106,"n":8,"ax":39.2,"ay":102},"salim_captain_guard":{"w":45,"h":105,"n":8,"ax":22.6,"ay":101},"salim_captain_throw":{"w":73,"h":106,"n":6,"ax":34.6,"ay":102},"salim_captain_sit_fire":{"w":64,"h":79,"n":6,"ax":30.9,"ay":75},"salim_captain_sleep":{"w":85,"h":79,"n":6,"ax":42.1,"ay":75},"salim_captain_cold":{"w":55,"h":106,"n":6,"ax":22.8,"ay":102},"salim_captain_tired":{"w":70,"h":106,"n":6,"ax":34.2,"ay":102},"salim_captain_cheer":{"w":72,"h":112,"n":6,"ax":34.7,"ay":108},"sh_island_painted":{"w":1536,"h":700,"n":1,"ax":768.0,"ay":692,"k":2},"sh_island_gold":{"w":1536,"h":702,"n":1,"ax":768.0,"ay":694,"k":2},"sh_island_coral":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_ocean":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_sunset":{"w":1536,"h":700,"n":1,"ax":768.0,"ay":692,"k":2},"sh_island_night":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_mint":{"w":1536,"h":701,"n":1,"ax":768.0,"ay":693,"k":2},"b_wallC_L":{"w":390,"h":215,"n":1,"ax":655.0,"ay":502.0,"k":2},"b_wallC_R":{"w":400,"h":239,"n":1,"ax":-229.0,"ay":540.0,"k":2},"b_wallC_broken_L":{"w":390,"h":214,"n":1,"ax":655.0,"ay":501.0,"k":2},"b_wallC_broken_R":{"w":400,"h":238,"n":1,"ax":-229.0,"ay":539.0,"k":2},"b_wallC_t2_L":{"w":390,"h":209,"n":1,"ax":655.0,"ay":496.0,"k":2},"b_wallC_t2_R":{"w":400,"h":234,"n":1,"ax":-229.0,"ay":535.0,"k":2},"b_wallC_t2_broken_L":{"w":390,"h":209,"n":1,"ax":655.0,"ay":496.0,"k":2},"b_wallC_t2_broken_R":{"w":400,"h":233,"n":1,"ax":-229.0,"ay":534.0,"k":2},"b_wallC_t3_L":{"w":390,"h":238,"n":1,"ax":655.0,"ay":525.0,"k":2},"b_wallC_t3_R":{"w":400,"h":262,"n":1,"ax":-229.0,"ay":563.0,"k":2},"b_wallC_t3_broken_L":{"w":390,"h":240,"n":1,"ax":655.0,"ay":527.0,"k":2},"b_wallC_t3_broken_R":{"w":400,"h":264,"n":1,"ax":-229.0,"ay":565.0,"k":2}};
+const SPR_META = {"salim_idle":{"w":52,"h":105,"n":8,"ax":24.9,"ay":101},"salim_walk":{"w":67,"h":107,"n":8,"ax":32.5,"ay":103},"salim_chop":{"w":77,"h":107,"n":8,"ax":31.9,"ay":103},"salim_throw":{"w":78,"h":102,"n":8,"ax":37.4,"ay":98},"p_salim":{"w":46,"h":104,"n":2,"ax":23.0,"ay":100},"p_layla":{"w":49,"h":104,"n":2,"ax":24.5,"ay":100},"p_abusakhr":{"w":69,"h":105,"n":2,"ax":34.5,"ay":101},"p_salma":{"w":50,"h":105,"n":2,"ax":25.0,"ay":101},"p_masoud":{"w":59,"h":105,"n":2,"ax":29.5,"ay":101},"p_rami":{"w":44,"h":105,"n":2,"ax":22.0,"ay":101},"p_umsaeed":{"w":60,"h":104,"n":2,"ax":30.0,"ay":100},"sh_head":{"w":245,"h":206,"n":8,"ax":121.8,"ay":202},"sh_flipF":{"w":233,"h":211,"n":8,"ax":116.5,"ay":105.5},"sh_flipB":{"w":184,"h":144,"n":8,"ax":92.0,"ay":72.0},"sh_foam":{"w":245,"h":104,"n":8,"ax":122.5,"ay":52.0},"sh_shell":{"w":768,"h":342,"n":1,"ax":384.0,"ay":338},"sh_sand":{"w":708,"h":188,"n":1,"ax":354.0,"ay":184},"sh_island":{"w":1536,"h":701,"n":1,"ax":768.0,"ay":693,"k":2},"b_fire":{"w":128,"h":80,"n":1,"ax":64.0,"ay":76},"b_flame":{"w":90,"h":126,"n":8,"ax":45.0,"ay":122},"b_rain":{"w":123,"h":158,"n":1,"ax":61.5,"ay":154},"b_store":{"w":178,"h":161,"n":1,"ax":89.0,"ay":157},"b_wall":{"w":178,"h":43,"n":1,"ax":89.0,"ay":39},"b_tower":{"w":141,"h":229,"n":1,"ax":70.5,"ay":225},"b_palm":{"w":223,"h":308,"n":1,"ax":111.5,"ay":304},"b_tent0":{"w":178,"h":120,"n":1,"ax":89.0,"ay":116},"b_tent1":{"w":178,"h":122,"n":1,"ax":89.0,"ay":118},"b_tent2":{"w":178,"h":150,"n":1,"ax":89.0,"ay":146},"b_tent3":{"w":178,"h":152,"n":1,"ax":89.0,"ay":148},"m_crab":{"w":135,"h":90,"n":8,"ax":68.4,"ay":86},"m_crab_steal":{"w":152,"h":90,"n":6,"ax":72.7,"ay":86},"m_crab_defeat":{"w":113,"h":102,"n":6,"ax":55.8,"ay":98},"m_coconut":{"w":56,"h":57,"n":1,"ax":28.0,"ay":53},"fx_bonk":{"w":393,"h":324,"n":6,"ax":196.5,"ay":162.0},"b_fire_t2":{"w":133,"h":95,"n":1,"ax":66.5,"ay":91},"b_fire_t3":{"w":138,"h":138,"n":1,"ax":69.0,"ay":134},"b_store_t2":{"w":185,"h":174,"n":1,"ax":92.5,"ay":170},"b_store_t3":{"w":192,"h":186,"n":1,"ax":96.0,"ay":182},"b_rain_t2":{"w":170,"h":164,"n":1,"ax":85.0,"ay":160},"b_rain_t3":{"w":123,"h":170,"n":1,"ax":61.5,"ay":166},"b_wall_t2":{"w":185,"h":64,"n":1,"ax":92.5,"ay":60},"b_wall_t3":{"w":192,"h":69,"n":1,"ax":96.0,"ay":65},"b_tower_t2":{"w":128,"h":237,"n":1,"ax":64.0,"ay":233},"b_tower_t3":{"w":132,"h":246,"n":1,"ax":66.0,"ay":242},"b_rod":{"w":158,"h":144,"n":1,"ax":79.0,"ay":140},"b_rod_t2":{"w":158,"h":141,"n":1,"ax":79.0,"ay":137},"b_rod_t3":{"w":158,"h":173,"n":1,"ax":79.0,"ay":169},"salim_fish":{"w":73,"h":113,"n":8,"ax":33.2,"ay":109,"tip":[[60,24],[51,4],[67,29],[61,24],[59,23],[59,24],[64,34],[59,21]]},"salim_water":{"w":75,"h":109,"n":8,"ax":38.3,"ay":105},"salim_guard":{"w":47,"h":105,"n":8,"ax":23.3,"ay":101},"salim_sit_fire":{"w":62,"h":79,"n":6,"ax":27.6,"ay":75},"salim_sleep":{"w":75,"h":80,"n":6,"ax":37.3,"ay":76},"salim_cold":{"w":57,"h":105,"n":6,"ax":23.4,"ay":101},"salim_tired":{"w":60,"h":106,"n":6,"ax":30.3,"ay":102},"salim_cheer":{"w":76,"h":114,"n":6,"ax":34.7,"ay":110},"layla_idle":{"w":44,"h":105,"n":8,"ax":21.0,"ay":101},"layla_walk":{"w":67,"h":105,"n":8,"ax":32.2,"ay":101},"layla_chop":{"w":83,"h":107,"n":8,"ax":39.9,"ay":103},"layla_fish":{"w":68,"h":113,"n":8,"ax":31.1,"ay":109,"tip":[[55,23],[44,4],[62,29],[54,22],[54,23],[54,23],[59,33],[53,23]]},"layla_water":{"w":81,"h":110,"n":8,"ax":43.7,"ay":106},"layla_guard":{"w":49,"h":105,"n":8,"ax":24.7,"ay":101},"layla_throw":{"w":81,"h":105,"n":6,"ax":34.7,"ay":101},"layla_sit_fire":{"w":63,"h":79,"n":6,"ax":29.3,"ay":75},"layla_sleep":{"w":77,"h":80,"n":6,"ax":38.0,"ay":76},"layla_cold":{"w":53,"h":105,"n":6,"ax":20.3,"ay":101},"layla_tired":{"w":61,"h":105,"n":6,"ax":31.0,"ay":101},"layla_cheer":{"w":70,"h":109,"n":6,"ax":33.0,"ay":105},"abusakhr_idle":{"w":56,"h":107,"n":8,"ax":27.6,"ay":103},"abusakhr_walk":{"w":72,"h":105,"n":8,"ax":34.6,"ay":101},"abusakhr_chop":{"w":83,"h":107,"n":8,"ax":40.8,"ay":103},"abusakhr_fish":{"w":79,"h":118,"n":8,"ax":38.7,"ay":114,"tip":[[65,25],[57,4],[73,33],[64,25],[64,25],[63,25],[68,36],[63,25]]},"abusakhr_water":{"w":96,"h":114,"n":8,"ax":44.1,"ay":110},"abusakhr_guard":{"w":62,"h":105,"n":8,"ax":30.8,"ay":101},"abusakhr_throw":{"w":85,"h":105,"n":6,"ax":38.9,"ay":101},"abusakhr_sit_fire":{"w":70,"h":78,"n":6,"ax":32.2,"ay":74},"abusakhr_sleep":{"w":78,"h":80,"n":6,"ax":38.5,"ay":76},"abusakhr_cold":{"w":62,"h":105,"n":6,"ax":24.5,"ay":101},"abusakhr_tired":{"w":76,"h":105,"n":6,"ax":37.9,"ay":101},"abusakhr_cheer":{"w":82,"h":110,"n":6,"ax":42.7,"ay":106},"salma_idle":{"w":50,"h":106,"n":8,"ax":25.7,"ay":102},"salma_walk":{"w":66,"h":105,"n":8,"ax":32.1,"ay":101},"salma_chop":{"w":80,"h":107,"n":8,"ax":37.2,"ay":103},"salma_fish":{"w":87,"h":109,"n":8,"ax":41.2,"ay":105,"tip":[[72,31],[60,4],[76,22],[69,36],[74,34],[70,34],[68,42],[69,34]]},"salma_water":{"w":84,"h":105,"n":8,"ax":42.1,"ay":101},"salma_guard":{"w":51,"h":105,"n":8,"ax":25.3,"ay":101},"salma_throw":{"w":86,"h":106,"n":6,"ax":37.7,"ay":102},"salma_sit_fire":{"w":75,"h":79,"n":6,"ax":36.5,"ay":75},"salma_sleep":{"w":73,"h":79,"n":6,"ax":36.1,"ay":75},"salma_cold":{"w":63,"h":105,"n":6,"ax":27.3,"ay":101},"salma_tired":{"w":62,"h":105,"n":6,"ax":28.5,"ay":101},"salma_cheer":{"w":73,"h":109,"n":6,"ax":38.9,"ay":105},"masoud_idle":{"w":61,"h":105,"n":8,"ax":30.1,"ay":101},"masoud_walk":{"w":72,"h":105,"n":8,"ax":35.5,"ay":101},"masoud_chop":{"w":83,"h":107,"n":8,"ax":35.1,"ay":103},"masoud_fish":{"w":85,"h":108,"n":8,"ax":38.9,"ay":104,"tip":[[70,33],[57,4],[75,25],[66,37],[70,34],[65,35],[65,45],[67,34]]},"masoud_water":{"w":84,"h":105,"n":8,"ax":42.1,"ay":101},"masoud_guard":{"w":57,"h":105,"n":8,"ax":29.6,"ay":101},"masoud_throw":{"w":84,"h":106,"n":6,"ax":38.8,"ay":102},"masoud_sit_fire":{"w":77,"h":79,"n":6,"ax":35.9,"ay":75},"masoud_sleep":{"w":73,"h":79,"n":6,"ax":36.2,"ay":75},"masoud_cold":{"w":60,"h":105,"n":6,"ax":25.4,"ay":101},"masoud_tired":{"w":71,"h":105,"n":6,"ax":34.1,"ay":101},"masoud_cheer":{"w":85,"h":109,"n":6,"ax":43.3,"ay":105},"rami_idle":{"w":43,"h":105,"n":8,"ax":21.5,"ay":101},"rami_walk":{"w":70,"h":105,"n":8,"ax":31.7,"ay":101},"rami_chop":{"w":77,"h":113,"n":8,"ax":39.4,"ay":109},"rami_fish":{"w":89,"h":112,"n":8,"ax":39.6,"ay":108,"tip":[[73,36],[59,4],[73,22],[68,40],[70,38],[70,38],[71,45],[70,37]]},"rami_water":{"w":89,"h":111,"n":8,"ax":36.4,"ay":107},"rami_guard":{"w":47,"h":105,"n":8,"ax":23.5,"ay":101},"rami_throw":{"w":81,"h":106,"n":6,"ax":34.9,"ay":102},"rami_sit_fire":{"w":67,"h":79,"n":6,"ax":32.9,"ay":75},"rami_sleep":{"w":73,"h":79,"n":6,"ax":36.3,"ay":75},"rami_cold":{"w":62,"h":105,"n":6,"ax":25.2,"ay":101},"rami_tired":{"w":64,"h":107,"n":6,"ax":28.2,"ay":103},"rami_cheer":{"w":74,"h":112,"n":6,"ax":39.0,"ay":108},"umsaeed_idle":{"w":57,"h":105,"n":8,"ax":28.4,"ay":101},"umsaeed_walk":{"w":67,"h":105,"n":8,"ax":32.9,"ay":101},"umsaeed_chop":{"w":93,"h":115,"n":8,"ax":38.8,"ay":111},"umsaeed_fish":{"w":97,"h":114,"n":8,"ax":46.7,"ay":110,"tip":[[82,38],[62,4],[78,22],[82,37],[83,37],[83,38],[83,48],[84,38]]},"umsaeed_water":{"w":99,"h":112,"n":8,"ax":40.9,"ay":108},"umsaeed_guard":{"w":54,"h":105,"n":8,"ax":26.7,"ay":101},"umsaeed_throw":{"w":81,"h":105,"n":6,"ax":33.9,"ay":101},"umsaeed_sit_fire":{"w":76,"h":81,"n":6,"ax":36.0,"ay":77},"umsaeed_sleep":{"w":80,"h":79,"n":6,"ax":39.7,"ay":75},"umsaeed_cold":{"w":68,"h":106,"n":6,"ax":30.2,"ay":102},"umsaeed_tired":{"w":64,"h":107,"n":6,"ax":30.6,"ay":103},"umsaeed_cheer":{"w":74,"h":109,"n":6,"ax":37.3,"ay":105},"sh_head_happy":{"w":288,"h":200,"n":6,"ax":144.1,"ay":196},"sh_head_eat":{"w":305,"h":199,"n":6,"ax":161.9,"ay":195},"sh_head_sleep":{"w":287,"h":199,"n":6,"ax":142.9,"ay":195},"sh_head_hungry":{"w":281,"h":202,"n":6,"ax":140.8,"ay":198},"sh_head_surprised":{"w":279,"h":201,"n":6,"ax":139.8,"ay":197},"m_crab_attack":{"w":149,"h":78,"n":6,"ax":66.1,"ay":74,"nolog":1},"a_plank":{"w":168,"h":39,"n":1,"ax":84.0,"ay":35},"a_raft":{"w":168,"h":163,"n":1,"ax":84.0,"ay":159},"a_door":{"w":168,"h":76,"n":1,"ax":84.0,"ay":72},"pt_salim":{"w":143,"h":169,"n":3,"ax":70.8,"ay":165},"pt_layla":{"w":133,"h":169,"n":3,"ax":66.0,"ay":165},"pt_abusakhr":{"w":147,"h":169,"n":3,"ax":73.1,"ay":165},"m_bigclaw_walk":{"w":210,"h":152,"n":8,"ax":104.4,"ay":148},"m_bigclaw_smash":{"w":218,"h":187,"n":8,"ax":106.2,"ay":183},"m_bigclaw_hurt":{"w":213,"h":213,"n":6,"ax":106.0,"ay":209},"m_bigclaw_retreat":{"w":213,"h":148,"n":8,"ax":106.0,"ay":144},"sh_barn":{"w":73,"h":61,"n":5,"ax":36.5,"ay":30.5},"fx_splash":{"w":170,"h":103,"n":6,"ax":85.0,"ay":51.5},"w_clouds":{"w":268,"h":110,"n":3,"ax":134.0,"ay":55.0},"w_sun":{"w":208,"h":210,"n":1,"ax":104.0,"ay":105.0},"w_moon":{"w":208,"h":212,"n":1,"ax":104.0,"ay":106.0},"salim_special":{"w":76,"h":104,"n":8,"ax":30.2,"ay":100},"salim_arrive":{"w":157,"h":127,"n":6,"ax":81.8,"ay":123},"layla_special":{"w":61,"h":86,"n":8,"ax":30.2,"ay":82},"layla_arrive":{"w":73,"h":105,"n":6,"ax":36.7,"ay":101},"abusakhr_special":{"w":85,"h":105,"n":8,"ax":42.0,"ay":101},"abusakhr_arrive":{"w":75,"h":105,"n":6,"ax":35.7,"ay":101},"salma_special":{"w":54,"h":105,"n":8,"ax":25.6,"ay":101},"salma_arrive":{"w":82,"h":112,"n":6,"ax":39.2,"ay":108},"masoud_special":{"w":62,"h":105,"n":8,"ax":30.7,"ay":101},"masoud_arrive":{"w":93,"h":108,"n":6,"ax":46.8,"ay":104},"rami_special":{"w":67,"h":105,"n":8,"ax":33.3,"ay":101},"rami_arrive":{"w":82,"h":109,"n":6,"ax":41.3,"ay":105},"umsaeed_special":{"w":83,"h":105,"n":8,"ax":41.0,"ay":101},"umsaeed_arrive":{"w":81,"h":109,"n":6,"ax":41.5,"ay":105},"sh_head_wake":{"w":260,"h":247,"n":8,"ax":129.6,"ay":243},"fx_pop":{"w":168,"h":148,"n":6,"ax":84.0,"ay":74.0},"b_drip":{"w":167,"h":252,"n":6,"ax":63.1,"ay":248},"b_bobber":{"w":129,"h":71,"n":6,"ax":64.5,"ay":35.5},"b_tent_flap":{"w":179,"h":164,"n":6,"ax":89.2,"ay":160},"fx_toss":{"w":174,"h":167,"n":6,"ax":85.9,"ay":163},"m_bigclaw_portrait":{"w":228,"h":179,"n":1,"ax":114.0,"ay":175},"w_far":{"w":1032,"h":72,"n":1,"ax":516.0,"ay":68},"w_sea":{"w":1032,"h":264,"n":1,"ax":516.0,"ay":260},"w_foam":{"w":1032,"h":33,"n":1,"ax":516.0,"ay":29},"b_heater":{"w":126,"h":129,"n":1,"ax":63.0,"ay":125},"b_heater_t2":{"w":95,"h":136,"n":1,"ax":47.5,"ay":132},"b_heater_t3":{"w":157,"h":143,"n":1,"ax":78.5,"ay":139},"b_net":{"w":178,"h":129,"n":1,"ax":89.0,"ay":125},"b_net_t2":{"w":178,"h":85,"n":1,"ax":89.0,"ay":81},"b_net_flutter":{"w":179,"h":183,"n":6,"ax":89.1,"ay":179},"m_gull":{"w":141,"h":121,"n":8,"ax":70.5,"ay":60.5},"m_gull_dive":{"w":135,"h":124,"n":6,"ax":67.5,"ay":62.0},"m_gull_defeat":{"w":140,"h":113,"n":6,"ax":70.0,"ay":56.5},"m_gull_caught":{"w":133,"h":129,"n":6,"ax":66.5,"ay":64.5},"m_ice":{"w":98,"h":79,"n":1,"ax":49.0,"ay":75},"m_ice_fall":{"w":109,"h":112,"n":6,"ax":54.5,"ay":56.0},"m_ice_crack":{"w":199,"h":171,"n":6,"ax":99.5,"ay":85.5},"w_s1_far":{"w":1032,"h":175,"n":1,"ax":516.0,"ay":171},"w_s1_sea":{"w":1032,"h":350,"n":1,"ax":516.0,"ay":346},"w_s1_foam":{"w":1032,"h":28,"n":1,"ax":516.0,"ay":24},"w_s1_clouds":{"w":284,"h":111,"n":3,"ax":142.0,"ay":55.5},"w_aurora":{"w":1032,"h":176,"n":1,"ax":516.0,"ay":88.0},"a_floe":{"w":168,"h":48,"n":1,"ax":84.0,"ay":44},"a_rowboat":{"w":168,"h":87,"n":1,"ax":84.0,"ay":83},"b_bolt":{"w":88,"h":208,"n":1,"ax":44.0,"ay":204},"b_lantern":{"w":96,"h":148,"n":1,"ax":48.0,"ay":144},"b_kitchen":{"w":168,"h":91,"n":1,"ax":84.0,"ay":87},"b_bolt_t2":{"w":89,"h":208,"n":1,"ax":44.5,"ay":204},"b_lantern_t2":{"w":124,"h":148,"n":1,"ax":62.0,"ay":144},"b_kitchen_t2":{"w":168,"h":162,"n":1,"ax":84.0,"ay":158},"b_bolt_spark":{"w":133,"h":150,"n":6,"ax":66.5,"ay":75.0},"b_mill_body":{"w":143,"h":208,"n":1,"ax":71.5,"ay":204},"b_mill_blades":{"w":208,"h":206,"n":1,"ax":104.0,"ay":103.0},"b_mill_body_t2":{"w":142,"h":208,"n":1,"ax":71.0,"ay":204},"b_mill_blades_t2":{"w":208,"h":205,"n":1,"ax":104.0,"ay":102.5},"b_mill_body_t3":{"w":181,"h":208,"n":1,"ax":90.5,"ay":204},"b_mill_blades_t3":{"w":208,"h":221,"n":1,"ax":104.0,"ay":110.5},"b_founder_lantern":{"w":64,"h":148,"n":1,"ax":32.0,"ay":144},"b_struck":{"w":158,"h":147,"n":6,"ax":79.0,"ay":73.5},"b_poof":{"w":171,"h":153,"n":8,"ax":85.5,"ay":76.5},"m_tentacle_rise":{"w":129,"h":165,"n":6,"ax":64.1,"ay":161},"m_tentacle_sway":{"w":171,"h":221,"n":8,"ax":81.0,"ay":217},"m_tentacle_grab":{"w":142,"h":164,"n":6,"ax":65.1,"ay":160},"m_tentacle_retreat":{"w":152,"h":207,"n":6,"ax":74.3,"ay":203},"m_octopus_idle":{"w":310,"h":265,"n":8,"ax":154.4,"ay":261},"m_octopus_hurt":{"w":305,"h":266,"n":8,"ax":152.0,"ay":262},"m_octopus_slam":{"w":365,"h":220,"n":8,"ax":165.9,"ay":216},"m_octopus_retreat":{"w":327,"h":234,"n":8,"ax":163.0,"ay":230},"m_octopus_portrait":{"w":228,"h":185,"n":1,"ax":114.0,"ay":181},"w_s2_far":{"w":1032,"h":146,"n":1,"ax":516.0,"ay":142},"w_s2_sea":{"w":1032,"h":350,"n":1,"ax":516.0,"ay":346},"w_s2_foam":{"w":1032,"h":38,"n":1,"ax":516.0,"ay":34},"w_s2_clouds":{"w":282,"h":167,"n":3,"ax":141.0,"ay":83.5},"a_barrels":{"w":168,"h":72,"n":1,"ax":84.0,"ay":68},"a_cookboat":{"w":168,"h":82,"n":1,"ax":84.0,"ay":78},"w_beach_t":{"w":102,"h":93,"n":8,"ax":50.6,"ay":89},"ui_panel":{"w":480,"h":476},"ui_modal":{"w":480,"h":483},"ui_card":{"w":600,"h":159},"ui_btn1_n":{"w":360,"h":124},"ui_btn2_n":{"w":360,"h":127},"ui_btn1_p":{"w":360,"h":120},"ui_btn2_p":{"w":360,"h":126},"ui_btn1_d":{"w":360,"h":120},"ui_btn2_d":{"w":360,"h":126},"ui_tab_n":{"w":320,"h":117},"ui_tab_on":{"w":320,"h":120},"ui_capsule":{"w":360,"h":71},"ui_pill":{"w":360,"h":67},"ev_whale":{"w":129,"h":103,"n":8,"ax":63.8,"ay":99},"ev_bottle_open":{"w":60,"h":64,"n":6,"ax":29.1,"ay":60},"ev_wreck_chest":{"w":100,"h":56,"n":6,"ax":50.7,"ay":52},"ev_star":{"w":81,"h":70,"n":6,"ax":36.0,"ay":66},"ev_baby":{"w":43,"h":29,"n":8,"ax":20.9,"ay":25},"ev_baby_happy":{"w":44,"h":32,"n":6,"ax":23.0,"ay":28},"ev_birds":{"w":97,"h":97,"n":8,"ax":47.9,"ay":93},"ev_bottle":{"w":63,"h":48,"n":1,"ax":31.5,"ay":44},"ev_wreck":{"w":88,"h":51,"n":1,"ax":44.0,"ay":47},"ev_island":{"w":78,"h":57,"n":1,"ax":39.0,"ay":53},"ev_raincloud":{"w":128,"h":121,"n":1,"ax":64.0,"ay":117},"ev_stormcloud":{"w":128,"h":94,"n":1,"ax":64.0,"ay":90},"ev_rainbow":{"w":368,"h":185,"n":1,"ax":184.0,"ay":181},"ev_chest":{"w":48,"h":38,"n":1,"ax":24.0,"ay":34},"ev_fog":{"w":708,"h":95,"n":1,"ax":354.0,"ay":91},"b_wall_broken":{"w":178,"h":40,"n":1,"ax":89.0,"ay":36},"b_wall_t2_broken":{"w":178,"h":58,"n":1,"ax":89.0,"ay":54},"b_wall_t3_broken":{"w":178,"h":61,"n":1,"ax":89.0,"ay":57},"ev_dolphins":{"w":128,"h":115,"n":8,"ax":64.0,"ay":111},"ev_chest_open":{"w":68,"h":68,"n":6,"ax":34.0,"ay":64},"b_wallC":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"b_wallC_broken":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"b_wallC_t2":{"w":218,"h":113,"n":1,"ax":109.0,"ay":109},"b_wallC_t2_broken":{"w":218,"h":117,"n":1,"ax":109.0,"ay":113},"b_wallC_t3":{"w":218,"h":119,"n":1,"ax":109.0,"ay":115},"b_wallC_t3_broken":{"w":218,"h":114,"n":1,"ax":109.0,"ay":110},"salim_sailor_idle":{"w":42,"h":106,"n":8,"ax":20.8,"ay":102},"salim_sailor_walk":{"w":70,"h":105,"n":8,"ax":34.6,"ay":101},"salim_sailor_chop":{"w":75,"h":115,"n":8,"ax":40.6,"ay":111},"salim_sailor_fish":{"w":87,"h":110,"n":8,"ax":41.5,"ay":106,"tip":[[75,34],[61,4],[67,18],[69,31],[73,35],[73,35],[71,41],[72,35]]},"salim_sailor_water":{"w":87,"h":113,"n":8,"ax":34.9,"ay":109},"salim_sailor_guard":{"w":48,"h":105,"n":8,"ax":24.1,"ay":101},"salim_sailor_throw":{"w":81,"h":106,"n":6,"ax":36.7,"ay":102},"salim_sailor_sit_fire":{"w":68,"h":80,"n":6,"ax":34.2,"ay":76},"salim_sailor_sleep":{"w":78,"h":78,"n":6,"ax":38.4,"ay":74},"salim_sailor_cold":{"w":58,"h":107,"n":6,"ax":23.9,"ay":103},"salim_sailor_tired":{"w":58,"h":106,"n":6,"ax":29.8,"ay":102},"salim_sailor_cheer":{"w":73,"h":111,"n":6,"ax":34.8,"ay":107},"salim_fisher_idle":{"w":46,"h":106,"n":8,"ax":23.0,"ay":102},"salim_fisher_walk":{"w":73,"h":107,"n":8,"ax":34.2,"ay":103},"salim_fisher_chop":{"w":87,"h":117,"n":8,"ax":38.4,"ay":113},"salim_fisher_fish":{"w":110,"h":125,"n":8,"ax":51.7,"ay":121,"tip":[[94,42],[86,20],[61,4],[85,32],[98,37],[92,38],[84,49],[87,37]]},"salim_fisher_water":{"w":85,"h":107,"n":8,"ax":43.7,"ay":103},"salim_fisher_guard":{"w":48,"h":105,"n":8,"ax":23.5,"ay":101},"salim_fisher_throw":{"w":83,"h":105,"n":6,"ax":33.6,"ay":101},"salim_fisher_sit_fire":{"w":80,"h":82,"n":6,"ax":36.8,"ay":78},"salim_fisher_sleep":{"w":86,"h":84,"n":6,"ax":42.5,"ay":80},"salim_fisher_cold":{"w":61,"h":107,"n":6,"ax":27.6,"ay":103},"salim_fisher_tired":{"w":67,"h":108,"n":6,"ax":33.2,"ay":104},"salim_fisher_cheer":{"w":75,"h":113,"n":6,"ax":37.6,"ay":109},"salim_explorer_idle":{"w":44,"h":105,"n":8,"ax":21.7,"ay":101},"salim_explorer_walk":{"w":69,"h":105,"n":8,"ax":32.9,"ay":101},"salim_explorer_chop":{"w":75,"h":118,"n":8,"ax":34.9,"ay":114},"salim_explorer_fish":{"w":72,"h":113,"n":8,"ax":35.0,"ay":109,"tip":[[59,31],[53,5],[66,17],[60,31],[60,31],[61,31],[67,40],[60,31]]},"salim_explorer_water":{"w":75,"h":106,"n":8,"ax":37.3,"ay":102},"salim_explorer_guard":{"w":47,"h":105,"n":8,"ax":23.8,"ay":101},"salim_explorer_throw":{"w":76,"h":108,"n":6,"ax":36.1,"ay":104},"salim_explorer_sit_fire":{"w":69,"h":79,"n":6,"ax":32.3,"ay":75},"salim_explorer_sleep":{"w":93,"h":79,"n":6,"ax":46.2,"ay":75},"salim_explorer_cold":{"w":55,"h":105,"n":6,"ax":24.4,"ay":101},"salim_explorer_tired":{"w":78,"h":106,"n":6,"ax":39.1,"ay":102},"salim_explorer_cheer":{"w":74,"h":113,"n":6,"ax":35.2,"ay":109},"salim_captain_idle":{"w":44,"h":105,"n":8,"ax":21.6,"ay":101},"salim_captain_walk":{"w":68,"h":105,"n":8,"ax":32.1,"ay":101},"salim_captain_chop":{"w":79,"h":113,"n":8,"ax":35.0,"ay":109},"salim_captain_fish":{"w":74,"h":111,"n":8,"ax":34.4,"ay":107,"tip":[[59,31],[52,4],[67,16],[61,31],[61,31],[61,31],[68,40],[61,31]]},"salim_captain_water":{"w":77,"h":106,"n":8,"ax":39.2,"ay":102},"salim_captain_guard":{"w":45,"h":105,"n":8,"ax":22.6,"ay":101},"salim_captain_throw":{"w":73,"h":106,"n":6,"ax":34.6,"ay":102},"salim_captain_sit_fire":{"w":64,"h":79,"n":6,"ax":30.9,"ay":75},"salim_captain_sleep":{"w":85,"h":79,"n":6,"ax":42.1,"ay":75},"salim_captain_cold":{"w":55,"h":106,"n":6,"ax":22.8,"ay":102},"salim_captain_tired":{"w":70,"h":106,"n":6,"ax":34.2,"ay":102},"salim_captain_cheer":{"w":72,"h":112,"n":6,"ax":34.7,"ay":108},"sh_island_painted":{"w":1536,"h":700,"n":1,"ax":768.0,"ay":692,"k":2},"sh_island_gold":{"w":1536,"h":702,"n":1,"ax":768.0,"ay":694,"k":2},"sh_island_coral":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_ocean":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_sunset":{"w":1536,"h":700,"n":1,"ax":768.0,"ay":692,"k":2},"sh_island_night":{"w":1536,"h":698,"n":1,"ax":768.0,"ay":690,"k":2},"sh_island_mint":{"w":1536,"h":701,"n":1,"ax":768.0,"ay":693,"k":2},"b_wallC_L":{"w":390,"h":215,"n":1,"ax":655.0,"ay":502.0,"k":2},"b_wallC_R":{"w":400,"h":239,"n":1,"ax":-229.0,"ay":540.0,"k":2},"b_wallC_broken_L":{"w":390,"h":214,"n":1,"ax":655.0,"ay":501.0,"k":2},"b_wallC_broken_R":{"w":400,"h":238,"n":1,"ax":-229.0,"ay":539.0,"k":2},"b_wallC_t2_L":{"w":390,"h":209,"n":1,"ax":655.0,"ay":496.0,"k":2},"b_wallC_t2_R":{"w":400,"h":234,"n":1,"ax":-229.0,"ay":535.0,"k":2},"b_wallC_t2_broken_L":{"w":390,"h":209,"n":1,"ax":655.0,"ay":496.0,"k":2},"b_wallC_t2_broken_R":{"w":400,"h":233,"n":1,"ax":-229.0,"ay":534.0,"k":2},"b_wallC_t3_L":{"w":390,"h":238,"n":1,"ax":655.0,"ay":525.0,"k":2},"b_wallC_t3_R":{"w":400,"h":262,"n":1,"ax":-229.0,"ay":563.0,"k":2},"b_wallC_t3_broken_L":{"w":390,"h":240,"n":1,"ax":655.0,"ay":527.0,"k":2},"b_wallC_t3_broken_R":{"w":400,"h":264,"n":1,"ax":-229.0,"ay":565.0,"k":2},"fx_leaves":{"w":64,"h":64,"n":8,"ax":32.0,"ay":32.0},"fx_wood":{"w":44,"h":44,"n":8,"ax":22.0,"ay":22.0},"fx_drops":{"w":40,"h":40,"n":8,"ax":20.0,"ay":20.0},"fx_sand":{"w":194,"h":58,"n":6,"ax":97.0,"ay":55},"fx_splashup":{"w":174,"h":98,"n":6,"ax":87.0,"ay":95},"fx_construct":{"w":204,"h":238,"n":8,"ax":102.0,"ay":235},"fx_joy":{"w":52,"h":52,"n":8,"ax":26.0,"ay":26.0},"fx_petals":{"w":48,"h":48,"n":8,"ax":24.0,"ay":24.0},"m_crab_bonk":{"w":150,"h":121,"n":6,"ax":75.0,"ay":117},"fx_cold":{"w":54,"h":54,"n":8,"ax":27.0,"ay":27.0},"fx_geyser":{"w":304,"h":204,"n":8,"ax":152.0,"ay":201},"fx_plates":{"w":150,"h":58,"n":2,"ax":75.0,"ay":29.0}};
 const UIC = new Set(["ach_album30", "ach_carvAll", "ach_fedSea", "ach_friend5", "ach_kills100", "ach_night0", "ach_taps1000", "ach_year2", "al_0", "al_1", "al_10", "al_11", "al_12", "al_13", "al_14", "al_15", "al_16", "al_17", "al_18", "al_19", "al_2", "al_20", "al_21", "al_22", "al_23", "al_24", "al_25", "al_26", "al_27", "al_28", "al_29", "al_3", "al_30", "al_31", "al_32", "al_33", "al_34", "al_35", "al_36", "al_37", "al_38", "al_39", "al_4", "al_40", "al_41", "al_42", "al_43", "al_44", "al_45", "al_46", "al_47", "al_48", "al_49", "al_5", "al_50", "al_51", "al_52", "al_53", "al_54", "al_55", "al_56", "al_57", "al_58", "al_59", "al_6", "al_7", "al_8", "al_9", "bi_bolt", "bi_fire", "bi_heater", "bi_kitchen", "bi_lantern", "bi_mill", "bi_net", "bi_palm", "bi_rain", "bi_rod", "bi_store", "bi_tent", "bi_tower", "bi_wall", "day_1", "day_2", "day_3", "day_4", "day_5", "day_6", "day_7", "day_open", "finger", "map_beach", "map_bg", "map_done", "map_lock", "map_now", "map_sea0", "map_sea1", "map_sea2", "map_turtle", "out_captain", "out_explorer", "out_fisher", "out_sailor", "paper_carving", "paper_letter", "perm_fins", "perm_sleep", "perm_start", "perm_store", "perm_wood", "perm_work", "set_bigText", "set_fullscreen", "set_help", "set_hints", "set_home", "set_lang", "set_lowMotion", "set_music", "set_privacy", "set_quality", "set_reset", "set_restore", "set_sfx", "set_support", "set_vibe", "shop_li_founder", "shop_li_founder_up", "shop_li_rewards", "shop_li_starter", "skin_coral", "skin_gold", "skin_mint", "skin_night", "skin_ocean", "skin_painted", "skin_sunset", "st_01", "st_02", "st_03", "st_04", "st_05", "st_06", "st_07", "st_08", "st_09", "st_10", "st_11", "st_12", "st_13", "st_14", "st_15", "st_16", "st_17", "st_18", "st_19", "st_20", "st_21", "st_22", "task_barn", "task_build", "task_feed", "task_kills", "task_swim", "task_taps"]); // أيقونات الواجهة المرسومة (assets/ui/ic) — دفعة البحر الأول
 const icSrc = n => (typeof ART_URI !== 'undefined' && ART_URI['ui/ic/' + n + '.webp']) || 'assets/ui/ic/' + n + '.webp';
 const icI = (n, cls) => UIC.has(n) ? `<img class="${cls || 'ic3'}" src="${icSrc(n)}" alt="" draggable="false">` : '';
@@ -2572,9 +2614,9 @@ const canFilter = 'filter' in g;
 const PS = 36 / 96; // طول الشخصية 36 نقطة بالمشهد (مراجعة 0.3.5: كانت صغيرة)
 const SKIN_F = { base: '', painted: 'hue-rotate(185deg) saturate(.75) brightness(1.08)', gold: 'hue-rotate(-55deg) saturate(1.5) brightness(1.12)', coral: 'hue-rotate(-115deg) saturate(1.2)', ocean: 'hue-rotate(75deg) saturate(1.2)', sunset: 'hue-rotate(-85deg) saturate(1.35) brightness(1.05)', night: 'hue-rotate(105deg) brightness(.62) saturate(1.2)', mint: 'hue-rotate(35deg) saturate(.7) brightness(1.18)' };
 function spr(k, fr, x, y, sc, o) {
-  let im = ART.img[k]; const m = SPR_META[k]; if (!im) return false; const g = ART.ctx || cvCtx; if (o && o.filter && canFilter) im = tinted(k, o.filter);
+  let im = ART.img[k]; const m = SPR_META[k]; if (!im) return false; const g = ART.ctx || cvCtx; let _q = null; if (g === cvCtx && !GF.raw) { if (GF.site(k, x, y)) return true; _q = GF.sq(k); } if (o && o.filter && canFilter) im = tinted(k, o.filter);
   fr = ((Math.floor(fr) % m.n) + m.n) % m.n;
-  g.save(); g.translate(x, y); if (o && o.rot) g.rotate(o.rot);
+  g.save(); g.translate(x, y); if (_q) { g.translate(_q[3], _q[4]); if (_q[2]) g.rotate(_q[2]); g.scale(_q[0], _q[1]); if (_q[5] < 1) g.globalAlpha *= _q[5]; } if (o && o.rot) g.rotate(o.rot);
   if (m.k) sc /= m.k; // صور بضعف الدقة (0.6.1)
   g.scale(sc * (o && o.flip ? -1 : 1), sc * (o && o.sy || 1));
   if (o && o.alpha != null) g.globalAlpha *= o.alpha;
@@ -2588,7 +2630,7 @@ function camC() { const G = geo(); return [G.cx, G.sea - G.ry * 0.4]; }
 function toScene(x, y) { const [cx, cy] = camC(); return [cx + panX + (x - cx) / zoom, cy + panY + (y - cy) / zoom]; }
 function panLim(z) { const [ax, ay] = camC(), k = Math.max(0, 1 - 1 / z); return [-ax * k, (W - ax) * k, -ay * k, (H - ay) * k]; } // ما بنطلع برّا حدود المشهد
 function setPan(x, y, now) { const [a, b, c, d] = panLim(zoomT); panTX = Math.max(a, Math.min(b, x)); panTY = Math.max(c, Math.min(d, y)); if (now) { panX = panTX; panY = panTY; } }
-function toScreen(x, y) { if (x === 'palm') { const G = geo(); [x, y] = atF(G, SLOT.palm); y -= 40; } const [cx, cy] = camC(); return [cx + (x - cx - panX) * zoom, cy + (y - cy - panY) * zoom]; }
+function toScreen(x, y) { if (x === 'palm') { const G = geo(); [x, y] = atF(G, SLOT.palm); y -= 40; } else if (x === 'rain') { const G = geo(); [x, y] = atF(G, SLOT.rain); y -= 18; } else if (x === 'rod') { [x, y] = RZ ? [RZ[4], RZ[5]] : atF(geo(), SLOT.rod); } const [cx, cy] = camC(); return [cx + (x - cx - panX) * zoom, cy + (y - cy - panY) * zoom]; }
 /* حافة الجزيرة الأمامية (قوس ∪ زي ما بتبين من فوق) — عليها السور المقوّس (0.4.9). ph بالراديان: 0.17 = الطرف البرّاني العالي، 1.05 = الطرف الجوّاني الواطي */
 const WALL_PH = [0.17, 1.05];
 /* 0.6.1: خط الشجر المقاس من صورة الجزيرة (مقياس 768) — نفس الأرقام بـ art/wall_fit.py */
@@ -2619,11 +2661,11 @@ function draw(time) {
   const tint = SEA_TINT[sv].map(v => v * 0.6);
   const sky0 = mixA(KEYS[k1].sky[0], KEYS[k2].sky[0], kk).map((v, i) => v + tint[i]), sky1 = mixA(KEYS[k1].sky[1], KEYS[k2].sky[1], kk).map((v, i) => v + tint[i]);
   const sea0 = mixA(KEYS[k1].sea[0], KEYS[k2].sea[0], kk).map((v, i) => v + tint[i] * 0.5), sea1 = mixA(KEYS[k1].sea[1], KEYS[k2].sea[1], kk);
-  const G = geo(), breathe = S.awake && !lowm ? Math.sin(time * 1.1) * 2.2 : 0;
-  let sx = 0, sy = 0; if (shake > 0 && !lowm) { sx = (Math.random() - .5) * shake * 6; sy = (Math.random() - .5) * shake * 6; }
+  const G = geo(), breathe = (S.awake && !lowm ? Math.sin(time * 1.1) * 2.2 : 0) + GF.dip();
+  let sx = 0, sy = 0, sr = 0, zk = 1; if (GF.on && !lowm) [sx, sy, sr, zk] = GF.cam(); else if (shake > 0 && !lowm) { sx = (Math.random() - .5) * shake * 6; sy = (Math.random() - .5) * shake * 6; }
   const fdt = frameDt = Math.min(0.1, fxDt), ez = k => 1 - Math.pow(1 - k, fdt * 60); // الحركة حسب الوقت مش حسب سرعة الشاشة (0.6.0)
   zoom = lerp(zoom, zoomT, ez(0.08)); panX = lerp(panX, panTX, ez(0.15)); panY = lerp(panY, panTY, ez(0.15));
-  const [ccx, ccy] = camC(), cpx = ccx + panX, cpy = ccy + panY; g.translate(ccx + sx, ccy + sy); g.scale(zoom, zoom); g.translate(-cpx, -cpy);
+  const [ccx, ccy] = camC(), cpx = ccx + panX, cpy = ccy + panY; g.translate(ccx + sx, ccy + sy); if (sr) g.rotate(sr); g.scale(zoom * zk, zoom * zk); g.translate(-cpx, -cpy);
   const PADX = W / zoom, X0 = cpx - PADX, X1 = cpx + PADX, Y0 = cpy - H / zoom, Y1 = cpy + H / zoom;
   let gr = g.createLinearGradient(0, Y0, 0, G.sea); gr.addColorStop(0, rgb(sky0)); gr.addColorStop(1, rgb(sky1)); g.fillStyle = gr; g.fillRect(X0, Y0, X1 - X0, G.sea - Y0);
   // نجوم بتلمع
@@ -2667,9 +2709,9 @@ function draw(time) {
   // تلألؤ حيوي بالليل
   if (L < 0.4) for (const b of biolum) { const a = (0.4 - L) * (0.5 + 0.5 * Math.sin(time * 1.5 + b[2])); g.fillStyle = `rgba(120,255,230,${a * 0.8})`; g.beginPath(); g.arc(((b[0] * W + scroll * 0.6) % W + W) % W, G.sea + 20 + b[1] * (H - G.sea - 24), 1.6, 0, 7); g.fill(); }
   drawEventObj(G, time, L, true);
-  { const w = C.waiting(S); if (w) { raftX = Math.min(0.91, raftX + 0.48 * fdt); drawRaft(G, W * raftX, time, w); } else raftX = -0.18; } // الطوف جاي من قدّامها (اليسار) وبيمرق ورا جسمها لحد ما يوقف جنبها
+  { const w = C.waiting(S); if (w) { raftX = Math.min(0.91, raftX + 0.48 * fdt); drawRaft(G, W * raftX, time, w); } else raftX = -0.18; GF.rafts(G, time); } // الطوف جاي من قدّامها (اليسار) وبيمرق ورا جسمها لحد ما يوقف جنبها
   // السلحفاة
-  const SINK = sinkOf(G, time);
+  const SINK = sinkOf(G, time); GF.off = breathe + SINK;
   g.save(); g.translate(0, breathe + SINK);
   const SH = SHELL[S.skin.shell] || SHELL.base;
   if (G.art) drawTurtleArt(G, time, L, sv, lowm);
@@ -2724,17 +2766,17 @@ function draw(time) {
   // ظلمة الليل وضو النار والفانوس واليراعات
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (L < 1) { g.fillStyle = `rgba(8,12,40,${(1 - L) * 0.36})`; g.fillRect(0, 0, W, H); }
-  g.translate(ccx, ccy); g.scale(zoom, zoom); g.translate(-cpx, -cpy);
+  if (GF.on) { g.translate(ccx + sx, ccy + sy); if (sr) g.rotate(sr); g.scale(zoom * zk, zoom * zk); } else { g.translate(ccx, ccy); g.scale(zoom, zoom); } g.translate(-cpx, -cpy);
   if (S.b.fire && L < 0.7) { const [x, y0] = atF(G, SLOT.fire), y = y0 + breathe, R0 = Math.min(105, 62 + 3 * S.b.fire) * (1 + 0.04 * Math.sin(time * 7)), rg = g.createRadialGradient(x, y - 8, 4, x, y - 8, R0); rg.addColorStop(0, `rgba(255,190,90,${0.42 * (1 - L)})`); rg.addColorStop(0.5, `rgba(255,170,80,${0.16 * (1 - L)})`); rg.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = rg; g.fillRect(x - R0, y - 8 - R0, R0 * 2, R0 * 2); } // الضو بيغطي مربع بقد نصف القطر بالزبط (ما في حواف)
   if ((S.b.lantern || S.owned.camp_lantern) && L < 0.6) { const [x, y] = atF(G, SLOT.lantern), rg = g.createRadialGradient(x, y - 30, 2, x, y - 30, 70); rg.addColorStop(0, `rgba(255,230,140,${0.4 * (1 - L)})`); rg.addColorStop(1, 'rgba(255,230,140,0)'); g.fillStyle = rg; g.fillRect(x - 70, y - 100, 140, 140); }
   if (L < 0.35 && S.awake && !lowm) for (const f of flies) { const x = G.cx + (f[0] + Math.sin(time * 0.5 + f[2]) * 0.1) * G.rx * 0.8, y = G.sea - G.ry * (0.6 + f[1] * 0.8) + Math.sin(time * 1.3 + f[2]) * 8; g.fillStyle = `rgba(255,240,140,${0.5 + 0.5 * Math.sin(time * 3 + f[2])})`; g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); }
   // الوحوش فوق ظلمة الليل حتى يبيّنوا وقت الهجوم (مراجعة 0.3.5)
-  for (const e of N.list) drawMon(G, e, time);
+  for (const e of N.list) GF.mon(G, e, time);
   // جوز الهند الطاير والشظايا
   for (const s of shots) { const k = 1 - s.life / s.max; if (hasA('m_coconut')) { spr('m_coconut', 0, lerp(s.x1, s.x2, k), lerp(s.y1, s.y2, k) - Math.sin(k * Math.PI) * 26 + 4, 9 / 48, { rot: k * 9 }); continue; } g.fillStyle = '#6b4a2b'; g.beginPath(); g.arc(lerp(s.x1, s.x2, k), lerp(s.y1, s.y2, k) - Math.sin(k * Math.PI) * 26, 3.2, 0, 7); g.fill(); g.fillStyle = '#3e2a17'; g.beginPath(); g.arc(lerp(s.x1, s.x2, k) - 1, lerp(s.y1, s.y2, k) - Math.sin(k * Math.PI) * 26 - 1, 1, 0, 7); g.fill(); }
   drawFx(fxDt); fxDt = 0;
   for (const p of parts) { g.globalAlpha = Math.max(0, p.life / p.max); if (p.t) { g.font = `${p.s || 14}px sans-serif`; g.textAlign = 'center'; g.fillStyle = p.c; g.fillText(p.t, p.x, p.y); } else if (p.r) { g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); } else { g.fillStyle = p.c; g.fillRect(p.x, p.y, 3, 3); } } g.globalAlpha = 1;
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  GF.draw(g); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (flash > 0) { g.fillStyle = `rgba(235,240,255,${Math.min(0.5, flash) * (lowm ? 0.4 : 1)})`; g.fillRect(0, 0, W, H); } // برق ناعم
   if (evObj && evObj.id === 'fog') { g.fillStyle = 'rgba(230,235,240,.22)'; g.fillRect(0, 0, W, H); if (hasA('ev_fog')) { const m = SPR_META.ev_fog, sc = W * 1.2 / m.w, tw = (m.w - 8) * sc; for (let x0 = ((time * 6) % tw) - tw; x0 < W + tw; x0 += tw - 1) spr('ev_fog', 0, x0 + tw / 2, G.sea + 30, sc, { alpha: 0.8 }); } }
   if (S.buffs.some(b => b.src === 'rainbow' && S.gt < b.until) && hasA('ev_rainbow')) spr('ev_rainbow', 0, W * 0.7, G.sea + 20, W * 0.78 / SPR_META.ev_rainbow.w, { alpha: 0.55 }); // قوس قزح مرسوم
@@ -2765,7 +2807,7 @@ function drawWakeHints(G, time, L, SINK, lowm) {
   // الصحيان: موج دائري ورذاذ والجزيرة طالعة
   const k = (time - wakeT0) / 3.3; if (k < 0 || k > 1) return;
   for (let i = 0; i < 3; i++) { const r = (k * 1.4 - i * 0.18); if (r <= 0 || r > 1) continue; g.strokeStyle = `rgba(255,255,255,${0.7 * (1 - r)})`; g.lineWidth = 3 - i; g.beginPath(); g.ellipse(G.cx, G.sea + 4, G.rx * (0.9 + r * 0.9), G.ry * (0.12 + r * 0.25), 0, 0, 7); g.stroke(); }
-  if (k > 0.25 && k < 0.6 && !lowm && parts.length < pCap()) for (let i = 0; i < 4; i++) parts.push({ x: G.cx + (Math.random() > .5 ? 1 : -1) * G.rx * (0.85 + Math.random() * 0.35), y: G.sea + 2, vx: (Math.random() - .5) * 60, vy: -90 - Math.random() * 120, g: 260, c: i % 2 ? '#ffffff' : '#bfefff', r: 1.5 + Math.random() * 2.5, life: 0.9, max: 0.9 });
+  if (!(GF.on && hasA('fx_drops')) && k > 0.25 && k < 0.6 && !lowm && parts.length < pCap()) for (let i = 0; i < 4; i++) parts.push({ x: G.cx + (Math.random() > .5 ? 1 : -1) * G.rx * (0.85 + Math.random() * 0.35), y: G.sea + 2, vx: (Math.random() - .5) * 60, vy: -90 - Math.random() * 120, g: 260, c: i % 2 ? '#ffffff' : '#bfefff', r: 1.5 + Math.random() * 2.5, life: 0.9, max: 0.9 });
 }
 /* رقبة صدفة (0.5.0): صورة الراس بتخلص بتلاشي، فكان يبين "قص" تحت القوقعة. بنمدّ آخر عمود مليان من الرقبة لجوّا تحت القوقعة (مع ظل خفيف) قبل ما نرسم الراس */
 const NECK = {};
@@ -2810,7 +2852,7 @@ function drawTurtleArt(G, time, L, sv, lowm) {
   spr('sh_sand', 0, G.cx, G.sandB, G.sdS, { sy: 1, filter: sv === 1 ? 'saturate(.35) brightness(1.12)' : '' });
 }
 function drawFx(dt) {
-  for (const f of ART.fx) { f.t += dt; const m = SPR_META[f.k]; if (!m || f.t < 0) continue; const k = Math.min(0.999, f.t / f.dur); spr(f.k, k * m.n, f.x, f.y, f.sc, { flip: f.flip }); }
+  for (const f of ART.fx) { f.t += dt; const m = SPR_META[f.k]; if (!m || (f.t < 0 && !f.hold)) continue; const k = Math.max(0, Math.min(0.999, f.t / f.dur)); spr(f.k, k * m.n, f.x, f.y, f.sc, { flip: f.flip }); }
   ART.fx = ART.fx.filter(f => f.t < f.dur);
 }
 function canSwimNow() { return C.canSwim(S) && S.ch >= 2; }
@@ -2852,7 +2894,7 @@ function drawCamp(G, time, L) {
   if ((S.b.lantern || S.owned.camp_lantern) && (hasA('b_lantern') || (S.owned.camp_lantern && hasA('b_founder_lantern')))) { const [x, y] = A(SLOT.lantern), lk = !S.b.lantern && hasA('b_founder_lantern') ? 'b_founder_lantern' : S.b.lantern >= 5 && hasA('b_lantern_t2') ? 'b_lantern_t2' : 'b_lantern'; spr(lk, 0, x, y + 2, 34 / SPR_META[lk].h); } else
   if (S.b.lantern || S.owned.camp_lantern) { const [x, y] = A(SLOT.lantern); g.strokeStyle = '#5b3e22'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 30); g.lineTo(x + 6, y - 30); g.stroke(); g.fillStyle = '#ffd36b'; g.globalAlpha = 0.8 + 0.2 * Math.sin(time * 5); g.fillRect(x + 3, y - 30, 6, 8); g.globalAlpha = 1; }
   if (S.dis && S.gt < S.dis.until && hasA('b_struck') && SLOT[S.dis.k] != null) { const [x, y] = A(SLOT[S.dis.k]); spr('b_struck', time * 6, x, y - 18, 46 / SPR_META.b_struck.w, { alpha: 0.9 }); } // دخان خفيف فوق المبنى اللي أصابته الصاعقة (B4)
-  if (S.b.rod && hasA('b_rod')) { const [x, y] = A(SLOT.rod); const rk = TIER('b_rod', S.b.rod), rs = (40 + 1.2 * Math.min(8, S.b.rod)) / 150, rw = SPR_META[rk].w * rs, tip = { b_rod: [0.468, -0.861], b_rod_t2: [0.468, -0.69], b_rod_t3: [0.468, -0.886] }[rk], tx = x + tip[0] * rw, ty = y + 2 + tip[1] * rw; spr(rk, 0, x, y + 2, rs); const sw = Math.sin(time * 1.3) * 3; g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + 8, (ty + G.sea) / 2, x + 40 + sw, G.sea + 6); /* الخيط من راس الصنارة المقاس من الصورة */ g.stroke(); if (hasA('b_bobber')) spr('b_bobber', time * 4, x + 40 + sw, G.sea + 7, 16 / SPR_META.b_bobber.w); else { g.fillStyle = '#e8503a'; g.beginPath(); g.arc(x + 40 + sw, G.sea + 6 + Math.sin(time * 2.4) * 1.5, 2.6, 0, 7); g.fill(); } } // صورة الصنارة (B2) مع خيط وعوّامة بالكود
+  if (S.b.rod && hasA('b_rod')) { const [x, y] = A(SLOT.rod); const rk = TIER('b_rod', S.b.rod), rs = (40 + 1.2 * Math.min(8, S.b.rod)) / 150, rw = SPR_META[rk].w * rs, tip = { b_rod: [0.468, -0.861], b_rod_t2: [0.468, -0.69], b_rod_t3: [0.468, -0.886] }[rk], tx = x + tip[0] * rw, ty = y + 2 + tip[1] * rw; spr(rk, 0, x, y + 2, rs); const sw = Math.sin(time * 1.3) * 3, bd = GF.bob('rod'); RZ = [x, y, tx, ty, x + 40 + sw, G.sea + 7]; if (!GF.busy('rod')) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + 8, (ty + G.sea) / 2, x + 40 + sw, G.sea + 6 + bd); /* الخيط من راس الصنارة المقاس من الصورة */ g.stroke(); if (hasA('b_bobber')) spr('b_bobber', time * 4, x + 40 + sw, G.sea + 7 + bd, 16 / SPR_META.b_bobber.w); else { g.fillStyle = '#e8503a'; g.beginPath(); g.arc(x + 40 + sw, G.sea + 6 + Math.sin(time * 2.4) * 1.5, 2.6, 0, 7); g.fill(); } } } // صورة الصنارة (B2) مع خيط وعوّامة بالكود
   else if (S.b.rod) { const [x, y] = A(SLOT.rod); g.strokeStyle = '#7a5130'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x + 30, y - 34); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 30, y - 34); g.lineTo(x + 40, G.sea + 6); g.stroke(); g.fillStyle = '#ff5d4a'; g.beginPath(); g.arc(x + 40, G.sea + 6 + Math.sin(time * 3) * 1.5, 3, 0, 7); g.fill(); }
   // الناس (النساء محجبات) — برنامج اليوم: شغل بالنهار، قعدة عالنار المغرب، نوم بالخيام بالليل، والحراس عند الأبراج
   const night = C.isNight(S.t), nk = night ? (S.t - D.day) / (D.cycle - D.day) : -1, attack = C.attacksOn(S);
@@ -2861,7 +2903,7 @@ function drawCamp(G, time, L) {
   const fireF = SLOT.fire, SEATS = [-0.12, 0.12, -0.24, 0.24, -0.36, 0.36, 0.46];
   const fOf = f => (G.art && F2K[f] && ASLOT[F2K[f]] ? ASLOT[F2K[f]][0] : f); // مكان المبنى الفعلي
   const pdt = Math.min(0.25, Math.max(0, time - (pos._t ?? time))); pos._t = time; // حركة حسب الوقت مش حسب سرعة الشاشة
-  const jobN = { wood: 0, food: 0, water: 0 }; let guardN = 0;
+  const jobN = { wood: 0, food: 0, water: 0 }; let guardN = 0; for (const k in WZ) delete WZ[k];
   S.people.forEach((p, i) => {
     const guard = night && p.guard && attack, jk0 = jobN[p.job]++;
     let tgt, st, tgtD = 0.9 + (i % 2) * 0.1;
@@ -2887,6 +2929,7 @@ function drawCamp(G, time, L) {
     if ((st === 'work') && here) pdir[p.id] = G.art ? (p.job === 'food' ? 1 : p.job === 'water' ? (0.3 >= pos[p.id] ? 1 : -1) : (pos[p.id] < 0 ? 1 : -1)) : ((JOB_AT[p.job] >= pos[p.id] ? 1 : -1) || 1); // الصياد عالبحر، الحطّاب للنار، المي للبرميل
     if (hasA('p_' + p.id)) {
       const dir = pdir[p.id] || 1, sitting = st === 'sit' && here, working = st === 'work' && here;
+      if (working) WZ[p.id] = [p.job, x, y];
       let tipXY = null; // راس الصنارة بالإطار الحالي (0.4.8)
       if (hasA(p.id + '_idle')) { // صفحات الحركة: <id>_idle/walk/chop/fish/water/guard/throw/sit_fire/cheer — اللي مش موجود بيرجع لـ idle
         const pre = p.id === 'salim' && S.skin.salim !== 'base' && hasA('salim_' + S.skin.salim + '_idle') ? 'salim_' + S.skin.salim : p.id, A2 = a => hasA(pre + '_' + a) ? pre + '_' + a : null, WK = { wood: 'chop', food: 'fish', water: 'water' };
@@ -2907,9 +2950,9 @@ function drawCamp(G, time, L) {
         spr('p_' + p.id, walk || working || st === 'guard' ? 1 : 0, x, y - (walk ? Math.abs(Math.sin(time * 9)) * 1.5 : 0), PS, { flip: (walk || working || st === 'guard') && dir < 0, sy: bend, crop: sitting ? 0.32 : 0 });
         if (st === 'guard') spr('m_coconut', 0, x + 6 * dir, y - 9, 8 / 48);
       }
-      if (working && p.job === 'food' && (tipXY || !hasA(p.id + '_fish'))) { const [hx, hy] = tipXY || [x + 6 * dir, y - 20], bx = G.art && dir > 0 ? Math.max(hx + 26, G.cx + 380 * (G.shS || 0) + 6 + (i % 3) * 10) : hx + (26 + (i % 3) * 7) * dir, by = G.sea + 6 + Math.sin(time * 3 + i) * 1.5; /* خيط من راس الصنارة لبرّا القوقعة وبعدين للمي، وعوّامة */ g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(bx - (bx - hx) * 0.05, hy - 4, bx, by); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 0.7; g.beginPath(); g.ellipse(bx, by + 1.2, 4 + Math.sin(time * 2 + i) * 1.2, 1.4, 0, 0, 7); g.stroke(); g.fillStyle = '#ff5d4a'; g.beginPath(); g.arc(bx, by, 2.2, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by - 0.8, 1, 0, 7); g.fill(); }
+      if (working && p.job === 'food' && (tipXY || !hasA(p.id + '_fish'))) { const [hx, hy] = tipXY || [x + 6 * dir, y - 20], bx = G.art && dir > 0 ? Math.max(hx + 26, G.cx + 380 * (G.shS || 0) + 6 + (i % 3) * 10) : hx + (26 + (i % 3) * 7) * dir, by = G.sea + 6 + Math.sin(time * 3 + i) * 1.5 + GF.bob(p.id); WZ[p.id] = [p.job, x, y, bx, by]; /* خيط من راس الصنارة لبرّا القوقعة وبعدين للمي، وعوّامة */ g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(bx - (bx - hx) * 0.05, hy - 4, bx, by); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 0.7; g.beginPath(); g.ellipse(bx, by + 1.2, 4 + Math.sin(time * 2 + i) * 1.2, 1.4, 0, 0, 7); g.stroke(); g.fillStyle = '#ff5d4a'; g.beginPath(); g.arc(bx, by, 2.2, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by - 0.8, 1, 0, 7); g.fill(); }
       if (working && p.job === 'wood' && !hasA(p.id + '_chop') && !S.settings.lowMotion && Math.random() < 0.03 && parts.length < pCap()) parts.push({ x: x + 8 * dir, y: y - 6, vx: dir * (10 + Math.random() * 20), vy: -30 - Math.random() * 20, g: 120, c: '#c08a4a', life: 0.5, max: 0.5 });
-      if (working && p.job === 'water' && !S.settings.lowMotion && Math.random() < 0.02 && parts.length < pCap()) parts.push({ x: x + 6 * dir, y: y - 14, vx: dir * 8, vy: -20, g: 90, c: '#7fd3f5', life: 0.6, max: 0.6 });
+      if (working && p.job === 'water' && !S.settings.lowMotion && Math.random() < 0.02 && parts.length < pCap()) if (GF.on && hasA('fx_drops')) GF.bit('drop', x + 6 * dir, y - 14 + GF.off, 1, { v: 30, size: 0.6, dx: 2, floor: y + 2 }); else parts.push({ x: x + 6 * dir, y: y - 14, vx: dir * 8, vy: -20, g: 90, c: '#7fd3f5', life: 0.6, max: 0.6 });
       if (sitting && (phase === 'sleep') && !S.settings.lowMotion) zzz(x, y - 30, time + i);
       return;
     }
@@ -3027,6 +3070,7 @@ function evHit(G) { const [x, y] = evPos(G, 0), id = S.ev.cur.id; return id === 
 function drawChest(G, time) { const x = chestObj.x * W, y = G.sea + 8 + Math.sin(time * 2) * 2; if (hasA('ev_chest')) { spr('ev_chest', 0, x, y + 4, 36 / SPR_META.ev_chest.w); if (!S.settings.lowMotion) { g.fillStyle = `rgba(255,240,150,${0.35 + 0.35 * Math.sin(time * 4)})`; g.beginPath(); g.arc(x + 10, y - 18, 2, 0, 7); g.fill(); } return; } g.fillStyle = '#9b6a3c'; g.fillRect(x - 11, y - 10, 22, 12); g.fillStyle = '#f2b630'; g.fillRect(x - 11, y - 6, 22, 2); g.fillRect(x - 2, y - 8, 4, 5); if (!S.settings.lowMotion) { g.fillStyle = `rgba(255,240,150,${0.4 + 0.4 * Math.sin(time * 4)})`; g.beginPath(); g.arc(x + 8, y - 12, 2, 0, 7); g.fill(); } }
 
 function burst(kind, k) {
+  if (GF.burst(kind, k)) return;
   const G = geo(); if (parts.length > pCap()) return;
   if (kind === 'hearts') { mood('happy', 2.2); const [x, y] = G.isl ? [G.cx - G.rx * 1.1, G.base - G.shH * 0.06 - G.rx * 0.42] : [G.cx - G.rx * 1.05, G.sea - G.ry * 0.5]; for (let i = 0; i < 6; i++) parts.push({ x: x + (Math.random() - .5) * 20, y, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 30, g: -10, c: '#ff6b8a', t: '♥', s: 14, life: 1.2, max: 1.2 }); }
   else if (kind === 'build') { cheerT = 1.2; const f = SLOT[k] != null ? SLOT[k] : 0, [x, y] = atF(G, f); if (hasA('b_poof') && ART.fx.length < 12 && !S.settings.lowMotion) ART.fx.push({ k: 'b_poof', x, y: y + 2, t: 0, dur: 0.8, sc: 70 / SPR_META.b_poof.w }); for (let i = 0; i < 14; i++) parts.push({ x, y: y - 10, vx: (Math.random() - .5) * 90, vy: -Math.random() * 90, g: 160, c: i % 2 ? '#ffe07a' : '#fff', life: 0.7, max: 0.7 }); }
@@ -3034,21 +3078,236 @@ function burst(kind, k) {
   else if (kind === 'sparkle') { const [x, y] = k; for (let i = 0; i < 10; i++) parts.push({ x, y, vx: (Math.random() - .5) * 80, vy: (Math.random() - .5) * 80, g: 0, c: '#fff6a0', life: 0.6, max: 0.6 }); }
 }
 
+/* ===================== ردود الفعل (Game Feel) — 0.7.0 =====================
+   طبقة للعين والأذن فقط: ما بتقرا ولا بتكتب أي رقم من المنطق (core.js وdata.js بدون أي تعديل).
+   القاعدة: لعبة هادية على ظهر سلحفاة. كل حركة إلها سبب من المكان (خشب، رمل، مي، سلحفاة بتتنفس)،
+   وكل قطعة مرسومة بنفس أسلوب اللعبة (fx_*). القوة متوسطة وثابتة، والاهتزاز الواضح للحظات الكبيرة بس.
+   «حركة أقل» بالإعدادات بتوقف الحركة والاهتزاز كله. */
+const GF = (() => {
+  const P = { // كل أرقام الإحساس هون
+    streak: 700, plate: 1.0, build: 0.92, rise: 0.36, hop: 0.3, hurt: 0.42, throwT: 0.15, shakeMax: 0.65, shakeK: 0.6, stopMax: 0.09, parts: 46,
+  };
+  let on = true, now = performance.now(), until = 0, lag = 0, tr = 0, st = 0, zA = 0, zT = 0, zD = 1, dA = 0, dT = -9e9, wallT = 0, lastTap = 0, streak = 0, goalWas = null, late = 0, raft = null, ready$ = {};
+  const pops = new Map(), bobs = new Map(), hurt = new Map(), sites = new Map(); let bits = [], plates = [], q = [];
+  const low = () => !!S.settings.lowMotion, mv = () => on && !low();
+  const back = x => { const m = x - 1; return 1 + 2.2 * m * m * m + 1.2 * m * m; }, mix = (a, b, k) => a + (b - a) * k, rnd = n => (Math.random() - 0.5) * n, pick = a => a[Math.floor(Math.random() * a.length)];
+  const SC = (k, w) => w * (SPR_META[k].k || 1) / SPR_META[k].w;
+
+  /* ---------- الأدوات ---------- */
+  const later = (s, f) => q.push({ at: performance.now() + s * 1000, f });
+  const beat = (s, f) => { if (on) later(s, () => { if (inGame) f(); }); else f(); }; // مهلة قصيرة قبل البطاقة حتى ينشاف الحدث. البطاقة محفوظة من قبل، ولو طلع للرئيسية بترجع عند الفتح
+  const quake = a => { if (mv() && a > 0) tr = Math.min(P.shakeMax, Math.max(tr, a)); };
+  const stop = s => { if (mv()) until = Math.max(until, performance.now() + Math.min(P.stopMax, s) * 1000); }; // وقفة للعين بس: المنطق ما بيوقف
+  const punch = (a, d) => { if (mv()) { zA = a; zD = d; zT = now; } };
+  const dip = a => { if (mv()) { dA = a; dT = now; } };
+  const pop = (k, sx, sy, d, r) => { if (mv() && !sites.has(k)) pops.set(k, { t: now, d: d || P.hop, sx, sy, r: r || 0 }); };
+  const snd = (k, p) => AU.play(k, p);
+  const sheet = (k, x, y, w, dur, o) => { if (on && !low() && hasA(k) && ART.fx.length < 14) ART.fx.push(Object.assign({ k, x, y, t: 0, dur, sc: SC(k, w) }, o)); };
+
+  /* ---------- القطع المرسومة: [صورة، إطارات، عرض، جاذبية، تأرجح، عمر] ---------- */
+  const KIND = {
+    leaf: ['fx_leaves', [0, 1, 2, 3, 4, 5, 6], 15, 46, 9, 1.7], chip: ['fx_wood', [0, 1, 2, 3, 4, 5, 6, 7], 9, 250, 0, 0.95], drop: ['fx_drops', [0, 1, 2, 3, 4], 7, 270, 0, 0.75], foam: ['fx_drops', [5, 6, 7], 9, 60, 3, 0.8],
+    heart: ['fx_joy', [0, 1, 2, 7], 13, -14, 6, 1.35], star: ['fx_joy', [3, 4, 5], 11, 70, 0, 0.8], spark: ['fx_joy', [6], 12, 0, 0, 0.6], petal: ['fx_petals', [0, 1, 2, 3, 7], 11, 44, 13, 2.8], shell: ['fx_petals', [4, 5, 6], 9, 240, 0, 1.1],
+    feather: ['fx_cold', [0, 1, 2], 13, 24, 12, 1.7], ice: ['fx_cold', [3, 4, 5], 9, 260, 0, 0.9], snow: ['fx_cold', [6, 7], 9, 60, 4, 0.8],
+  };
+  const max = () => S.settings.quality ? P.parts : P.parts / 2;
+  function bit(kind, x, y, n, o) {
+    const K = KIND[kind]; if (!on || low() || !hasA(K[0])) return; o = o || {};
+    for (let i = 0; i < n && bits.length < max(); i++) { const a = -Math.PI / 2 + rnd(o.spread == null ? 2 : o.spread), v = (o.v == null ? 60 : o.v) * (0.6 + Math.random() * 0.6), life = K[5] * (0.85 + Math.random() * 0.3); bits.push({ k: K[0], fr: pick(K[1]), w: K[2] * (o.size || 1) * (0.8 + Math.random() * 0.4), x: x + rnd(o.dx == null ? 12 : o.dx), y: y + rnd(o.dy == null ? 8 : o.dy), vx: Math.cos(a) * v + (o.vx || 0), vy: Math.sin(a) * v, g: K[3], sw: K[4], ph: Math.random() * 6, r: rnd(1.2), vr: rnd(K[4] ? 1.6 : 7), t: 0, life, floor: o.floor == null ? Infinity : o.floor + rnd(5) }); }
+  }
+  function plate(key, txt, val, x, y, fr) { // لوحة صغيرة من ورق أو خشب. اللمسات ورا بعض بتجمع على نفس اللوحة بدل ما تتكدّس
+    if (!on || !hasA('fx_plates')) return; y = Math.max(y, toScene(0, 0)[1] + 52 / zoom); let p = plates.find(p => p.key === key && p.t < p.life - 0.15);
+    if (p && val != null) { p.val += val; p.t = 0; p.b = now; p.x += (x - p.x) * 0.35; p.y0 += (y - p.y0) * 0.35; } else { if (plates.length > 5) plates.shift(); p = { key, val, x, y0: y, t: 0, life: P.plate, b: now, fr }; plates.push(p); }
+    p.txt = val != null ? '+' + (p.val >= 10 ? fmt(p.val) : Math.round(p.val * 10) / 10) : txt;
+  }
+
+  /* ---------- الواجهة ---------- */
+  const an = (e, kf, d, ez, o) => { if (e && mv() && e.animate) try { e.animate(kf, Object.assign({ duration: d, easing: ez || 'ease-out' }, o)); } catch (x) {} };
+  const bump = (e, a) => an(e, [{ scale: 1 }, { scale: 1 + (a || 0.1), offset: 0.35 }, { scale: 0.985, offset: 0.7 }, { scale: 1 }], 260);
+  const wob = e => an(e, [{ translate: '0' }, { translate: '-3px' }, { translate: '3px' }, { translate: '-1.5px' }, { translate: '0' }], 280, 'linear');
+  const CN = { wood: 'cWood', food: 'cFood', water: 'cWater' };
+  const cvXY = (x, y) => { const r = SR(cv), p = toScreen(x, y); return [r.left + p[0], r.top + p[1]]; }, elXY = e => { const r = SR(e); return [r.left + r.width / 2, r.top + r.height / 2]; }, hudXY = r => elXY($(CN[r]).firstElementChild);
+  function fly(kind, a, b, end, ms) {
+    const fin = () => { if (end) end(); }; if (!mv() || ROOT.querySelectorAll('.gfly').length > 9) return fin();
+    const i = document.createElement('i'); i.className = 'ic ' + kind + ' gfly'; i.setAttribute('aria-hidden', 'true'); ROOT.appendChild(i);
+    let d = 0; const one = () => { if (d) return; d = 1; i.remove(); fin(); }, mx = a[0] + rnd(36), my = a[1] - 20 - Math.random() * 12, px = v => `${v[0] - 11}px ${v[1] - 11}px`;
+    const n = i.animate([{ translate: px(a), scale: 0.5, opacity: 0.6, easing: 'cubic-bezier(.2,.8,.4,1)' }, { translate: px([mx, my]), scale: 1.1, opacity: 1, offset: 0.36, easing: 'cubic-bezier(.45,0,.8,.6)' }, { translate: px(b), scale: 0.85, opacity: 1 }], { duration: ms || 620, fill: 'forwards' }); n.onfinish = one; setTimeout(one, (ms || 620) + 250);
+  }
+  const toHud = (kind, x, y, n) => { if (!mv() || $(CN[kind]).classList.contains('hide')) return; for (let i = 0; i < n; i++) later(i * 0.07, () => fly(kind, cvXY(x, y), hudXY(kind), () => bump($(CN[kind]), 0.08))); };
+  const gain = (o, x, y) => { if (!o) return; let i = 0; for (const r of C.RES) if (o[r] > 0) { const k = i++; later(k * 0.12, () => toHud(r, x, y, 2)); } }; // مكافأة وصلت: أيقوناتها بتطير للعدّادات
+  function gainUI(o) { if (!mv() || !o) return; const m = elXY($('md')); let i = 0; for (const r of C.RES) if (o[r] > 0 && !$(CN[r]).classList.contains('hide')) { for (let j = 0; j < 2; j++) later(i * 0.12 + j * 0.07, () => fly(r, [m[0] + rnd(40), m[1]], hudXY(r), () => bump($(CN[r]), 0.08), 700)); i++; } }
+  addEventListener('pointerup', e => { const b = e.target.closest && e.target.closest('#xoRoot button:not(:disabled)'); if (b) an(b, [{ scale: 0.96 }, { scale: 1.03, offset: 0.55 }, { scale: 1 }], 220); }, true);
+
+  /* ---------- كل إطار ---------- */
+  function frame(t) {
+    const dt = Math.min(0.25, Math.max(0, (t - now) / 1000)); now = t;
+    if (q.length) { const r = q.filter(x => t >= x.at); if (r.length) { q = q.filter(x => t < x.at); for (const x of r) try { x.f(); } catch (e) { console.error(e); } } }
+    if (on && t < until) lag += dt * 0.94;
+    tr = Math.max(0, tr - 1.1 * dt); st += dt * 26;
+    for (const p of plates) p.t += dt; plates = plates.filter(p => p.t < p.life);
+    for (const b of bits) { b.t += dt; if (b.rest) continue; b.vy += b.g * dt; if (b.sw) { const d = Math.exp(-2.2 * dt); b.vx *= d; b.vy *= d; b.x += Math.cos(b.t * 3.4 + b.ph) * b.sw * 2.4 * dt; b.r += Math.cos(b.t * 3.4 + b.ph) * 1.3 * dt; } else b.r += b.vr * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.y > b.floor && b.vy > 0) { b.y = b.floor; if (!b.sw && !b.bn) { b.bn = 1; b.vy *= -0.28; b.vx *= 0.4; b.vr *= 0.3; } else b.rest = 1; } } bits = bits.filter(b => b.t < b.life);
+    for (const [k, p] of pops) if (now - p.t >= p.d * 1000) { pops.delete(k); if (p.end) try { p.end(); } catch (e) { console.error(e); } }
+    for (const [k, s] of sites) if (now - s.t >= s.d * 1000) { sites.delete(k); if (s.end) try { s.end(); } catch (e) { console.error(e); } }
+    for (const [id, h] of hurt) if (now - h.t > P.hurt * 1000) hurt.delete(id);
+    if (mv() && inGame && N.active && t - wallT > 620) { const e = N.list.find(e => e.x <= 0.72 && N.wall[e.side] > 0 && e.kind !== 'gull' && e.kind !== 'head'); if (e) { wallT = t; const [x, y] = monPos(geo(), e); pop('wall' + e.side, 1, 1, 0.22); bit('chip', x, y - 12, 2, { v: 45, floor: y + 6, size: 0.75 }); snd('gknock'); } }
+  }
+  const time = s => s - lag;
+  function cam() { const s = tr * tr, x = (now - zT) / 1000 / zD; let z = 1; if (zA && x < 1) z = 1 + zA * (x < 0.25 ? Math.sin(x / 0.25 * Math.PI / 2) : (1 - (x - 0.25) / 0.75) ** 2); return [9 * s * Math.sin(st * 1.7), 7 * s * Math.sin(st * 2.3), 0.016 * s * Math.sin(st * 1.1), z]; }
+  const dipY = () => { const x = (now - dT) / 1000; return x > 1.2 || x < 0 ? 0 : dA * Math.exp(-3.6 * x) * Math.sin(x * 9); }; // السلحفاة بتنزل شوي وبترجع، مثل قارب
+
+  /* ---------- مرونة الصور داخل المشهد ---------- */
+  const KC = {}, keyOf = k => k in KC ? KC[k] : (KC[k] = /^b_tent_flap/.test(k) ? 'tent2' : /^b_(flame|fire)/.test(k) ? 'fire' : /^b_(rain|drip)/.test(k) ? 'rain' : /^b_wall.*_([LR])$/.test(k) ? 'wall' + RegExp.$1 : /^b_net/.test(k) ? 'net' : /^b_founder/.test(k) ? 'lantern' : /^b_(tent\d|palm|store|tower|mill|bolt|heater|kitchen|lantern|rod)/.test(k) ? RegExp.$1 : /^sh_head/.test(k) ? 'head' : /^ev_(bottle|wreck|dolphins|island|star|baby|birds)/.test(k) ? 'ev' : /^ev_chest$/.test(k) ? 'chest' : /^(p_)?(salim|layla|abusakhr|salma|masoud|rami|umsaeed)(_|$)/.test(k) ? RegExp.$2 : '');
+  const EXTRA = /^b_(tent_flap|flame|drip|mill_blades|bolt_spark|bobber)/; // قطع راكبة على مبنى: بتختفي معه وقت البناء
+  function site(k, x, y) { // مبنى لسا بينبنى: بنرسم الورشة بمكانه بالزبط
+    if (!sites.size) return false; const s = sites.get(keyOf(k)); if (!s) return false; if (EXTRA.test(k) && !/tent_flap/.test(k)) return true;
+    const u = (now - s.t) / 1000 / s.d, fr = Math.min(6, Math.floor(u * 7.6)); if (!hasA('fx_construct')) return true;
+    const kn = s.kn.reduce((a, c) => { const d = u - c; return d > 0 && d < 0.1 ? 1 - d / 0.1 : a; }, 0); GF.raw = 1; spr('fx_construct', fr, x, y + 1, SC('fx_construct', s.w), { sy: 1 - 0.07 * kn }); GF.raw = 0; return true;
+  }
+  function sq(k) { // [عرض، طول، ميلان، س، ص، شفافية]
+    if (!pops.size) return null; const key = keyOf(k), p = key && pops.get(key); if (!p) return null; const x = Math.min(1, Math.max(0, (now - p.t) / 1000 / p.d));
+    if (p.arc) return [1, 1, 0, p.dx * (1 - x), p.dy * (1 - x) - 34 * Math.sin(Math.PI * x), 1];
+    if (/^wall/.test(key)) return p.rise ? [1, 1, 0, 0, 10 * (1 - back(x)), Math.min(1, x * 3)] : [1, 1, 0, 0, -1.6 * Math.sin(Math.PI * x), 1];
+    const e = back(x), sx = mix(p.sx, 1, e), sy = mix(p.sy, 1, e), blade = /^b_mill_blades/.test(k); return [blade ? 1 : sx, blade ? 1 : sy, p.r * (1 - x) * Math.cos(x * 9), 0, blade ? 48 * (1 - sy) : /^b_flame/.test(k) ? 5 * (1 - sy) : 0, 1];
+  }
+  function draw(c) { // فوق المشهد: القطع المرسومة واللوحات
+    for (const b of bits) { const u = b.t / b.life, a = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3; spr(b.k, b.fr, b.x, b.y, SC(b.k, b.w) * (0.6 + 0.4 * Math.min(1, b.t * 9)), { rot: b.r, alpha: a }); }
+    if (!plates.length) return; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'ltr';
+    for (const p of plates) { const x = p.t / p.life, s = mv() ? mix(0.72, 1, back(Math.min(1, (now - p.b) / 190))) : 1, y = p.y0 - (low() ? 0 : 16 * (1 - (1 - Math.min(1, p.t * 1.6)) ** 2)), w = Math.max(45, 20 + p.txt.length * 7) * s; c.globalAlpha = x < 0.72 ? 1 : 1 - (x - 0.72) / 0.28; spr('fx_plates', p.fr, p.x, y, SC('fx_plates', w)); c.font = `800 ${(12.5 * s).toFixed(1)}px "Baloo Bhaijaan 2",Tahoma`; c.fillStyle = p.fr ? '#fff6e0' : '#5b3414'; c.fillText(p.txt, p.x, y + 0.6); }
+    c.restore();
+  }
+
+  /* ---------- لمسة خفيفة: الجمع ---------- */
+  function gather(res, got, h) { // h: الأداة اللي انلمست { id, x, y }
+    if (!on) return false; streak = now - lastTap < P.streak ? Math.min(6, streak + 1) : 0; lastTap = now; const { id, x, y } = h, side = x > W - 70 ? -36 : 36;
+    snd('g' + res, 1 + streak * 0.012);
+    if (res === 'wood' && id === 'palm') { pop('palm', 1.035, 0.965, 0.42, (streak % 2 ? -1 : 1) * 0.05); bit('leaf', x, y - 56, 1 + (streak % 3 === 0), { v: 16, dx: 36, dy: 10, floor: y + 8 }); if (streak % 2 === 0) bit('chip', x - 2, y - 14, 1, { v: 45, floor: y + 6 }); plate(res, '', got, x + 42, y - 54, 0); toHud(res, x - 6, y - 26, 1); }
+    else if (res === 'wood') { pop(id, 1.05, 0.95, 0.26); bit('chip', x, y - 10, 2, { v: 55, floor: y + 4 }); plate(res, '', got, x, y - 50, 0); toHud(res, x, y - 14, 1); }
+    else if (res === 'water') { pop('rain', 1.07, 0.93, 0.32); if (id !== 'rain') pop(id, 1.05, 0.95, 0.26); bit('drop', x, y - 24, 3, { v: 62, floor: y + 3 }); plate(res, '', got, x + (id === 'rain' ? 36 : 0), y - (id === 'rain' ? 34 : 50), 0); toHud(res, x, y - 24, 1); }
+    else { pop(id, 1.03, 0.97, 0.3, id === 'rod' ? 0.04 : 0); bobs.set(id, now); sheet('fx_splashup', x, y + 5, 36, 0.55); bit('drop', x, y - 4, 2, { v: 75, floor: y + 5 }); plate(res, '', got, x + side, y - 14, 0); toHud(res, x, y - 6, 1); }
+    return true;
+  }
+  const bob = id => { const t = bobs.get(id); if (t == null || !mv()) return 0; const u = (now - t) / 380; return u >= 1 ? 0 : 5 * Math.sin(Math.PI * u); }; // العوّامة بتغطس لما تعلق السمكة
+  const deny = r => { if (on) { wob($(CN[r])); snd('gdeny'); } };
+
+  /* ---------- البناء: الورشة بتقوم على الرمل، ثلاث دقّات، والمبنى بيطلع من مكانه ---------- */
+  const WID = { tent: 52, store: 52, rain: 40, rod: 40, tower: 38, heater: 40, mill: 46, bolt: 32, lantern: 30, kitchen: 46, net: 46 };
+  function build(k, was) {
+    if (!on) return false; const G = geo(), lv = S.b[k], n = k === 'tent' ? Math.min(3, lv) : 0, fresh1 = k === 'tent' ? lv <= 3 : lv === 1, tier = !fresh1 && [5, 12].includes(lv) && hasA((k === 'wall' ? 'b_wallC' : 'b_' + k) + (lv === 5 ? '_t2' : '_t3'));
+    const spots = k === 'wall' ? [-0.8, -0.45, 0.45, 0.8].map(f => { const X = G.cx + f * G.rx * (G.fx || 1); return [X, Math.min(G.sea, rimY(G, X)) + 1]; }) : k === 'tower' ? [atF(G, SLOT.towerL), atF(G, SLOT.towerR)] : [atF(G, SLOT[k === 'tent' ? (n > 1 ? 'tent' + n : 'tent') : k] == null ? 0 : SLOT[k === 'tent' ? (n > 1 ? 'tent' + n : 'tent') : k])];
+    for (const p of spots) p[1] += GF.off;
+    const key = k === 'tent' ? 'tent' + n : k, w = WID[k] || 40;
+    if (cards['B' + k]) bump(cards['B' + k], 0.015);
+    if (mv()) { const c = D.build[k].cost; let i = 0; for (const r in c) { const [x, y] = spots[0]; later(i++ * 0.07, () => { if (!$(CN[r]).classList.contains('hide')) fly(r, hudXY(r), cvXY(x, y - 14), null, 460); }); } }
+    const sand = s => { for (const [x, y] of spots) sheet('fx_sand', x, y + 3, w * s, 0.6); };
+    const done = big => { cheerT = 1.2; sand(1.5); dip(big ? 3.2 : 1.8); for (const [x, y] of k === 'wall' ? [spots[0], spots[3]] : spots) { bit('star', x, y - 26, big ? 3 : 2, { v: 62, spread: 2.4 }); if (big) bit('petal', x, y - 40, 3, { v: 46, floor: y + 6 }); } snd('gset'); };
+    if (!mv()) { cheerT = 1.2; plate('b' + k, '▲ ' + lv, null, spots[0][0], spots[0][1] - 50, 1); snd('build'); return true; }
+    if (fresh1 && WID[k] && hasA('fx_construct')) { // مبنى جديد
+      sites.set(key, { t: now, d: P.build, w: w * 1.12, kn: [0.2, 0.42, 0.62], end: () => { pops.set(key, { t: now, d: P.rise, sx: 1.12, sy: 0.62, r: 0 }); for (const [x, y] of spots) sheet('b_poof', x, y - 14, w * 1.25, 0.7, { t: 0.16 }); done(true); } });
+      for (const u of [0.2, 0.42, 0.62]) later(u * P.build, () => { snd('gmallet'); for (const [x, y] of spots) bit('chip', x, y - 8, 1, { v: 50, floor: y + 5, size: 0.8 }); }); sand(1.1);
+    } else if (fresh1 && k === 'wall') { for (const s of 'LR') pops.set('wall' + s, { t: now, d: 0.5, rise: 1 }); for (const u of [0, 0.13, 0.26]) later(u, () => snd('gmallet')); later(0.3, () => done(true)); }
+    else if (fresh1) { pops.set(key, { t: now, d: 0.42, sx: 1.16, sy: 0.4, r: 0 }); snd('gmallet'); sheet('b_poof', spots[0][0], spots[0][1] - 10, 46, 0.7); later(0.16, () => done(true)); }
+    else { const ks = k === 'tent' ? ['tent1', 'tent2', 'tent3'] : k === 'wall' ? ['wallL', 'wallR'] : [k]; ks.forEach((x, i) => later(i * 0.06, () => pop(x, tier ? 0.9 : 0.95, tier ? 1.14 : 1.07, P.hop + 0.06))); snd('gmallet'); later(0.12, () => snd('gmallet')); if (tier) for (const [x, y] of spots) sheet('b_poof', x, y - 14, w * 1.25, 0.75); later(0.14, () => done(tier)); plate('b' + k, '▲ ' + lv, null, spots[0][0], spots[0][1] - 52, 1); }
+    vibe(12); return true;
+  }
+
+  /* ---------- الليل ---------- */
+  function impact(s) { // جوزة الهند وصلت
+    if (!on || !s.gf) return; const e = s.gf.e, tap = s.gf.tap, dir = s.x2 >= s.x1 ? 1 : -1; hurt.set(e.id, { t: now, dir, a: tap ? 1 : 0.5 });
+    sheet('fx_bonk', s.x2 + dir * 2, s.y2 - (e.kind === 'crab' ? 13 : 4), tap ? 38 : 30, 0.5, { t: 0.5 * 0.36 }); // من الانفجار الصغير فما فوق: الجوزة الكبيرة كانت بتغطي وجه السرطان
+    if (e.kind === 'gull') bit('feather', s.x2, s.y2, tap ? 2 : 1, { v: 40 }); else if (e.kind === 'block') bit('ice', s.x2, s.y2, tap ? 4 : 2, { v: 75, floor: s.y2 + 14 }); else if (e.kind === 'tentacle' || e.kind === 'head') bit('drop', s.x2, s.y2, tap ? 3 : 1, { v: 80 });
+    if (tap) { snd(e.kind === 'block' ? 'gice' : 'gbonk'); stop(0.03); vibe(8); if (e.kind === 'boss' || e.kind === 'head') quake(0.2); }
+  }
+  function mon(G, e, time) {
+    const h = on && hurt.get(e.id); if (!h) return drawMon(G, e, time);
+    const u = Math.min(1, (now - h.t) / 1000 / P.hurt), [mx, my] = monPos(G, e), k = mv() ? 1 - back(u) : 0, kx = mv() ? h.dir * 6 * h.a * (1 - u) ** 2 : 0;
+    if (e.kind === 'crab' && h.a === 1 && mv() && hasA('m_crab_bonk')) { // وجه السرطان المتفاجئ بدل رقم الضرر
+      spr('m_crab_bonk', 1 + Math.min(4, Math.floor(u * 5)), mx + kx, my + 1, 26 / 120, { flip: e.side === 'R' }); const hp = Math.max(0, e.hp / e.max); if (hp < 1) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(mx - 10, my - 26, 20, 3); g.fillStyle = '#7ed957'; g.fillRect(mx - 10, my - 26, 20 * hp, 3); } return;
+    }
+    const big = e.kind === 'boss' || e.kind === 'head' ? 0.35 : 1; g.save(); g.translate(mx + kx * big, my); g.scale(1 + 0.13 * h.a * k * big, 1 - 0.13 * h.a * k * big); g.translate(-mx, -my); drawMon(G, e, time); g.restore();
+  }
+  function evt(e, G) { // قبل معالجة اللعبة للحدث. true = عالجناه كله
+    if (!on) return false; late = 0;
+    if (e.k === 'tapHit') { const [mx, my] = monPos(G, e.e), [sx, sy] = at(G, 0); snd('gthrow'); if (!mv()) return false; if (shots.length < 24) shots.push({ x1: sx, y1: sy - 20, x2: mx, y2: my - 6, life: P.throwT, max: P.throwT, gf: { e: e.e, tap: 1 } }); e.e.gfT = now; return true; }
+    if (e.k === 'shot') { const [tx, ty] = atF(G, e.side === 'L' ? SLOT.towerL : SLOT.towerR), [mx, my] = monPos(G, e.e); if (!mv()) return false; pop('tower', 1.02, 0.975, 0.26); if (shots.length < 24) shots.push({ x1: tx, y1: ty - 38, x2: mx, y2: my - 6, life: 0.34, max: 0.34, gf: { e: e.e, tap: 0 } }); if (hasA('fx_toss')) sheet('fx_toss', tx + (e.side === 'L' ? 6 : -6), ty - 30, 24, 0.5, { flip: e.side === 'R' }); return true; }
+    if (e.k === 'monDown' || e.k === 'blockDown') {
+      const m = e.e, [x, y] = monPos(G, m); if (mv() && m.gfT && now - m.gfT < 60) late = P.throwT; // الهزيمة بتبيّن لما توصل الجوزة
+      later(late, () => { const sea = m.kind === 'tentacle' || m.kind === 'head';
+        if (e.boss) { quake(0.55); stop(0.08); punch(0.035, 1.1); dip(5); cheerT = 2.2; vibe([40, 50, 60]); for (let i = 0; i < 4; i++) later(i * 0.22, () => { const X = G.cx + rnd(G.rx * 1.5); bit('petal', X, G.sandCY - 62, 4, { v: 24, dx: 60, floor: G.sandCY + 14 }); bit('star', X, G.sandCY - 60, 2, { v: 60 }); }); sheet(sea ? 'fx_geyser' : 'fx_sand', x, y + 8, sea ? 120 : 90, sea ? 1.3 : 0.8); return; }
+        if (sea) sheet('fx_splashup', x, y + 10, 46, 0.6); else if (m.kind === 'gull') bit('feather', x, y, 3, { v: 46 }); else if (m.kind === 'block') bit('ice', x, y, 5, { v: 80, floor: y + 12 }); else if (y > G.sea - 14) sheet('fx_splashup', x, y + 5, 36, 0.55); else sheet('fx_sand', x, y + 3, 40, 0.55);
+        if (e.k === 'monDown') { snd('gdown'); toHud('food', x, y - 8, 1); } else snd('gice'); }); return false; }
+    if (e.k === 'steal') { const [x, y] = monPos(G, { side: 'L', x: 0.1, kind: 'crab' }); if (mv()) for (let i = 0; i < 2; i++) later(i * 0.1, () => { if (!$(CN[e.r]).classList.contains('hide')) fly(e.r, hudXY(e.r), cvXY(x, y - 10), null, 560); }); wob($(CN[e.r])); }
+    else if (e.k === 'wallDown') { const O = rimP(G, e.side === 'L' ? -1 : 1, 0.5); bit('chip', O[0], O[1] - 10, 7, { v: 80, dx: 40, floor: O[1] + 8 }); snd('gcrack'); vibe(30); }
+    else if (e.k === 'nightAttack') { quake(0.24); dip(2.4); }
+    else if (e.k === 'dawn') { if (e.kills) { cheerT = 1.8; for (let i = 0; i < 4; i++) later(i * 0.2, () => bit('petal', G.cx + rnd(G.rx * 1.2), G.sandCY - 58, 2, { v: 16, dx: 50, floor: G.sandCY + 12 })); } }
+    else if (e.k === 'slam') { dip(6); bit('drop', G.cx + G.rx * 0.9, G.sea - 10, 6, { v: 130 }); }
+    else if (e.k === 'slamBlock') { const [x, y] = monPos(G, e.e); bit('star', x, y - 26, 5, { v: 90, spread: 4 }); cheerT = 1.4; }
+    else if (e.k === 'iceDrop') { dip(4.5); const x = G.cx + (e.side === 'L' ? -1 : 1) * 0.72 * G.rx, y = shellY(G, e.side === 'L' ? -0.72 : 0.72); bit('ice', x, y - 8, 4, { v: 80, floor: y + 8 }); bit('snow', x, y - 6, 3, { v: 40 }); }
+    else if (e.k === 'boltHit') { pop(e.b === 'tent' ? 'tent1' : e.b === 'wall' ? 'wallL' : e.b, 1.05, 0.94, 0.4); }
+    else if (e.k === 'friendUp') { const p = pos[e.id]; if (p != null) { const X = G.cx + p * G.rx * (G.fx || 1), Y = depthY(G, p, posD[e.id] || 0.9); pop(e.id, 0.94, 1.1, 0.36); bit('heart', X, Y - 40, 3, { v: 26 }); } }
+    else if (e.k === 'creature') { sheet('fx_splashup', G.cx + G.rx * 1.25, G.sea + 14, 40, 0.6); }
+    return false;
+  }
+
+  /* ---------- اللحظات الكبيرة ---------- */
+  function wake() { // صدفة بتصحى: موج على الجنبين، والجزيرة بتطلع معها
+    if (!on) return; const G = geo(); later(0.85, () => { if (!mv()) return; punch(0.045, 1.9); snd('grumble'); sheet('fx_geyser', G.cx - G.rx * 0.66, G.sea + 12, G.rx * 0.46, 1.6, { flip: true }); sheet('fx_geyser', G.cx + G.rx * 1.02, G.sea + 12, G.rx * 0.62, 1.7); });
+    later(1.5, () => { for (const s of [-1, 1]) bit('drop', G.cx + s * G.rx * 0.95, G.sea - 24, 7, { v: 120, floor: G.sea + 8 }); });
+    later(2.5, () => { pop('palm', 1.04, 0.95, 0.7, 0.07); pop('fire', 1.08, 0.92, 0.4); pop('salim', 0.92, 1.12, 0.4); bit('leaf', G.cx + 12, G.sandCY - 60, 4, { v: 34, dx: 40, floor: G.sandCY + 12 }); cheerT = 1.4; });
+  }
+  function welcome(id) { // بينطّ من طوفه على الجزيرة
+    if (!on) return; const G = geo(), X0 = W * raftX, Y0 = G.sea + 1; raft = { who: id, x: raftX, t: now }; if (!mv()) return;
+    const sp = JOB_SPOTS[(S.people.find(p => p.id === id) || {}).job], f = G.art && sp ? 0.5 : 0.4; pos[id] = f; posD[id] = 0.9; const X1 = G.cx + f * G.rx * (G.fx || 1), Y1 = G.art ? Math.min(depthY(G, f, 0.9), G.isl ? rimY(G, X1) - 7 * G.shS : 1e9) : at(G, f)[1];
+    snd('gthrow'); sheet('fx_splashup', X0, Y0 + 8, 40, 0.55);
+    pops.set(id, { t: now, d: 0.62, arc: 1, dx: X0 - X1, dy: Y0 - Y1, end: () => { pop(id, 1.12, 0.88, 0.3); sheet('fx_sand', X1, Y1 + 3 + GF.off, 44, 0.55); bit('heart', X1, Y1 - 38, 4, { v: 30 }); dip(2.2); cheerT = 1.6; snd('gset'); } });
+  }
+  function rafts(G, time) { // طوفه الفاضي بيكمّل لورا وبيختفي
+    if (!raft) return; const u = (now - raft.t) / 1800; if (u >= 1 || !on) { raft = null; return; } const k = (RAFTK[raft.who] && hasA(RAFTK[raft.who])) ? RAFTK[raft.who] : 'a_raft'; if (hasA(k)) spr(k, 0, W * (raft.x + 0.16 * u), G.sea + 9 + Math.sin(time * 2) * 2, 58 / SPR_META[k].w, { alpha: 1 - u });
+  }
+  const headXY = G => [G.cx - G.rx * 1.12, G.base - G.shH * 0.06 - G.rx * 0.34];
+  function burst(kind, k) { // نفس لحظات اللعبة، بالقطع المرسومة. false = الرسم القديم
+    if (!on || !artOn() || !hasA('fx_joy')) return false; const G = geo();
+    if (kind === 'hearts') { mood('happy', 2.2); const [x, y] = headXY(G); if (low()) return false; pop('head', 1.045, 0.96, 0.4); bit('heart', x, y, 5, { v: 30, dx: 30 }); snd('gcoo'); vibe(8); return true; }
+    if (low()) return false;
+    if (kind === 'sparkle') { bit('star', k[0], k[1], 3, { v: 60, spread: 5 }); bit('spark', k[0], k[1], 2, { v: 36, spread: 5 }); return true; }
+    if (kind === 'res') return true;
+    return false;
+  }
+  function feed() { // السمك بيطير لفم صدفة
+    if (!on) return false; mood('eat', 2.6); const G = geo(), h = [G.cx - G.rx * 1.35, G.base - G.shH * 0.06 - G.rx * 0.12]; if (!mv()) { snd('coin'); burst('hearts'); return true; }
+    for (let i = 0; i < 3; i++) later(i * 0.2, () => fly('food', hudXY('food'), cvXY(...h), () => { pop('head', i % 2 ? 1.04 : 0.97, i % 2 ? 0.97 : 1.04, 0.24); snd('gmunch'); if (i === 2) burst('hearts'); }, 560)); return true;
+  }
+  const evTap = (got, x, y) => { if (on) { pop('ev', 1.09, 0.92, 0.34); gain(got, x, y); } };
+  const chest = (x, y, got) => { if (on) { bit('petal', x, y - 14, 5, { v: 60, floor: y + 4 }); bit('star', x, y - 14, 4, { v: 80 }); gain(got, x, y - 10); } };
+  function barn(x, y, out) { if (!on) return; if (out) { sheet('fx_pop', x, y, 28, 0.7); bit('star', x, y, 3, { v: 60 }); toHud('food', x, y, 2); dip(1.6); } else { bit('drop', x, y, 2, { v: 46 }); } }
+  function year() { if (!on) return; const G = geo(); dip(5); quake(0.4); sheet('fx_geyser', G.cx - G.rx * 0.66, G.sea + 12, G.rx * 0.46, 1.5, { flip: true }); sheet('fx_geyser', G.cx + G.rx * 1.02, G.sea + 12, G.rx * 0.6, 1.6); for (let i = 0; i < 4; i++) later(i * 0.25, () => bit('petal', G.cx + rnd(G.rx * 1.6), G.sandCY - 62, 4, { v: 20, dx: 60, floor: G.sandCY + 14 })); }
+
+  /* ---------- لحظات الواجهة ---------- */
+  function ready(k, b) { const en = !b.disabled, was = ready$[k]; ready$[k] = en; if (en && was === false) bump(b, 0.05); }
+  function goal(t) { if (goalWas !== null && t !== goalWas) { bump($('goalT'), 0.05); an(document.querySelector('.goal'), [{ filter: 'brightness(1.12)' }, { filter: 'none' }], 520); } goalWas = t; }
+  function tabIn() { if (!mv()) return; let i = 0; for (const c of $('list').children) if (c.style.display !== 'none' && i < 6) an(c, [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], 200, 'cubic-bezier(.2,.8,.3,1)', { delay: i++ * 26, fill: 'backwards' }); }
+  const modal = m => an(m, [{ scale: 0.92, opacity: 0 }, { scale: 1.012, opacity: 1, offset: 0.65 }, { scale: 1 }], 260), ui = e => an(e, [{ scale: 0.88 }, { scale: 1.03, offset: 0.6 }, { scale: 1 }], 240);
+  function clear() { until = 0; tr = 0; zA = 0; dA = 0; streak = 0; late = 0; raft = null; goalWas = null; ready$ = {}; pops.clear(); bobs.clear(); hurt.clear(); sites.clear(); bits = []; plates = []; q = []; ROOT.querySelectorAll('.gfly').forEach(x => x.remove()); }
+  function css() { document.documentElement.classList.toggle('gf', mv()); }
+  function set(v) { on = !!v; clear(); css(); }
+  return { P, raw: 0, off: 0, bit, set, get on() { return on; }, get late() { return late; }, frame, time, cam, dip: dipY, sq, site, draw, gather, bob, busy: k => sites.has(k), deny, build, impact, mon, evt, wake, welcome, rafts, burst, feed, evTap, chest, barn, year, gainUI, ready, goal, tab: tabIn, modal, ui, beat, later, clear, css, quake: a => quake(Math.min(P.shakeMax, a * P.shakeK)), get dbg() { return { on, tr, lag, pops: pops.size, hurt: hurt.size, sites: sites.size, bits: bits.length, plates: plates.length, q: q.length, fly: ROOT.querySelectorAll('.gfly').length }; } };
+})();
+
 /* ---------- الأحداث من المنطق ---------- */
 function onEvents(ev) {
   const G = geo();
   for (const e of ev) {
+    if (GF.evt(e, G)) continue;
     if (e.k === 'story' && e.card === 'wake') { // اللعب أول: المقدّمة بعد أول نار، وبعدها صدفة بتصحى قدام اللاعب (ق15، QA-43)
       const first = !S.tut.seen.intro_c; S.unseen = first ? ['intro', 'wake'] : ['wake']; S.tut.seen.intro_c = 1; save(); XB.track('awake');
       const cards2 = () => { unlockUI(); refresh(true); if (inGame) showCard('wake'); }; // لو رجع للرئيسية بتنعرض عند الفتح (QA-47)
       const rise = () => {
         if (S.settings.lowMotion || !inGame) { wakeT0 = -1; return cards2(); }
-        const G = geo(); wakeT0 = performance.now() / 1000; shake = 1.4; if (hasA('fx_splash')) for (const [fx, sc] of [[-1.02, 0.55], [0, 0.75], [0.95, 0.5]]) ART.fx.push({ k: 'fx_splash', x: G.cx + fx * G.rx, y: G.sea - 6, t: -0.9, dur: 1.3, sc });
-        AU.play('win'); vibe([80, 60, 160]); setTimeout(cards2, 3400);
+        const G = geo(); wakeT0 = GF.time(performance.now() / 1000); shake = 1.4; GF.wake(); if (hasA('fx_splash')) for (const [fx, sc] of [[-1.02, 0.55], [0, 0.75], [0.95, 0.5]]) ART.fx.push({ k: 'fx_splash', x: G.cx + fx * G.rx, y: G.sea - 6, t: -0.9, dur: 1.3, sc });
+        AU.play('win'); vibe([80, 60, 160]); if (GF.on) GF.beat(3.6, cards2); else setTimeout(cards2, 3400);
       };
-      if (first) { if (!S.settings.lowMotion) wakeT0 = 1e9; showCard('intro', rise); } else rise();
+      if ((first || GF.on) && !S.settings.lowMotion) wakeT0 = 1e9; GF.beat(1.1, () => { if (first) showCard('intro', rise); else rise(); });
     }
-    else if (e.k === 'story') { save(); showCard(e.card); unlockUI(); refresh(true); } // انحفظت قبل العرض (ق1)
+    else if (e.k === 'story') { if (GF.on && !S.unseen.includes(e.card) && S.log.includes(e.card)) S.unseen.push(e.card); save(); GF.beat(0.9, () => { showCard(e.card); unlockUI(); refresh(true); }); } // انحفظت قبل العرض (ق1)
     else if (e.k === 'diary') { save(); banner(T('diary', { t: T('chName')[e.ch] }), 3); }
     else if (e.k === 'nightComing') banner(U(S.storm || S.nf > 1.2 ? 'nightHard' : S.nf < 0.8 ? 'nightCalm' : 'nightComing'), 4);
     else if (e.k === 'slamWarn') { AU.play('night'); vibe(80); banner(U('slamWarn', { n: D.bosses.octopus.slam.taps }), 3); }
@@ -3060,7 +3319,7 @@ function onEvents(ev) {
     else if (e.k === 'wallDown') { banner(U('wallDown', { s: U(e.side === 'L' ? 'sideL' : 'sideR') })); shake = 0.6; }
     else if (e.k === 'shot') { const f = e.side === 'L' ? SLOT.towerL : SLOT.towerR, [tx, ty] = atF(G, f), [mx, my] = monPos(G, e.e); if (shots.length < 24) shots.push({ x1: tx, y1: ty - 38, x2: mx, y2: my - 4, life: 0.35, max: 0.35 }); if (hasA('fx_toss') && ART.fx.length < 12) ART.fx.push({ k: 'fx_toss', x: tx + (e.side === 'L' ? 6 : -6), y: ty - 30, t: 0, dur: 0.5, sc: 22 / 160, flip: e.side === 'R' }); }
     else if (e.k === 'tapHit') { AU.play('hit'); const [mx, my] = monPos(G, e.e); const [sx, sy] = at(G, 0); if (shots.length < 24) shots.push({ x1: sx, y1: sy - 20, x2: mx, y2: my - 4, life: 0.3, max: 0.3 }); }
-    else if (e.k === 'monDown' || e.k === 'blockDown') { const [x, y] = monPos(G, e.e); if (e.e.kind === 'boss' && hasA('m_bigclaw_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_bigclaw_retreat', x, y: y + 2, t: 0, dur: 1.6, sc: 80 / 200, flip: e.e.side === 'R' }); else if (e.e.kind === 'tentacle' && hasA('m_tentacle_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_tentacle_retreat', x, y: y + 10, t: 0, dur: 0.9, sc: 34 / SPR_META.m_tentacle_retreat.w, flip: e.e.side === 'R' }); else if (e.e.kind === 'head' && hasA('m_octopus_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_octopus_retreat', x, y: y + 14, t: 0, dur: 1.8, sc: 110 / SPR_META.m_octopus_retreat.w }); else if (e.e.kind === 'gull' && hasA('m_gull_defeat') && ART.fx.length < 12) ART.fx.push({ k: 'm_gull_defeat', x, y: y + 8, t: 0, dur: 0.9, sc: 30 / SPR_META.m_gull_defeat.w, flip: e.e.side === 'R' }); else if (e.e.kind === 'block' && hasA('m_ice_crack') && ART.fx.length < 12) ART.fx.push({ k: 'm_ice_crack', x, y: y + 4, t: 0, dur: 0.8, sc: 40 / SPR_META.m_ice_crack.w }); else if ((e.e.kind === 'crab' || e.e.kind === 'boss') && hasA('m_crab_defeat') && ART.fx.length < 12) ART.fx.push({ k: 'm_crab_defeat', x, y: y + 1, t: 0, dur: 0.9, sc: (e.e.kind === 'boss' ? 62 : 26) / 120, flip: e.e.side === 'R' }); const col = e.e.kind === 'gull' ? '#f4f6fa' : e.e.kind === 'tentacle' || e.e.kind === 'head' ? '#a86bc4' : e.e.kind === 'block' ? '#d8f0ff' : '#e8503a'; for (let i = 0; i < 10 && parts.length < pCap(); i++) parts.push({ x, y, vx: (Math.random() - .5) * 80, vy: -Math.random() * 70, g: 160, c: col, life: 0.6, max: 0.6 }); if (e.boss) { shake = 0.8; AU.play('win'); } }
+    else if (e.k === 'monDown' || e.k === 'blockDown') { const [x, y] = monPos(G, e.e); if (e.e.kind === 'boss' && hasA('m_bigclaw_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_bigclaw_retreat', x, y: y + 2, t: -GF.late, hold: 1, dur: 1.6, sc: 80 / 200, flip: e.e.side === 'R' }); else if (e.e.kind === 'tentacle' && hasA('m_tentacle_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_tentacle_retreat', x, y: y + 10, t: -GF.late, hold: 1, dur: 0.9, sc: 34 / SPR_META.m_tentacle_retreat.w, flip: e.e.side === 'R' }); else if (e.e.kind === 'head' && hasA('m_octopus_retreat') && ART.fx.length < 12) ART.fx.push({ k: 'm_octopus_retreat', x, y: y + 14, t: -GF.late, hold: 1, dur: 1.8, sc: 110 / SPR_META.m_octopus_retreat.w }); else if (e.e.kind === 'gull' && hasA('m_gull_defeat') && ART.fx.length < 12) ART.fx.push({ k: 'm_gull_defeat', x, y: y + 8, t: -GF.late, hold: 1, dur: 0.9, sc: 30 / SPR_META.m_gull_defeat.w, flip: e.e.side === 'R' }); else if (e.e.kind === 'block' && hasA('m_ice_crack') && ART.fx.length < 12) ART.fx.push({ k: 'm_ice_crack', x, y: y + 4, t: -GF.late, hold: 1, dur: 0.8, sc: 40 / SPR_META.m_ice_crack.w }); else if ((e.e.kind === 'crab' || e.e.kind === 'boss') && hasA('m_crab_defeat') && ART.fx.length < 12) ART.fx.push({ k: 'm_crab_defeat', x, y: y + 1, t: -GF.late, hold: 1, dur: 0.9, sc: (e.e.kind === 'boss' ? 62 : 26) / 120, flip: e.e.side === 'R' }); const col = e.e.kind === 'gull' ? '#f4f6fa' : e.e.kind === 'tentacle' || e.e.kind === 'head' ? '#a86bc4' : e.e.kind === 'block' ? '#d8f0ff' : '#e8503a'; if (!GF.on || !hasA('fx_joy')) for (let i = 0; i < 10 && parts.length < pCap(); i++) parts.push({ x, y, vx: (Math.random() - .5) * 80, vy: -Math.random() * 70, g: 160, c: col, life: 0.6, max: 0.6 }); if (e.boss) { shake = 0.8; AU.play('win'); } }
     else if (e.k === 'iceDrop') { shake = 0.4; AU.play('hit'); }
     else if (e.k === 'bossDown') banner(U('bossDown'), 3);
     else if (e.k === 'bossLeft') banner(U('bossLeft'), 3);
@@ -3091,7 +3350,7 @@ function grantAway(sec) {
   modal({ chap: U('away'), title: U('awayT'), closable: false,
     body: [{ t: U('awayBody', { t: dur(r.sec) }) + (r.capped ? ' ' + U('capped', { h: r.capH }) : '') }, { html: gotRows + extra.map(t => `<span class="cap lt">${t}</span>`).join('') }, ...(r.full ? [{ t: U('awayFull') }] : [])],
     btns: [
-      { t: U('claim'), fn: bt => { if (claimed) return; claimed = true; lockAll(bt); AU.play('coin'); next(); C.claimWaitEvent(S); } },
+      { t: U('claim'), fn: bt => { if (claimed) return; claimed = true; lockAll(bt); AU.play('coin'); GF.gainUI(inn); next(); C.claimWaitEvent(S); } },
       ...(pos.length && XB.ads() ? [{ t: adLabel(U('double')), cls: 'sec', fn: bt => {
         if (claimed) return; claimed = true;
         watchAd(bt, () => { const g2 = C.claimDouble(S, r.raw); save(); AU.play('win'); next(); toast(gotText(g2), 3); C.claimWaitEvent(S); }, 'away_double');
@@ -3123,38 +3382,51 @@ cv.addEventListener('pointerup', e => {
   AU.unlock();
   const [x, y] = toScene(...cvP(e)), G = geo();
   const near = (px, py, rad) => Math.hypot(x - px, y - py) < rad;
-  // وحش؟
-  if (N.active) { let best = null, bd = 34; for (const m of N.list) { const [mx, my] = monPos(G, m), d = m.kind === 'head' ? Math.hypot(x - mx, y - my + 18) - (N.slam ? 34 : 22) : m.kind === 'boss' ? Math.hypot(x - mx, y - my + 14) - 14 : Math.hypot(x - mx, y - my + 6); if (d < bd) { bd = d; best = m; } } if (best) { const ev = C.tapMonster(S, N, best.id); if (ev) onEvents(ev); return; } }
+  const hit = gatherAt(x, y, G), fight = N.active && N.list.length > 0;
+  // وحش؟ (إله الأولوية على كل إشي)
+  if (N.active) { let best = null, bd = 44; for (const m of N.list) { const [mx, my] = monPos(G, m), d = m.kind === 'head' ? Math.hypot(x - mx, y - my + 18) - (N.slam ? 34 : 22) : m.kind === 'boss' ? Math.hypot(x - mx, y - my + 14) - 14 : Math.hypot(x - mx, y - my + 6); if (d < bd) { bd = d; best = m; } } if (best) { const ev = C.tapMonster(S, N, best.id); if (ev) onEvents(ev); return; } }
   // حدث الطريق
   if (S.ev.cur) { const [ex, ey] = evHit(G); if (near(ex, ey, 40)) { const o = C.tapEvent(S); if (o) eventReward(o, ex, ey); return; } }
   // الصندوق العايم
   if (chestObj && near(chestObj.x * W, G.sea + 4, 34)) { askChest(); return; }
+  if (fight) { if (hit) tip('fightFirst'); return; } // في وحش بالمشهد: لا جمع ولا تدليل
   // التايه على الطوف
-  const w = C.waiting(S); if (w && near(W * raftX, G.sea - 10, 44)) { tryWelcome(w); return; }
+  const w = C.waiting(S); if (w && !(hit && !C.canWelcome(S, w).ok) && near(W * raftX, G.sea - 10, 44)) { tryWelcome(w); return; }
   // البزّاق
   for (const i of barnSlots()) { const [bx, by] = barnPos(G, i); if (near(bx, by, 22)) { barnTap(i, bx, by); return; } }
   // صدفة نفسها (دلّعها)
   if (S.awake && (G.isl ? near(G.cx - G.rx * 1.1, G.base - G.shH * 0.06 - G.rx * 0.2, 36) : near(G.cx - G.rx * 1.08, G.sea - G.ry * 0.18, 30))) { const r2 = C.pet(S, today()); burst('hearts'); if (r2 === 'ok') { AU.play('coin'); toast(U('pet')); save(); } return; }
-  // جمع باللمس: النخلة حطب، البرميل مي، البحر أكل
-  const [px, py] = atF(G, SLOT.palm);
-  let res = null;
-  if (near(px + 4, py - 40, 46)) res = 'wood';
-  else if (S.b.rain && near(...atF(G, SLOT.rain), 26)) res = 'water';
-  else if (y > G.sea + 4 && S.awake) res = 'food';
-  else if (y < G.sea && Math.abs(x - G.cx) < G.rx) res = 'wood';
-  if (res) { const got = C.tapGather(S, N, res); if (got > 0) { AU.play('tap'); burst('res', [x, y]); } else if (S[res] >= C.cap(S) && performance.now() - fullT > 2500) { fullT = performance.now(); toast(U('full')); } }
+  // جمع باللمس: كل مورد من أداته بس (0.7.2)
+  if (hit) gatherTap(hit, G); else if (y > G.sea + 4 && S.awake) seaTip();
 });
-const barnTaps = {}; let fullT = 0;
+const barnTaps = {}; let fullT = 0, tipT = -9e9;
+/* وين لمس اللاعب؟ النخلة أو الحطّاب = حطب، الصنارة أو خيطها أو العوّامة وتحتها أو الصيّاد = طعام، المجمّع أو حامل الماء = ماء. غيرهم ولا إشي */
+function gatherAt(x, y, G) {
+  const o = GF.off, q = Math.max(0.78, Math.min(1, G.rx / 150)), seg = (ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, k = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - k * dx, y - ay - k * dy); }, L = [];
+  const add = (res, id, d, ax, ay) => { if (d < 0) L.push({ res, id, d, x: ax, y: ay }); }, sea = Math.hypot;
+  { const [px, py] = atF(G, SLOT.palm); add('wood', 'palm', Math.min(seg(px, py + o, px, py - 48 + o) - 14 * q, sea(x - px + 3, y - py + 60 - o) - 36 * q), px + 4, py + o); }
+  if (S.b.rain) { const [rx, ry] = atF(G, SLOT.rain); add('water', 'rain', sea(x - rx, y - ry + 18 - o) - 25 * q, rx, ry + o); }
+  if (S.b.rod) { const z = RZ || (() => { const [a, b] = atF(G, SLOT.rod); return [a, b, a + 18, b - 34, a + 40, G.sea + 7]; })(); add('food', 'rod', Math.min(seg(z[0], z[1] + o, z[2], z[3] + o) - 15 * q, seg(z[2], z[3] + o, z[4], z[5] + o) - 15 * q, sea(x - z[4], (y - z[5] - 16) * 0.8) - 34 * q), z[4], z[5] + o); }
+  for (const id in WZ) { const [job, wx, wy, bx, by] = WZ[id]; if ((job === 'food' && !S.b.rod) || (job === 'water' && !S.b.rain)) continue; add(job, id, Math.min(sea(x - wx, y - wy + 15 - o) - 16 * q, bx == null ? 9 : Math.min(seg(wx, wy - 26 + o, bx, by + o) - 9 * q, sea(x - bx, y - by - 8 - o) - 24 * q)), bx == null ? wx : bx, bx == null ? wy + o : by + o); }
+  return L.sort((a, b) => a.d - b.d)[0] || null;
+}
+function gatherTap(h, G) {
+  const got = C.tapGather(S, N, h.res); if (got > 0) { if (!GF.gather(h.res, got, h)) { AU.play('tap'); burst('res', [h.x, h.y]); } return; }
+  if (S[h.res] >= C.cap(S) && performance.now() - fullT > 2500) { fullT = performance.now(); GF.deny(h.res); toast(U('full')); }
+}
+function tip(k) { if (performance.now() - tipT > 3500) { tipT = performance.now(); toast(U(k), 2.6); } }
+function seaTip() { const k = S.b.rod ? 'tapRod' : S.ch >= 2 ? 'rodFirst' : ''; const id = 'sea_' + k.toLowerCase(); if (!k || (S.tut.seen[id] || 0) >= 3 || performance.now() - tipT < 3500) return; S.tut.seen[id] = (S.tut.seen[id] || 0) + 1; tip(k); } // كان البحر كله صيد: بنوضّح 3 مرات بس
 function barnTap(i, bx, by) {
-  barnTaps[i] = (barnTaps[i] || 0) + 1; AU.play('tap'); burst('sparkle', [bx, by]);
+  barnTaps[i] = (barnTaps[i] || 0) + 1; AU.play('tap'); burst('sparkle', [bx, by]); GF.barn(bx, by);
   if (barnTaps[i] < D.sadfa.barnTaps) return;
-  delete barnTaps[i]; const bp = barnPos(geo(), i), o = C.removeBarn(S); if (!o) return; barnSl = barnSl.filter(x => x !== i); // (QA-46) if (bp && hasA('fx_pop') && ART.fx.length < 12) ART.fx.push({ k: 'fx_pop', x: bp[0], y: bp[1], t: 0, dur: 0.7, sc: 26 / 160 });
+  delete barnTaps[i]; const bp = barnPos(geo(), i), o = C.removeBarn(S); if (!o) return; barnSl = barnSl.filter(x => x !== i); // (QA-46)
+  if (GF.on && bp) GF.barn(bp[0], bp[1], true); else if (bp && hasA('fx_pop') && ART.fx.length < 12) ART.fx.push({ k: 'fx_pop', x: bp[0], y: bp[1], t: 0, dur: 0.7, sc: 26 / 160 });
   save(); AU.play('coin'); toast('🐚 +' + fmt(o.food) + ' ' + T('res.food'));
   if (o.carving) { const t = T('carv')[o.carving - 1]; modal({ chap: U('carvings') + ' · ' + o.carving + ' / ' + D.carvings, title: U('carving'), body: [{ t: '«' + t + '»' }], mount: UIC.has('st_20') && document.body.classList.contains('art') ? (b => { const im = document.createElement('img'); im.className = 'stimg'; im.alt = ''; im.src = icSrc('st_20'); b.prepend(im); }) : null, btns: [{ t: U('ok') }] }); } /* لوحة النقش ST_20 */
   if (o.creature) creatureNote(o.creature);
 }
 function eventReward(o, x, y) {
-  burst('sparkle', [x, y]);
+  burst('sparkle', [x, y]); GF.evTap(o.got, x, y);
   if (o.progress != null && !o.got && !o.creature) { AU.play('tap'); return; }
   save(); AU.play('coin');
   if (o.letter) { modal({ chap: U('letters') + ' · ' + o.letter + ' / ' + D.letters, title: T('ev.bottle')[0], body: [{ t: T('letters')[o.letter - 1] }, { html: '<span class="cap lt"><i class="ic gold"></i>+1</span>' }], btns: [{ t: U('ok') }] }); refresh(true); }
@@ -3166,7 +3438,7 @@ function askChest() {
   if (!C.chestReady(S, today()) || !XB.ads()) { chestObj = null; return; }
   if (!C.room(S)) { toast(U('storeFull'), 3); return; } // قبل الإعلان مش بعده (QA-22)
   modal({ title: U('chest'), body: [{ t: U('chestBody', { n: D.ads.chestMin }) }], btns: [
-    { t: adLabel(U('chestOpen')), fn: bt => watchAd(bt, () => { const got = C.claimChest(S, today()); if (chestObj && hasA('ev_chest_open') && ART.fx.length < 12) { const G0 = geo(); ART.fx.push({ k: 'ev_chest_open', x: chestObj.x * W, y: G0.sea + 12, t: 0, dur: 1.4, sc: 44 / SPR_META.ev_chest_open.w }); } chestObj = null; save(); if (got) { AU.play('win'); toast(C.RES.map(k => '+' + fmt(got[k]) + ' ' + T('res.' + k)).join(' · '), 3); } next(); }, 'chest') },
+    { t: adLabel(U('chestOpen')), fn: bt => watchAd(bt, () => { const got = C.claimChest(S, today()); if (chestObj && got) GF.chest(chestObj.x * W, geo().sea + 4, got); if (chestObj && hasA('ev_chest_open') && ART.fx.length < 12) { const G0 = geo(); ART.fx.push({ k: 'ev_chest_open', x: chestObj.x * W, y: G0.sea + 12, t: 0, dur: 1.4, sc: 44 / SPR_META.ev_chest_open.w }); } chestObj = null; save(); if (got) { AU.play('win'); toast(C.RES.map(k => '+' + fmt(got[k]) + ' ' + T('res.' + k)).join(' · '), 3); } next(); }, 'chest') },
     { t: U('notNow'), cls: 'sec' },
   ] });
 }
@@ -3208,13 +3480,13 @@ function openDaily() {
     for (let i = 0; i < 7; i++) { const dk = i < st && UIC.has('day_open') ? 'day_open' : 'day_' + (i + 1); h += `<div class="${i < st ? 'd' : ''}${i === st && ready ? ' n' : ''}">${icI(dk, 'dayi')}${esc(U('giftDay', { n: i + 1 }))}${i === 6 && !UIC.has(dk) ? '<br>🐚' : ''}</div>`; } // هدايا مرسومة (U22)
     h += `</div>${ready ? `<div class="gline">${esc(U('giftIn'))} ${chips(C.peekMinutes(S, D.daily.giftMin * (st + 1)))}${st === 6 ? '<span class="cap lt"><i class="ic gold"></i>1</span>' : ''}</div>` : ''}<button class="sl gbtn" ${ready ? '' : 'disabled'}>${esc(ready ? U('claim') : U('claimed') + ' ✔')}</button><div class="sec-t">${esc(U('tasks'))}</div><div class="gline">${esc(U('taskEach'))} ${chips(C.peekMinutes(S, D.tasks.reward))}</div><div class="tl" style="display:grid;gap:6px"></div><p style="font-size:.85em;color:var(--soft)">🐚 ${esc(U('allTasks'))}${S.tasks.bonus ? ' ✔' : ''}</p>`;
     b.innerHTML = h;
-    b.querySelector('.gbtn').addEventListener('click', e => { e.currentTarget.disabled = true; const r = C.claimGift(S, today()); if (r && r.full) toast(U('storeFull'), 3); else if (r) { save(); AU.play('win'); toast(C.RES.map(k => '+' + fmt(r.got[k]) + ' ' + T('res.' + k)).join(' · ') + (r.gold ? ' · 🐚 +1' : ''), 3); } reopen(); });
+    b.querySelector('.gbtn').addEventListener('click', e => { e.currentTarget.disabled = true; const r = C.claimGift(S, today()); if (r && r.full) toast(U('storeFull'), 3); else if (r) { save(); AU.play('win'); GF.gainUI(r.got); toast(C.RES.map(k => '+' + fmt(r.got[k]) + ' ' + T('res.' + k)).join(' · ') + (r.gold ? ' · 🐚 +1' : ''), 3); } reopen(); });
     const tl = b.querySelector('.tl');
     S.tasks.list.forEach((t, i) => {
       const d = document.createElement('div'); const ti = { wood: 'bi_fire', pet: 'map_turtle' }[t.id] || 'task_' + t.id; d.className = UIC.has(ti) ? 'shopc hb' : 'shopc'; const done = t.n >= t.goal;
       d.innerHTML = icI(ti, 'bic') + `<b>${esc(T('task.' + t.id, { n: t.id === 'wood' ? fmt(t.goal) : t.goal }))}</b><small>${fmt(t.n)} / ${fmt(t.goal)}</small><button>${esc(t.c ? U('claimed') : U('claim'))}</button>`;
       const bb = d.querySelector('button'); bb.disabled = !!t.c || !done; if (!document.body.classList.contains('art')) bb.style.background = done && !t.c ? 'var(--leaf)' : '';
-      bb.addEventListener('click', () => { bb.disabled = true; const r = C.claimTask(S, i); if (r && r.full) toast(U('storeFull'), 3); else if (r) { save(); AU.play('coin'); if (r.gold) toast('🐚 +1', 2.5); } reopen(); refresh(); });
+      bb.addEventListener('click', () => { bb.disabled = true; const r = C.claimTask(S, i); if (r && r.full) toast(U('storeFull'), 3); else if (r) { save(); AU.play('coin'); GF.gainUI(r.got || r); if (r.gold) toast('🐚 +1', 2.5); } reopen(); refresh(); });
       tl.appendChild(d);
     });
   } });
@@ -3256,7 +3528,7 @@ function openSupport() { // بريد دعم اللاعبين الرسمي للا
 function askReset() {
   queue.unshift({ title: U('resetQ'), body: [{ t: U('resetBody') }], btns: [{ t: U('resetNo') }, { t: U('resetSure'), cls: 'warn', fn: () => {
     queue.unshift({ title: U('resetSure2'), body: [{ t: U('resetBody') }], btns: [{ t: U('resetNo') }, { t: U('resetSure'), cls: 'warn', fn: bt => {
-      lockAll(bt); queue.length = 0; chestObj = null; evObj = null; passEv = null; shots = []; parts = []; ART.fx = []; barnSl = []; wakeT0 = -1; LD.restored = false; const owned = S.owned, set = S.settings; // ولا نافذة قديمة بتنتقل للعبة الجديدة (QA-15)
+      lockAll(bt); queue.length = 0; chestObj = null; evObj = null; passEv = null; shots = []; parts = []; ART.fx = []; barnSl = []; wakeT0 = -1; GF.clear(); LD.restored = false; const owned = S.owned, set = S.settings; // ولا نافذة قديمة بتنتقل للعبة الجديدة (QA-15)
       S = C.fresh((Date.now() % 2147483647) >>> 0); S.owned = owned; S.settings = set; // المشتريات والإعدادات بتضل
       N = C.night(S); for (const k in pos) delete pos[k]; save(); next(); unlockUI(); setTab('B'); S.maxSeen = Date.now(); C.startStory(S); save(); toast(U('firstTip'), 4); refresh(true);
     } }] }); next(); // السؤال الثاني قبل أي نافذة مستنية
@@ -3306,11 +3578,11 @@ function applyLang() {
   const sb = $('speed'); if ($('devBtn')) $('devBtn').textContent = '🔓 ' + (LANG === 'ar' ? 'أدوات' : 'Tools'); if (sb) { sb.textContent = U('speedBtn', { n: speed }); $('footV').textContent = U('team') + ' · v' + D.version; }
   skinKey = ''; storyKey = ''; unlockUI(); refresh(true);
 }
-function applySettings() { document.body.classList.toggle('big', !!S.settings.bigText); document.body.classList.toggle('lowm', !!S.settings.lowMotion); resize(); }
+function applySettings() { document.body.classList.toggle('big', !!S.settings.bigText); document.body.classList.toggle('lowm', !!S.settings.lowMotion); GF.css(); resize(); }
 /* ---------- الحلقة (ق14، ق66، ق78) ---------- */
 let acc = 0, uiT = 0, errOnce = false, lastDraw = 0, artT = 0;
 function loop(now) {
-  const dt = Math.min(0.25, (now - last) / 1000); last = now;
+  const dt = Math.min(0.25, (now - last) / 1000); last = now; GF.frame(now);
   try {
     if (inGame && !open && S.ch >= 1 && !document.hidden) {
       acc += dt * speed;
@@ -3321,13 +3593,13 @@ function loop(now) {
       // الصندوق العايم بيبيّن لما يجهز
       if (!chestObj && S.ch >= 3 && C.chestReady(S, today()) && XB.ads()) chestObj = { x: 0.12 };
     }
-    fxDt += dt; if (cheerT > 0) cheerT -= dt; for (const s of shots) { s.life -= dt; if (s.life <= 0 && hasA('fx_bonk') && ART.fx.length < 12) ART.fx.push({ k: 'fx_bonk', x: s.x2, y: s.y2, t: 0, dur: 0.45, sc: 22 / 120 }); } shots = shots.filter(s => s.life > 0);
+    fxDt += dt; if (cheerT > 0) cheerT -= dt; for (const s of shots) { s.life -= dt; if (s.life <= 0) GF.impact(s); if (s.life <= 0 && !(GF.on && s.gf) && hasA('fx_bonk') && ART.fx.length < 12) ART.fx.push({ k: 'fx_bonk', x: s.x2, y: s.y2, t: 0, dur: 0.45, sc: 22 / 120 }); } shots = shots.filter(s => s.life > 0);
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g || 0) * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0);
-    if (flash > 0) flash -= dt * 1.5; if (shake > 0) shake -= dt * 2;
+    if (flash > 0) flash -= dt * 1.5; if (shake > 0) { if (GF.on) { GF.quake(shake); shake = 0; } else shake -= dt * 2; }
     if (banT > 0) { banT -= dt; if (banT <= 0) $('ban').classList.remove('on'); }
     if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
     if (!open && !document.hidden && dt < 0.25) { aqT += dt; aqN++; if (aqT >= 3) { if (aqN / aqT < 38 && aq > 0.5) { aq = aq === 1 ? 0.75 : 0.5; resize(); } aqT = aqN = 0; } } else aqT = aqN = 0;
-    if (!open || now - lastDraw > 150) { lastDraw = now; if (inGame) draw(now / 1000); else drawTitle(now / 1000); } // ورا النوافذ: 6 رسمات بالثانية بدل 60 (QA-56)
+    if (!open || now - lastDraw > 150) { lastDraw = now; if (inGame) draw(GF.time(now / 1000)); else drawTitle(now / 1000); } // ورا النوافذ: 6 رسمات بالثانية بدل 60 (QA-56)
     artT -= dt; if (artT <= 0) { artT = 1; loadArt(); }
     uiT -= dt; if (uiT <= 0 && inGame && open) { uiT = 0.5; hud(); if (open.day != null && open.day !== today()) { open.day = today(); dailyCheck(); reopen(); } } // طلع يوم جديد والنافذة مفتوحة (QA-28)
     else if (uiT <= 0 && inGame) { uiT = 0.2; hud(); goal(); refresh(); bidiTree($('list')); unlockUI(); hint.tick(0.2, goalId, goalTarget); }
