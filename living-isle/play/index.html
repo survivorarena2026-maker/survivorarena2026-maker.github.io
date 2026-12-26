@@ -49,6 +49,8 @@ body.lowm *,body.lowm *::before,body.lowm *::after{animation:none!important;tran
 .tver{color:#d8f2fa;font-size:13px;opacity:.85}
 /* شاشة اللعب */
 #game{background:var(--paper);z-index:5}
+#ldr{position:fixed;inset:0;z-index:21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#7fcbe8,#bfe9f5 45%,#2a8fae 46%,#0b3b4a);color:#FFF6E9;font-weight:700;font-size:17px;text-shadow:0 2px 4px rgba(6,40,54,.7)}
+#ldr img{border-radius:26px;box-shadow:0 8px 22px rgba(6,40,54,.45)}#ldr b{display:block;width:min(230px,62%);height:14px;border-radius:9px;background:rgba(6,40,54,.55);border:2px solid #FFF6E9;overflow:hidden}#ldr i{display:block;height:100%;background:#FF7A59;transform:scaleX(.03);transform-origin:left;transition:transform .15s linear}html[dir=rtl] #ldr i{transform-origin:right}
 .hud{flex:none;background:var(--deep);color:#fff;padding:calc(6px + var(--sat)) 8px 6px;display:grid;gap:6px}
 .hboard{display:grid;gap:6px}.hud .r1{display:flex;align-items:center;gap:6px}
 .hud .res{flex:1;display:flex;gap:5px;flex-wrap:nowrap}
@@ -361,6 +363,7 @@ body.art .row2 .fd.ok:disabled{background:none}
 <!-- الإنترو وملء الشاشة وإطار الجوال: غلاف الاستوديو xo_shell.js -->
 <div id="xoRoot">
 <!-- شاشة البداية -->
+<div id="ldr" role="status"><img src="assets/icon-180.png" alt="" width="112" height="112"><b><i></i></b><span></span></div>
 <div class="scr hide" id="title">
   <canvas id="tcv" aria-hidden="true"></canvas>
   <div class="tbox">
@@ -412,7 +415,7 @@ body.art .row2 .fd.ok:disabled{background:none}
 <script>// G007 «الجزيرة الحيّة» — كل أرقام اللعبة بمكان واحد (GDD 1.1 القسم 5 و6، المعيار 10)
 // كل رقم هون مؤقت لحد ما ينقاس بالبوت (المعيار 21، ق25)
 const DATA = {
-  version: '0.8.0',
+  version: '0.8.1',
   saveKey: 'xo_g007_save',
   cycle: 130, day: 90,                       // الدورة: نهار 90 وليل 40
   res: ['wood', 'food', 'water'],
@@ -588,7 +591,7 @@ TXT.ar = {
     map: 'الرحلة', you: 'صدفة هنا', unknown: '؟', zen: 'وضع الاسترخاء', pinchHint: 'قرِّب وبعِّد بإصبعين، وعند التقريب اسحب بإصبع واحدة', zenExit: 'المس للعودة', photo: 'صورة تذكارية', photoSaved: 'حُفظت الصورة',
     chest: 'صندوق عائم!', chestOpen: 'افتحه', chestBody: 'مرّ صندوق عائم بجانب صدفة، وفيه موارد تعادل {n|دقيقة واحدة|دقيقتين|دقائق|دقيقة} من العمل.',
     routeT: 'مفترق طرق', routeBody: 'تستطيع صدفة أن تسلك أحد طريقين. كلاهما يوصل إلى الوجهة، ولكلٍّ منهما طابعه.',
-    restoredSave: 'استعدنا آخر حفظ سليم', restoredBody: 'كان ملف الحفظ تالفًا، فاستعدنا النسخة الاحتياطية.',
+    loading: 'نجهّز الجزيرة…', restoredSave: 'استعدنا آخر حفظ سليم', restoredBody: 'كان ملف الحفظ تالفًا، فاستعدنا النسخة الاحتياطية.',
     nightComing: 'الليل قادم… جهِّزوا الحراسة', dawn: 'طلع الفجر، وصمد المخيم', attack: 'هجوم: {m}! ({n})', steal: 'سرقة! {r} ⁦-{n}⁩ ({m})', wallDown: 'انكسر السور من جهة {s}!', sideL: 'الرأس', sideR: 'الذيل',
     boltHit: 'صاعقة على {b}! تعطُّل مؤقت', boltSaved: 'امتصّت مانعة الصواعق البرق: ⁦+{n}⁩ حطب', netCaught: 'أمسكت الشبكة {n|نورسًا واحدًا|نورسين|نوارس|نورسًا}',
     bossBar: '{n}', bossLeft: 'انسحب الزعيم متعبًا، وسيعود أضعف في الليلة القادمة', bossDown: 'انتصرنا على الزعيم!',
@@ -742,7 +745,7 @@ TXT.en = {
     map: 'Journey', you: 'Shelly is here', unknown: '?', zen: 'Relax mode', pinchHint: 'Pinch with two fingers to zoom; when zoomed in, drag with one finger', zenExit: 'Tap to return', photo: 'Keepsake photo', photoSaved: 'Photo saved',
     chest: 'Floating chest!', chestOpen: 'Open it', chestBody: 'A chest floated past Shelly, holding {n|minute|minutes} of work.',
     routeT: 'A fork in the sea', routeBody: 'Shelly can take one of two paths. Both arrive; each has its own flavor.',
-    restoredSave: 'Restored the last good save', restoredBody: 'The save file was damaged, so we loaded the backup.',
+    loading: 'Getting the island ready…', restoredSave: 'Restored the last good save', restoredBody: 'The save file was damaged, so we loaded the backup.',
     nightComing: 'Night is coming… set the guards', dawn: 'Morning came, and the camp held', attack: 'Attack: {m}! ({n})', steal: 'Theft! −{n} {r} ({m})', wallDown: 'The wall broke on the {s} side!', sideL: 'head', sideR: 'tail',
     boltHit: 'Lightning struck the {b}! Down for a moment', boltSaved: 'The lightning rod caught it: +{n} wood', netCaught: 'The net caught {n|gull|gulls}',
     bossBar: '{n}', bossLeft: 'The boss retreated, tired. It will be back weaker tomorrow night', bossDown: 'We beat the boss!',
@@ -2585,7 +2588,7 @@ const UIC = new Set(["ach_album30", "ach_carvAll", "ach_fedSea", "ach_friend5", 
 const icSrc = n => (typeof ART_URI !== 'undefined' && ART_URI['ui/ic/' + n + '.webp']) || 'assets/ui/ic/' + n + '.webp';
 const icI = (n, cls) => UIC.has(n) ? `<img class="${cls || 'ic3'}" src="${icSrc(n)}" alt="" draggable="false">` : '';
 const icE = (n, emo) => UIC.has(n) ? icI(n) + `<span class="icf">${emo}</span>` : emo; // الأيقونة مع الصور، والإيموجي بدونها
-const ART = { base: 'assets/', img: {}, ok: false, n: 0, need: 0, fx: [] };
+const ART = { base: 'assets/', img: {}, ok: false, n: 0, need: 0, tot: 0, fx: [] };
 /* كل مجموعة صور بتنزل قبل وقتها بفصل، والقديمة بتطلع من الذاكرة (QA-60) */
 const AG = [['E1', /^(m_gull|m_ice|w_s1_|w_aurora|a_floe|a_rowboat)/], ['E2', /^(m_tentacle|m_octopus|w_s2_|a_barrels|a_cookboat|w_beach)/], ['CR', /^(m_crab|m_bigclaw)/], ['B1', /^(b_heater|b_net)/], ['B2', /^(b_bolt|b_lantern|b_kitchen|b_mill)/], ['P1', /^(p_|pt_)?(salma|masoud)/], ['P2', /^(p_|pt_)?(rami|umsaeed)/], ['T3', /_t3/], ['SK', /^sh_island_/], ['OU', /^salim_(sailor|fisher|explorer|captain)_/]];
 const artG = k => { const g = AG.find(x => x[1].test(k)); return g ? g[0] : ''; };
@@ -2595,10 +2598,13 @@ function artWant(k) {
   return true;
 }
 const artSt = {};
+// الأساسي للبداية: الجزيرة والمباني ومايلو ومن وصل من الناس. ينزل أولاً وشاشة التحميل تنتظره، والباقي ينزل أثناء اللعب (0.8.1)
+const artEss = k => { const m = /^(?:p_|pt_)?(salim|layla|abusakhr|salma|masoud|rami|umsaeed)(?:_|$)/.exec(k); if (m) return m[1] === 'salim' ? !artG(k) : S.people.some(q => q.id === m[1]); return !artG(k) && !/^(fx|ev|pt)_/.test(k); };
 function loadArt() {
-  for (const k in SPR_META) {
+  const ks = Object.keys(SPR_META); if (!ART.ok) ks.sort((a, b) => artEss(b) - artEss(a));
+  for (const k of ks) {
     if (k.startsWith('ui_')) continue; const w = artWant(k);
-    if (w && !artSt[k]) { const core = !artG(k), im = new Image(); artSt[k] = 1; if (core && !ART.ok) ART.need++; const fin = () => { if (core && !ART.ok && --ART.need <= 0) ART.ok = true; }; im.decoding = 'async'; im.onload = () => { if (artSt[k]) ART.img[k] = im; fin(); }; im.onerror = () => { artSt[k] = 0; fin(); }; im.src = ART.base + k + '.webp'; }
+    if (w && !artSt[k]) { const core = artEss(k), im = new Image(); artSt[k] = 1; if (core && !ART.ok) { ART.need++; ART.tot++; } const fin = () => { if (core && !ART.ok && --ART.need <= 0) ART.ok = true; }; im.decoding = 'async'; im.onload = () => { if (artSt[k]) ART.img[k] = im; fin(); }; im.onerror = () => { artSt[k] = 0; fin(); }; im.src = ART.base + k + '.webp'; }
     else if (!w && artSt[k] === 1 && ART.img[k]) { delete ART.img[k]; artSt[k] = 0; for (const t of TINT.keys()) if (t.startsWith(k + '|')) TINT.delete(t); for (const n in NECK) if (n.startsWith(k + '|')) delete NECK[n]; }
   }
 }
@@ -2610,6 +2616,11 @@ function tinted(k, f) {
 }
 const hasA = k => !!(ART.img[k] && SPR_META[k]);
 { const t = new Image(); t.onload = () => document.body.classList.add('art'); t.src = ART.base + 'ui/btn2_n.webp'; }
+// شاشة التحميل: بدل الرسم المؤقت على النت البطيء. تختفي عند اكتمال الأساسي، أو إذا وقف التحميل 45 ثانية (0.8.1)
+{ const el = document.getElementById('ldr'), bar = el.querySelector('i'), tx = el.querySelector('span'); let last = -1, lt = Date.now(), okT = 0, sh = 0;
+  const iv = setInterval(() => { const p = ART.ok ? 1 : ART.tot ? (ART.tot - ART.need) / ART.tot : 0, now = Date.now(); if (p > last) { last = p; lt = now; } if (ART.ok && !okT) okT = now;
+    sh += (p - sh) * 0.35; bar.style.transform = `scaleX(${Math.max(0.03, p >= 1 ? 1 : sh)})`; tx.textContent = U('loading') + ' \u2066' + Math.round((p >= 1 ? 1 : sh) * 100) + '%\u2069';
+    if ((ART.ok && (document.body.classList.contains('art') || now - okT > 3000)) || now - lt > 45000) { clearInterval(iv); el.remove(); } }, 100); }
 const canFilter = 'filter' in g;
 const PS = 36 / 96; // طول الشخصية 36 نقطة بالمشهد (مراجعة 0.3.5: كانت صغيرة)
 const SKIN_F = { base: '', painted: 'hue-rotate(185deg) saturate(.75) brightness(1.08)', gold: 'hue-rotate(-55deg) saturate(1.5) brightness(1.12)', coral: 'hue-rotate(-115deg) saturate(1.2)', ocean: 'hue-rotate(75deg) saturate(1.2)', sunset: 'hue-rotate(-85deg) saturate(1.35) brightness(1.05)', night: 'hue-rotate(105deg) brightness(.62) saturate(1.2)', mint: 'hue-rotate(35deg) saturate(.7) brightness(1.18)' };
