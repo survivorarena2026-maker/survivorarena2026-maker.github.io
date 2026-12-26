@@ -116,3 +116,11 @@ footer.site nav a{color:var(--muted)}
 .soon-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .soon-store{display:inline-flex;flex-direction:column;align-items:center;line-height:1.35;background:rgba(10,47,60,.82);border:1.5px solid var(--line);border-radius:14px;padding:7px 22px;color:var(--hi);font-weight:700;font-size:17px;min-width:170px}
 .soon-store small{color:var(--gold);font-weight:700;font-size:13.5px}
+
+/* سكان الجزيرة */
+.cast{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cast li{flex:0 0 124px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;line-height:1.45}
+.cast img{display:block;width:96px;height:96px;margin:0 auto 6px}
+.cast b{display:block;color:var(--gold);font-size:17px}
+.cast small{color:var(--cream);font-size:14px}
+@media (max-width:600px){.cast{gap:10px}.cast li{flex-basis:calc(33.333% - 7px)}.cast img{width:78px;height:78px}}
