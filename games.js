@@ -83,13 +83,14 @@ window.XO_GAMES = [
       ar: "سكّن الجيران في العمارة حتى يرضى الجميع. لغز منطقي هادئ ومضحك في 40 مرحلة.",
       en: "Find every neighbor a home where nobody fights. A cozy, funny logic puzzle in 40 levels."
     },
-    status: "beta",
+    status: "live",
     added: "2026-12-08",
     icon:  "thumbs/neighbors-building-icon.jpg",
     cover: "thumbs/neighbors-building-cover.jpg",
     slide: "slides/neighbors-building.jpg",
     page:  "neighbors-building/index.html",
-    play:  "neighbors-building/play/index.html"
+    play:  "neighbors-building/play/index.html",
+    android: "https://play.google.com/store/apps/details?id=com.Xogamesstudio.NeighborsBuilding"
   },
   {
     id: "umm-bakery",
@@ -123,7 +124,8 @@ window.XO_GAMES = [
     cover: "thumbs/farmpa-cover.jpg",
     slide: "slides/farmpa.jpg",
     page:  "farmpa/index.html",
-    ios:   "https://apps.apple.com/app/id6840628037"
+    ios:   "https://apps.apple.com/app/id6840628037",
+    android: "https://play.google.com/store/apps/details?id=com.Xogamesstudio.Farmpa"
   },
   {
     id: "twelve-hearts",

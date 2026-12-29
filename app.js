@@ -28,6 +28,7 @@
       : '<a class="btn ghost" href="' + esc(g.page) + '">' + t('صفحة اللعبة', 'Game page') + '</a>';
     var st = (g.ios ? badge(g.ios, 'ios') : '') + (g.android ? badge(g.android, 'android') : '');
     if (!st) st = '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
+    else if (!g.ios) st += '<span class="soon-note">' + t('قريباً على App Store', 'Soon on the App Store') + '</span>';
     return '<div class="slot-main">' + main + '</div><div class="stores">' + st + '</div>';
   }
   function tags(g) {
