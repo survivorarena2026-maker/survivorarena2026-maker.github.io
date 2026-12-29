@@ -49,13 +49,14 @@ window.XO_GAMES = [
       ar: "ابنِ قرية على ظهر سلحفاة عملاقة، واستقبل التائهين، واحمِ الجميع في الليل.",
       en: "Build a village on a giant turtle, welcome castaways and protect everyone at night."
     },
-    status: "beta",
+    status: "live",
     added: "2026-12-24",
     icon:  "thumbs/living-isle-icon.jpg",
     cover: "thumbs/living-isle-cover.jpg",
     slide: "slides/living-isle.jpg",
     page:  "living-isle/index.html",
-    play:  "living-isle/play/index.html"
+    play:  "living-isle/play/index.html",
+    ios:   "https://apps.apple.com/app/id6852690617"
   },
   {
     id: "captain-bahri",
