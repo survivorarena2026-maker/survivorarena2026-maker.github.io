@@ -20,15 +20,18 @@
       '<img class="store-badge ar" src="store-badges/' + (ios ? 'app-store-ar.svg' : 'google-play-ar.png?v=2') + '" alt="' + (ios ? 'App Store' : 'Google Play') + '">' +
       '<img class="store-badge en" src="store-badges/' + (ios ? 'app-store-en.svg' : 'google-play-en.png?v=2') + '" alt="' + (ios ? 'App Store' : 'Google Play') + '"></a>';
   }
+  function soon(store) {
+    return '<span class="badge-soon"><small>' + t('قريباً على', 'Coming soon to') + '</small><b dir="ltr">' + store + '</b></span>';
+  }
   function actions(g) {
     /* نفس الهيكل لكل كرت عشان الأزرار تيجي قبال بعض بنفس الصف:
        سطر الزر الرئيسي ← سطر المتاجر ← رابط صفحة اللعبة */
     var main = g.play
       ? '<a class="btn play" href="' + esc(g.play) + '">' + t('العب الآن', 'Play now') + '</a>'
       : '<a class="btn ghost" href="' + esc(g.page) + '">' + t('صفحة اللعبة', 'Game page') + '</a>';
-    var st = (g.ios ? badge(g.ios, 'ios') : '') + (g.android ? badge(g.android, 'android') : '');
-    if (!st) st = '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
-    else if (!g.ios) st += '<span class="soon-note">' + t('قريباً على App Store', 'Soon on the App Store') + '</span>';
+    /* قاعدة ثابتة: زرّي المتجرين دائماً جنب بعض وبنفس الحجم. المتجر اللي لسا ما نزلت عليه بياخد زر «قريباً» */
+    var st = (g.ios ? badge(g.ios, 'ios') : soon('App Store')) + (g.android ? badge(g.android, 'android') : soon('Google Play'));
+    if (!g.ios && !g.android) st = '<span class="soon-note">' + t('قريباً على iPhone وأندرويد', 'Coming soon to iPhone and Android') + '</span>';
     return '<div class="slot-main">' + main + '</div><div class="stores">' + st + '</div>';
   }
   function tags(g) {
