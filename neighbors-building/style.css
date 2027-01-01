@@ -193,3 +193,6 @@ body>main{flex:1}
 .badge-soon small{font-size:12.0px;line-height:1.25;color:#FFA35C;font-weight:700}
 .badge-soon b{font-size:18.5px;line-height:1.15;font-weight:700}
 .hero .stores{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:12px}
+
+/* الروابط الطويلة بتنكسر على سطرين بدل ما توسّع الصفحة عن شاشة الجوال */
+.doc{overflow-wrap:anywhere}
