@@ -33,13 +33,15 @@ window.XO_GAMES = [
       ar: "اغرف البط بالشبكة قبل أن يفيض الحوض، ورمّم الحديقة، واجمع البط في 60 مرحلة.",
       en: "Scoop the ducks before the tub overflows, restore the garden and collect ducks in 60 levels."
     },
-    status: "beta",
+    status: "live",
     added: "2026-12-24",
     icon:  "thumbs/duck-flood-icon.jpg",
     cover: "thumbs/duck-flood-cover.jpg",
     slide: "slides/duck-flood.jpg",
     page:  "duck-flood/index.html",
-    play:  "duck-flood/play/index.html"
+    play:  "duck-flood/play/index.html",
+    ios:   "https://apps.apple.com/app/id6852782733",
+    android: "https://play.google.com/store/apps/details?id=com.xogames.duckflood"
   },
   {
     id: "living-isle",
